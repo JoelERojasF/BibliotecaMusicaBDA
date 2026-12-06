@@ -79,6 +79,14 @@ public class ControlUsuario {
         }
 
         valContrasena(usuario.getContrasena());
+        
+        String nombre = usuario.getNombre()
+                .trim().toLowerCase(Locale.ROOT);
+        
+        if (buscarPorNombre(nombre) != null) {
+
+            throw new NegocioException("El nombre ya esta registrado.");
+        }
 
         String correo = usuario.getCorreo()
                 .trim().toLowerCase(Locale.ROOT);
@@ -135,14 +143,37 @@ public class ControlUsuario {
             throw new NegocioException("Error al consultar usuarios.", e);
         }
     }
+    
+    public UsuarioEntidad buscarPorNombre(String nombre) throws NegocioException{
+        if (nombre == null || nombre.isBlank()) {
+            return null;
+        }
 
-    public UsuarioEntidad iniciarSesion(String correo, String contrasena) throws NegocioException {
+        try {
 
-        UsuarioEntidad usuario = buscarPorCorreo(correo);
+            for (UsuarioEntidad usuario
+                    : usuarioDAO.listarUsuarios()) {
+
+                if (nombre.trim().equalsIgnoreCase(
+                        usuario.getNombre())) {
+                    return usuario;
+                }
+            }
+
+            return null;
+
+        } catch (PersistenciaException e) {
+            throw new NegocioException("Error al consultar usuarios.", e);
+        }
+    }
+
+    public UsuarioEntidad iniciarSesion(String nombre, String contrasena) throws NegocioException {
+
+        UsuarioEntidad usuario = buscarPorNombre(nombre);
 
         if (usuario == null || contrasena == null || usuario.getContrasena() == null) {
 
-            throw new NegocioException("Correo o contrasena incorrectos.");
+            throw new NegocioException("nombre o contrasena incorrectos.");
         }
 
         try {
@@ -155,7 +186,7 @@ public class ControlUsuario {
             throw new NegocioException("La cuenta requiere actualizar su contrasena.");
         }
 
-        throw new NegocioException("Correo o contrasena incorrectos.");
+        throw new NegocioException("nombre o contrasena incorrectos.");
     }
 
     public UsuarioEntidad buscarUsuario(ObjectId id) throws NegocioException {
