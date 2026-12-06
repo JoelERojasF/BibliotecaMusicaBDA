@@ -22,5 +22,5 @@ public interface ICancionDAO {
 
     public CancionEntidad eliminarCancion(ObjectId id) throws PersistenciaException;
 
-    public List<CancionEntidad> listarCancions() throws PersistenciaException;
+    public List<CancionEntidad> listarCanciones() throws PersistenciaException;
 }

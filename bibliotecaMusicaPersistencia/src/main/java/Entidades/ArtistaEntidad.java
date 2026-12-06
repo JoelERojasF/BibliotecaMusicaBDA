@@ -24,12 +24,25 @@ public class ArtistaEntidad {
     public ArtistaEntidad() {
     }
 
-    public ArtistaEntidad(ObjectId id, String nombre, String imagenURL, GeneroMusicalEnum generoMusical, TipoArtistaEnum tipo) {
-        this.id = id;
+    public ArtistaEntidad(String nombre, GeneroMusicalEnum generoMusical, TipoArtistaEnum tipo) {
+        this.nombre = nombre;
+        this.generoMusical = generoMusical;
+        this.tipo = tipo;
+    }
+
+    public ArtistaEntidad(String nombre, String imagenURL, GeneroMusicalEnum generoMusical, TipoArtistaEnum tipo) {
         this.nombre = nombre;
         this.imagenURL = imagenURL;
         this.generoMusical = generoMusical;
         this.tipo = tipo;
+    }
+
+    public ArtistaEntidad(String nombre, String imagenURL, GeneroMusicalEnum generoMusical, TipoArtistaEnum tipo, List<IntegranteEntidad> integrantes) {
+        this.nombre = nombre;
+        this.imagenURL = imagenURL;
+        this.generoMusical = generoMusical;
+        this.tipo = tipo;
+        this.integrantes = integrantes;
     }
 
     public ArtistaEntidad(ObjectId id, String nombre, String imagenURL, GeneroMusicalEnum generoMusical, TipoArtistaEnum tipo, List<IntegranteEntidad> integrantes) {
@@ -40,6 +53,8 @@ public class ArtistaEntidad {
         this.tipo = tipo;
         this.integrantes = integrantes;
     }
+    
+    
 
     public ObjectId getId() {
         return id;

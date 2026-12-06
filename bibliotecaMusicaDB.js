@@ -1,4 +1,3 @@
-
 const resArtistas = db.artistas.insertMany([
 
     // =====================================
@@ -456,7 +455,6 @@ const resAlbumes = db.albumes.insertMany([
     // VALERIA SOLÍS
     {
         artistaId: idsArtistas[0],
-        nombreArtista: "Valeria Solís",
         nombre: "Días de Sol",
         fechaLanzamiento: new Date("2022-04-12"),
         generoMusical: "INDIE",
@@ -464,7 +462,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[0],
-        nombreArtista: "Valeria Solís",
         nombre: "Noches de Abril",
         fechaLanzamiento: new Date("2024-02-20"),
         generoMusical: "INDIE",
@@ -474,7 +471,6 @@ const resAlbumes = db.albumes.insertMany([
     // MATEO RIVAS
     {
         artistaId: idsArtistas[1],
-        nombreArtista: "Mateo Rivas",
         nombre: "Primer Vuelo",
         fechaLanzamiento: new Date("2021-03-15"),
         generoMusical: "POP",
@@ -482,7 +478,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[1],
-        nombreArtista: "Mateo Rivas",
         nombre: "Entre Mundos",
         fechaLanzamiento: new Date("2023-07-20"),
         generoMusical: "POP",
@@ -492,7 +487,6 @@ const resAlbumes = db.albumes.insertMany([
     // CAMILA TORRES
     {
         artistaId: idsArtistas[2],
-        nombreArtista: "Camila Torres",
         nombre: "Colores del Alma",
         fechaLanzamiento: new Date("2020-05-10"),
         generoMusical: "POP",
@@ -500,7 +494,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[2],
-        nombreArtista: "Camila Torres",
         nombre: "Ecos del Corazón",
         fechaLanzamiento: new Date("2023-09-18"),
         generoMusical: "POP",
@@ -510,7 +503,6 @@ const resAlbumes = db.albumes.insertMany([
     // DANIEL CRUZ
     {
         artistaId: idsArtistas[3],
-        nombreArtista: "Daniel Cruz",
         nombre: "Kilómetros",
         fechaLanzamiento: new Date("2021-02-14"),
         generoMusical: "ROCK",
@@ -518,7 +510,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[3],
-        nombreArtista: "Daniel Cruz",
         nombre: "Sin Dirección",
         fechaLanzamiento: new Date("2024-06-12"),
         generoMusical: "ROCK",
@@ -528,7 +519,6 @@ const resAlbumes = db.albumes.insertMany([
     // SOFÍA NAVARRO
     {
         artistaId: idsArtistas[4],
-        nombreArtista: "Sofía Navarro",
         nombre: "Pequeños Instantes",
         fechaLanzamiento: new Date("2022-01-20"),
         generoMusical: "INDIE",
@@ -536,7 +526,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[4],
-        nombreArtista: "Sofía Navarro",
         nombre: "Tiempo Perdido",
         fechaLanzamiento: new Date("2024-04-10"),
         generoMusical: "INDIE",
@@ -546,7 +535,6 @@ const resAlbumes = db.albumes.insertMany([
     // ADRIÁN VEGA
     {
         artistaId: idsArtistas[5],
-        nombreArtista: "Adrián Vega",
         nombre: "Circuitos",
         fechaLanzamiento: new Date("2021-08-15"),
         generoMusical: "ELECTRONICA",
@@ -554,7 +542,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[5],
-        nombreArtista: "Adrián Vega",
         nombre: "Frecuencia",
         fechaLanzamiento: new Date("2023-11-12"),
         generoMusical: "ELECTRONICA",
@@ -564,7 +551,6 @@ const resAlbumes = db.albumes.insertMany([
     // LUCÍA MONTES
     {
         artistaId: idsArtistas[6],
-        nombreArtista: "Lucía Montes",
         nombre: "Melodías de Medianoche",
         fechaLanzamiento: new Date("2020-10-10"),
         generoMusical: "JAZZ",
@@ -572,7 +558,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[6],
-        nombreArtista: "Lucía Montes",
         nombre: "Jazz en la Lluvia",
         fechaLanzamiento: new Date("2023-05-20"),
         generoMusical: "JAZZ",
@@ -582,7 +567,6 @@ const resAlbumes = db.albumes.insertMany([
     // EMILIO SANTOS
     {
         artistaId: idsArtistas[7],
-        nombreArtista: "Emilio Santos",
         nombre: "Voces del Silencio",
         fechaLanzamiento: new Date("2021-04-15"),
         generoMusical: "ROCK",
@@ -590,7 +574,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[7],
-        nombreArtista: "Emilio Santos",
         nombre: "Punto de Partida",
         fechaLanzamiento: new Date("2024-08-10"),
         generoMusical: "ROCK",
@@ -600,7 +583,6 @@ const resAlbumes = db.albumes.insertMany([
     // MARIANA LEÓN
     {
         artistaId: idsArtistas[8],
-        nombreArtista: "Mariana León",
         nombre: "Mariposas",
         fechaLanzamiento: new Date("2020-06-12"),
         generoMusical: "POP",
@@ -608,7 +590,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[8],
-        nombreArtista: "Mariana León",
         nombre: "Después del Invierno",
         fechaLanzamiento: new Date("2023-10-15"),
         generoMusical: "POP",
@@ -618,7 +599,6 @@ const resAlbumes = db.albumes.insertMany([
     // NICOLÁS FUENTES
     {
         artistaId: idsArtistas[9],
-        nombreArtista: "Nicolás Fuentes",
         nombre: "Mapas",
         fechaLanzamiento: new Date("2021-07-10"),
         generoMusical: "INDIE",
@@ -626,7 +606,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[9],
-        nombreArtista: "Nicolás Fuentes",
         nombre: "Lugares Lejanos",
         fechaLanzamiento: new Date("2024-01-20"),
         generoMusical: "INDIE",
@@ -636,7 +615,6 @@ const resAlbumes = db.albumes.insertMany([
     // ISABELLA REYES
     {
         artistaId: idsArtistas[10],
-        nombreArtista: "Isabella Reyes",
         nombre: "Espejos",
         fechaLanzamiento: new Date("2020-09-12"),
         generoMusical: "RB",
@@ -644,7 +622,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[10],
-        nombreArtista: "Isabella Reyes",
         nombre: "Luz Interior",
         fechaLanzamiento: new Date("2023-12-10"),
         generoMusical: "RB",
@@ -654,7 +631,6 @@ const resAlbumes = db.albumes.insertMany([
     // GABRIEL MOLINA
     {
         artistaId: idsArtistas[11],
-        nombreArtista: "Gabriel Molina",
         nombre: "Blue Nights",
         fechaLanzamiento: new Date("2021-05-15"),
         generoMusical: "JAZZ",
@@ -662,7 +638,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[11],
-        nombreArtista: "Gabriel Molina",
         nombre: "Café y Jazz",
         fechaLanzamiento: new Date("2024-02-12"),
         generoMusical: "JAZZ",
@@ -672,7 +647,6 @@ const resAlbumes = db.albumes.insertMany([
     // RENATA CASTILLO
     {
         artistaId: idsArtistas[12],
-        nombreArtista: "Renata Castillo",
         nombre: "Sin Miedo",
         fechaLanzamiento: new Date("2020-04-20"),
         generoMusical: "POP",
@@ -680,7 +654,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[12],
-        nombreArtista: "Renata Castillo",
         nombre: "Nuevos Comienzos",
         fechaLanzamiento: new Date("2023-08-15"),
         generoMusical: "POP",
@@ -690,7 +663,6 @@ const resAlbumes = db.albumes.insertMany([
     // SEBASTIÁN LUNA
     {
         artistaId: idsArtistas[13],
-        nombreArtista: "Sebastián Luna",
         nombre: "Cenizas",
         fechaLanzamiento: new Date("2021-01-15"),
         generoMusical: "ROCK",
@@ -698,7 +670,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[13],
-        nombreArtista: "Sebastián Luna",
         nombre: "Tormenta",
         fechaLanzamiento: new Date("2024-05-20"),
         generoMusical: "ROCK",
@@ -708,7 +679,6 @@ const resAlbumes = db.albumes.insertMany([
     // ELENA VARGAS
     {
         artistaId: idsArtistas[14],
-        nombreArtista: "Elena Vargas",
         nombre: "Flores de Invierno",
         fechaLanzamiento: new Date("2020-11-10"),
         generoMusical: "INDIE",
@@ -716,7 +686,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[14],
-        nombreArtista: "Elena Vargas",
         nombre: "El Otro Lado",
         fechaLanzamiento: new Date("2023-06-15"),
         generoMusical: "INDIE",
@@ -726,7 +695,6 @@ const resAlbumes = db.albumes.insertMany([
     // LOS ECOS DEL NORTE
     {
         artistaId: idsArtistas[15],
-        nombreArtista: "Los Ecos del Norte",
         nombre: "Luces de Medianoche",
         fechaLanzamiento: new Date("2020-11-01"),
         generoMusical: "ROCK_ALTERNATIVO",
@@ -734,7 +702,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[15],
-        nombreArtista: "Los Ecos del Norte",
         nombre: "Fuego y Niebla",
         fechaLanzamiento: new Date("2023-06-14"),
         generoMusical: "ROCK_ALTERNATIVO",
@@ -744,7 +711,6 @@ const resAlbumes = db.albumes.insertMany([
     // HORIZONTE AZUL
     {
         artistaId: idsArtistas[16],
-        nombreArtista: "Horizonte Azul",
         nombre: "Cielos Lejanos",
         fechaLanzamiento: new Date("2021-02-10"),
         generoMusical: "INDIE",
@@ -752,7 +718,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[16],
-        nombreArtista: "Horizonte Azul",
         nombre: "Horizonte Infinito",
         fechaLanzamiento: new Date("2024-03-15"),
         generoMusical: "INDIE",
@@ -762,7 +727,6 @@ const resAlbumes = db.albumes.insertMany([
     // VÉRTIGO
     {
         artistaId: idsArtistas[17],
-        nombreArtista: "Vértigo",
         nombre: "Caída Libre",
         fechaLanzamiento: new Date("2020-07-20"),
         generoMusical: "ROCK",
@@ -770,7 +734,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[17],
-        nombreArtista: "Vértigo",
         nombre: "Gravedad",
         fechaLanzamiento: new Date("2023-10-10"),
         generoMusical: "ROCK",
@@ -780,7 +743,6 @@ const resAlbumes = db.albumes.insertMany([
     // LUNA ELÉCTRICA
     {
         artistaId: idsArtistas[18],
-        nombreArtista: "Luna Eléctrica",
         nombre: "Electricidad",
         fechaLanzamiento: new Date("2021-04-15"),
         generoMusical: "ELECTRONICA",
@@ -788,7 +750,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[18],
-        nombreArtista: "Luna Eléctrica",
         nombre: "Desconexión",
         fechaLanzamiento: new Date("2024-07-20"),
         generoMusical: "ELECTRONICA",
@@ -798,7 +759,6 @@ const resAlbumes = db.albumes.insertMany([
     // LOS VIAJEROS
     {
         artistaId: idsArtistas[19],
-        nombreArtista: "Los Viajeros",
         nombre: "Rutas Perdidas",
         fechaLanzamiento: new Date("2020-03-12"),
         generoMusical: "POP",
@@ -806,7 +766,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[19],
-        nombreArtista: "Los Viajeros",
         nombre: "Kilómetro Final",
         fechaLanzamiento: new Date("2023-09-20"),
         generoMusical: "POP",
@@ -816,7 +775,6 @@ const resAlbumes = db.albumes.insertMany([
     // RITMO SALVAJE
     {
         artistaId: idsArtistas[20],
-        nombreArtista: "Ritmo Salvaje",
         nombre: "Instinto",
         fechaLanzamiento: new Date("2021-01-10"),
         generoMusical: "ROCK",
@@ -824,7 +782,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[20],
-        nombreArtista: "Ritmo Salvaje",
         nombre: "Furia",
         fechaLanzamiento: new Date("2024-04-15"),
         generoMusical: "ROCK",
@@ -834,7 +791,6 @@ const resAlbumes = db.albumes.insertMany([
     // NIEBLA ROJA
     {
         artistaId: idsArtistas[21],
-        nombreArtista: "Niebla Roja",
         nombre: "Sombras",
         fechaLanzamiento: new Date("2020-06-20"),
         generoMusical: "ROCK_ALTERNATIVO",
@@ -842,7 +798,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[21],
-        nombreArtista: "Niebla Roja",
         nombre: "Rojo Carmesí",
         fechaLanzamiento: new Date("2023-12-15"),
         generoMusical: "ROCK_ALTERNATIVO",
@@ -852,7 +807,6 @@ const resAlbumes = db.albumes.insertMany([
     // MAR ABIERTO
     {
         artistaId: idsArtistas[22],
-        nombreArtista: "Mar Abierto",
         nombre: "Mareas",
         fechaLanzamiento: new Date("2021-06-10"),
         generoMusical: "INDIE",
@@ -860,7 +814,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[22],
-        nombreArtista: "Mar Abierto",
         nombre: "Océanos",
         fechaLanzamiento: new Date("2024-02-20"),
         generoMusical: "INDIE",
@@ -870,7 +823,6 @@ const resAlbumes = db.albumes.insertMany([
     // NEÓN
     {
         artistaId: idsArtistas[23],
-        nombreArtista: "Neón",
         nombre: "Luz Artificial",
         fechaLanzamiento: new Date("2020-08-15"),
         generoMusical: "ELECTRONICA",
@@ -878,7 +830,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[23],
-        nombreArtista: "Neón",
         nombre: "Pulsaciones",
         fechaLanzamiento: new Date("2023-11-10"),
         generoMusical: "ELECTRONICA",
@@ -888,7 +839,6 @@ const resAlbumes = db.albumes.insertMany([
     // LOS ERRANTES
     {
         artistaId: idsArtistas[24],
-        nombreArtista: "Los Errantes",
         nombre: "Tierra Extraña",
         fechaLanzamiento: new Date("2021-05-20"),
         generoMusical: "ROCK",
@@ -896,7 +846,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[24],
-        nombreArtista: "Los Errantes",
         nombre: "Caminos",
         fechaLanzamiento: new Date("2024-06-10"),
         generoMusical: "ROCK",
@@ -906,7 +855,6 @@ const resAlbumes = db.albumes.insertMany([
     // PRISMA
     {
         artistaId: idsArtistas[25],
-        nombreArtista: "Prisma",
         nombre: "Fragmentos",
         fechaLanzamiento: new Date("2020-04-12"),
         generoMusical: "POP",
@@ -914,7 +862,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[25],
-        nombreArtista: "Prisma",
         nombre: "Transparencia",
         fechaLanzamiento: new Date("2023-08-20"),
         generoMusical: "POP",
@@ -924,7 +871,6 @@ const resAlbumes = db.albumes.insertMany([
     // FRECUENCIA CERO
     {
         artistaId: idsArtistas[26],
-        nombreArtista: "Frecuencia Cero",
         nombre: "Ruido Blanco",
         fechaLanzamiento: new Date("2021-09-10"),
         generoMusical: "ROCK_ALTERNATIVO",
@@ -932,7 +878,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[26],
-        nombreArtista: "Frecuencia Cero",
         nombre: "Señales",
         fechaLanzamiento: new Date("2024-01-15"),
         generoMusical: "ROCK_ALTERNATIVO",
@@ -942,7 +887,6 @@ const resAlbumes = db.albumes.insertMany([
     // JARDÍN LUNAR
     {
         artistaId: idsArtistas[27],
-        nombreArtista: "Jardín Lunar",
         nombre: "Jardines Secretos",
         fechaLanzamiento: new Date("2020-10-15"),
         generoMusical: "INDIE",
@@ -950,7 +894,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[27],
-        nombreArtista: "Jardín Lunar",
         nombre: "Luz de Luna",
         fechaLanzamiento: new Date("2023-05-10"),
         generoMusical: "INDIE",
@@ -960,7 +903,6 @@ const resAlbumes = db.albumes.insertMany([
     // CÓDIGO SONORO
     {
         artistaId: idsArtistas[28],
-        nombreArtista: "Código Sonoro",
         nombre: "Ondas",
         fechaLanzamiento: new Date("2021-07-15"),
         generoMusical: "ELECTRONICA",
@@ -968,7 +910,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[28],
-        nombreArtista: "Código Sonoro",
         nombre: "Resonancia",
         fechaLanzamiento: new Date("2024-03-10"),
         generoMusical: "ELECTRONICA",
@@ -978,7 +919,6 @@ const resAlbumes = db.albumes.insertMany([
     // LOS ÚLTIMOS DÍAS
     {
         artistaId: idsArtistas[29],
-        nombreArtista: "Los Últimos Días",
         nombre: "El Último Verano",
         fechaLanzamiento: new Date("2020-12-10"),
         generoMusical: "ROCK",
@@ -986,7 +926,6 @@ const resAlbumes = db.albumes.insertMany([
     },
     {
         artistaId: idsArtistas[29],
-        nombreArtista: "Los Últimos Días",
         nombre: "Días Grises",
         fechaLanzamiento: new Date("2023-10-20"),
         generoMusical: "ROCK",
@@ -1007,9 +946,6 @@ db.canciones.insertMany([
     // Días de Sol - idsAlbumes[0]
     {
         albumId: idsAlbumes[0],
-        nombreAlbum: "Días de Sol",
-        artistaId: idsArtistas[0],
-        nombreArtista: "Valeria Solís",
         titulo: "Amanecer",
         duracionSegundos: 195,
         numeroPista: 1,
@@ -1017,9 +953,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[0],
-        nombreAlbum: "Días de Sol",
-        artistaId: idsArtistas[0],
-        nombreArtista: "Valeria Solís",
         titulo: "Brisa",
         duracionSegundos: 210,
         numeroPista: 2,
@@ -1027,9 +960,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[0],
-        nombreAlbum: "Días de Sol",
-        artistaId: idsArtistas[0],
-        nombreArtista: "Valeria Solís",
         titulo: "Tarde tranquila",
         duracionSegundos: 180,
         numeroPista: 3,
@@ -1039,9 +969,6 @@ db.canciones.insertMany([
     // Noches de Abril - idsAlbumes[1]
     {
         albumId: idsAlbumes[1],
-        nombreAlbum: "Noches de Abril",
-        artistaId: idsArtistas[0],
-        nombreArtista: "Valeria Solís",
         titulo: "Faroles",
         duracionSegundos: 224,
         numeroPista: 1,
@@ -1049,9 +976,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[1],
-        nombreAlbum: "Noches de Abril",
-        artistaId: idsArtistas[0],
-        nombreArtista: "Valeria Solís",
         titulo: "Lluvia suave",
         duracionSegundos: 188,
         numeroPista: 2,
@@ -1059,9 +983,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[1],
-        nombreAlbum: "Noches de Abril",
-        artistaId: idsArtistas[0],
-        nombreArtista: "Valeria Solís",
         titulo: "Hasta mañana",
         duracionSegundos: 202,
         numeroPista: 3,
@@ -1075,9 +996,6 @@ db.canciones.insertMany([
     // Primer Vuelo - idsAlbumes[2]
     {
         albumId: idsAlbumes[2],
-        nombreAlbum: "Primer Vuelo",
-        artistaId: idsArtistas[1],
-        nombreArtista: "Mateo Rivas",
         titulo: "Despegar",
         duracionSegundos: 198,
         numeroPista: 1,
@@ -1085,9 +1003,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[2],
-        nombreAlbum: "Primer Vuelo",
-        artistaId: idsArtistas[1],
-        nombreArtista: "Mateo Rivas",
         titulo: "Nuevos Aires",
         duracionSegundos: 215,
         numeroPista: 2,
@@ -1095,9 +1010,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[2],
-        nombreAlbum: "Primer Vuelo",
-        artistaId: idsArtistas[1],
-        nombreArtista: "Mateo Rivas",
         titulo: "Sobre las nubes",
         duracionSegundos: 187,
         numeroPista: 3,
@@ -1107,9 +1019,6 @@ db.canciones.insertMany([
     // Entre Mundos - idsAlbumes[3]
     {
         albumId: idsAlbumes[3],
-        nombreAlbum: "Entre Mundos",
-        artistaId: idsArtistas[1],
-        nombreArtista: "Mateo Rivas",
         titulo: "Dos caminos",
         duracionSegundos: 205,
         numeroPista: 1,
@@ -1117,9 +1026,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[3],
-        nombreAlbum: "Entre Mundos",
-        artistaId: idsArtistas[1],
-        nombreArtista: "Mateo Rivas",
         titulo: "Sin fronteras",
         duracionSegundos: 220,
         numeroPista: 2,
@@ -1127,9 +1033,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[3],
-        nombreAlbum: "Entre Mundos",
-        artistaId: idsArtistas[1],
-        nombreArtista: "Mateo Rivas",
         titulo: "Volver a empezar",
         duracionSegundos: 192,
         numeroPista: 3,
@@ -1143,9 +1046,6 @@ db.canciones.insertMany([
     // Colores del Alma - idsAlbumes[4]
     {
         albumId: idsAlbumes[4],
-        nombreAlbum: "Colores del Alma",
-        artistaId: idsArtistas[2],
-        nombreArtista: "Camila Torres",
         titulo: "Azul profundo",
         duracionSegundos: 190,
         numeroPista: 1,
@@ -1153,9 +1053,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[4],
-        nombreAlbum: "Colores del Alma",
-        artistaId: idsArtistas[2],
-        nombreArtista: "Camila Torres",
         titulo: "Rojo pasión",
         duracionSegundos: 212,
         numeroPista: 2,
@@ -1163,9 +1060,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[4],
-        nombreAlbum: "Colores del Alma",
-        artistaId: idsArtistas[2],
-        nombreArtista: "Camila Torres",
         titulo: "Amarillo",
         duracionSegundos: 184,
         numeroPista: 3,
@@ -1175,9 +1069,6 @@ db.canciones.insertMany([
     // Ecos del Corazón - idsAlbumes[5]
     {
         albumId: idsAlbumes[5],
-        nombreAlbum: "Ecos del Corazón",
-        artistaId: idsArtistas[2],
-        nombreArtista: "Camila Torres",
         titulo: "Latidos",
         duracionSegundos: 201,
         numeroPista: 1,
@@ -1185,9 +1076,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[5],
-        nombreAlbum: "Ecos del Corazón",
-        artistaId: idsArtistas[2],
-        nombreArtista: "Camila Torres",
         titulo: "Recuerdos",
         duracionSegundos: 218,
         numeroPista: 2,
@@ -1195,9 +1083,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[5],
-        nombreAlbum: "Ecos del Corazón",
-        artistaId: idsArtistas[2],
-        nombreArtista: "Camila Torres",
         titulo: "Lo que queda",
         duracionSegundos: 193,
         numeroPista: 3,
@@ -1211,9 +1096,6 @@ db.canciones.insertMany([
     // Kilómetros - idsAlbumes[6]
     {
         albumId: idsAlbumes[6],
-        nombreAlbum: "Kilómetros",
-        artistaId: idsArtistas[3],
-        nombreArtista: "Daniel Cruz",
         titulo: "Carretera",
         duracionSegundos: 230,
         numeroPista: 1,
@@ -1221,9 +1103,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[6],
-        nombreAlbum: "Kilómetros",
-        artistaId: idsArtistas[3],
-        nombreArtista: "Daniel Cruz",
         titulo: "Motor encendido",
         duracionSegundos: 215,
         numeroPista: 2,
@@ -1231,9 +1110,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[6],
-        nombreAlbum: "Kilómetros",
-        artistaId: idsArtistas[3],
-        nombreArtista: "Daniel Cruz",
         titulo: "Destino final",
         duracionSegundos: 245,
         numeroPista: 3,
@@ -1243,9 +1119,6 @@ db.canciones.insertMany([
     // Sin Dirección - idsAlbumes[7]
     {
         albumId: idsAlbumes[7],
-        nombreAlbum: "Sin Dirección",
-        artistaId: idsArtistas[3],
-        nombreArtista: "Daniel Cruz",
         titulo: "Perdido",
         duracionSegundos: 205,
         numeroPista: 1,
@@ -1253,9 +1126,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[7],
-        nombreAlbum: "Sin Dirección",
-        artistaId: idsArtistas[3],
-        nombreArtista: "Daniel Cruz",
         titulo: "En la oscuridad",
         duracionSegundos: 238,
         numeroPista: 2,
@@ -1263,9 +1133,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[7],
-        nombreAlbum: "Sin Dirección",
-        artistaId: idsArtistas[3],
-        nombreArtista: "Daniel Cruz",
         titulo: "Otra oportunidad",
         duracionSegundos: 210,
         numeroPista: 3,
@@ -1279,9 +1146,6 @@ db.canciones.insertMany([
     // Pequeños Instantes - idsAlbumes[8]
     {
         albumId: idsAlbumes[8],
-        nombreAlbum: "Pequeños Instantes",
-        artistaId: idsArtistas[4],
-        nombreArtista: "Sofía Navarro",
         titulo: "Fotografías",
         duracionSegundos: 188,
         numeroPista: 1,
@@ -1289,9 +1153,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[8],
-        nombreAlbum: "Pequeños Instantes",
-        artistaId: idsArtistas[4],
-        nombreArtista: "Sofía Navarro",
         titulo: "Un café contigo",
         duracionSegundos: 202,
         numeroPista: 2,
@@ -1299,9 +1160,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[8],
-        nombreAlbum: "Pequeños Instantes",
-        artistaId: idsArtistas[4],
-        nombreArtista: "Sofía Navarro",
         titulo: "Domingo",
         duracionSegundos: 176,
         numeroPista: 3,
@@ -1311,9 +1169,6 @@ db.canciones.insertMany([
     // Tiempo Perdido - idsAlbumes[9]
     {
         albumId: idsAlbumes[9],
-        nombreAlbum: "Tiempo Perdido",
-        artistaId: idsArtistas[4],
-        nombreArtista: "Sofía Navarro",
         titulo: "Reloj detenido",
         duracionSegundos: 210,
         numeroPista: 1,
@@ -1321,9 +1176,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[9],
-        nombreAlbum: "Tiempo Perdido",
-        artistaId: idsArtistas[4],
-        nombreArtista: "Sofía Navarro",
         titulo: "Ayer",
         duracionSegundos: 195,
         numeroPista: 2,
@@ -1331,9 +1183,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[9],
-        nombreAlbum: "Tiempo Perdido",
-        artistaId: idsArtistas[4],
-        nombreArtista: "Sofía Navarro",
         titulo: "El último recuerdo",
         duracionSegundos: 220,
         numeroPista: 3,
@@ -1347,9 +1196,6 @@ db.canciones.insertMany([
     // Circuitos - idsAlbumes[10]
     {
         albumId: idsAlbumes[10],
-        nombreAlbum: "Circuitos",
-        artistaId: idsArtistas[5],
-        nombreArtista: "Adrián Vega",
         titulo: "Conexión",
         duracionSegundos: 240,
         numeroPista: 1,
@@ -1357,9 +1203,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[10],
-        nombreAlbum: "Circuitos",
-        artistaId: idsArtistas[5],
-        nombreArtista: "Adrián Vega",
         titulo: "Máquina de sueños",
         duracionSegundos: 225,
         numeroPista: 2,
@@ -1367,9 +1210,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[10],
-        nombreAlbum: "Circuitos",
-        artistaId: idsArtistas[5],
-        nombreArtista: "Adrián Vega",
         titulo: "Pulso digital",
         duracionSegundos: 255,
         numeroPista: 3,
@@ -1379,9 +1219,6 @@ db.canciones.insertMany([
     // Frecuencia - idsAlbumes[11]
     {
         albumId: idsAlbumes[11],
-        nombreAlbum: "Frecuencia",
-        artistaId: idsArtistas[5],
-        nombreArtista: "Adrián Vega",
         titulo: "Onda expansiva",
         duracionSegundos: 218,
         numeroPista: 1,
@@ -1389,9 +1226,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[11],
-        nombreAlbum: "Frecuencia",
-        artistaId: idsArtistas[5],
-        nombreArtista: "Adrián Vega",
         titulo: "Sincronía",
         duracionSegundos: 235,
         numeroPista: 2,
@@ -1399,9 +1233,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[11],
-        nombreAlbum: "Frecuencia",
-        artistaId: idsArtistas[5],
-        nombreArtista: "Adrián Vega",
         titulo: "Apagar las luces",
         duracionSegundos: 250,
         numeroPista: 3,
@@ -1415,9 +1246,6 @@ db.canciones.insertMany([
     // Melodías de Medianoche - idsAlbumes[12]
     {
         albumId: idsAlbumes[12],
-        nombreAlbum: "Melodías de Medianoche",
-        artistaId: idsArtistas[6],
-        nombreArtista: "Lucía Montes",
         titulo: "Piano azul",
         duracionSegundos: 230,
         numeroPista: 1,
@@ -1425,9 +1253,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[12],
-        nombreAlbum: "Melodías de Medianoche",
-        artistaId: idsArtistas[6],
-        nombreArtista: "Lucía Montes",
         titulo: "Luna llena",
         duracionSegundos: 245,
         numeroPista: 2,
@@ -1435,9 +1260,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[12],
-        nombreAlbum: "Melodías de Medianoche",
-        artistaId: idsArtistas[6],
-        nombreArtista: "Lucía Montes",
         titulo: "Improvisación",
         duracionSegundos: 260,
         numeroPista: 3,
@@ -1447,9 +1269,6 @@ db.canciones.insertMany([
     // Jazz en la Lluvia - idsAlbumes[13]
     {
         albumId: idsAlbumes[13],
-        nombreAlbum: "Jazz en la Lluvia",
-        artistaId: idsArtistas[6],
-        nombreArtista: "Lucía Montes",
         titulo: "Gotas de lluvia",
         duracionSegundos: 215,
         numeroPista: 1,
@@ -1457,9 +1276,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[13],
-        nombreAlbum: "Jazz en la Lluvia",
-        artistaId: idsArtistas[6],
-        nombreArtista: "Lucía Montes",
         titulo: "Calle vacía",
         duracionSegundos: 238,
         numeroPista: 2,
@@ -1467,9 +1283,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[13],
-        nombreAlbum: "Jazz en la Lluvia",
-        artistaId: idsArtistas[6],
-        nombreArtista: "Lucía Montes",
         titulo: "Último acorde",
         duracionSegundos: 252,
         numeroPista: 3,
@@ -1483,9 +1296,6 @@ db.canciones.insertMany([
     // Voces del Silencio - idsAlbumes[14]
     {
         albumId: idsAlbumes[14],
-        nombreAlbum: "Voces del Silencio",
-        artistaId: idsArtistas[7],
-        nombreArtista: "Emilio Santos",
         titulo: "Grito interior",
         duracionSegundos: 225,
         numeroPista: 1,
@@ -1493,9 +1303,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[14],
-        nombreAlbum: "Voces del Silencio",
-        artistaId: idsArtistas[7],
-        nombreArtista: "Emilio Santos",
         titulo: "Sin palabras",
         duracionSegundos: 210,
         numeroPista: 2,
@@ -1503,9 +1310,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[14],
-        nombreAlbum: "Voces del Silencio",
-        artistaId: idsArtistas[7],
-        nombreArtista: "Emilio Santos",
         titulo: "Despertar",
         duracionSegundos: 240,
         numeroPista: 3,
@@ -1515,9 +1319,6 @@ db.canciones.insertMany([
     // Punto de Partida - idsAlbumes[15]
     {
         albumId: idsAlbumes[15],
-        nombreAlbum: "Punto de Partida",
-        artistaId: idsArtistas[7],
-        nombreArtista: "Emilio Santos",
         titulo: "Volver al inicio",
         duracionSegundos: 218,
         numeroPista: 1,
@@ -1525,9 +1326,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[15],
-        nombreAlbum: "Punto de Partida",
-        artistaId: idsArtistas[7],
-        nombreArtista: "Emilio Santos",
         titulo: "Sin temor",
         duracionSegundos: 230,
         numeroPista: 2,
@@ -1535,9 +1333,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[15],
-        nombreAlbum: "Punto de Partida",
-        artistaId: idsArtistas[7],
-        nombreArtista: "Emilio Santos",
         titulo: "El camino",
         duracionSegundos: 205,
         numeroPista: 3,
@@ -1551,9 +1346,6 @@ db.canciones.insertMany([
     // Mariposas - idsAlbumes[16]
     {
         albumId: idsAlbumes[16],
-        nombreAlbum: "Mariposas",
-        artistaId: idsArtistas[8],
-        nombreArtista: "Mariana León",
         titulo: "Alas de papel",
         duracionSegundos: 190,
         numeroPista: 1,
@@ -1561,9 +1353,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[16],
-        nombreAlbum: "Mariposas",
-        artistaId: idsArtistas[8],
-        nombreArtista: "Mariana León",
         titulo: "Volar contigo",
         duracionSegundos: 205,
         numeroPista: 2,
@@ -1571,9 +1360,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[16],
-        nombreAlbum: "Mariposas",
-        artistaId: idsArtistas[8],
-        nombreArtista: "Mariana León",
         titulo: "Jardín de colores",
         duracionSegundos: 185,
         numeroPista: 3,
@@ -1583,9 +1369,6 @@ db.canciones.insertMany([
     // Después del Invierno - idsAlbumes[17]
     {
         albumId: idsAlbumes[17],
-        nombreAlbum: "Después del Invierno",
-        artistaId: idsArtistas[8],
-        nombreArtista: "Mariana León",
         titulo: "Primavera",
         duracionSegundos: 210,
         numeroPista: 1,
@@ -1593,9 +1376,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[17],
-        nombreAlbum: "Después del Invierno",
-        artistaId: idsArtistas[8],
-        nombreArtista: "Mariana León",
         titulo: "Días cálidos",
         duracionSegundos: 195,
         numeroPista: 2,
@@ -1603,9 +1383,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[17],
-        nombreAlbum: "Después del Invierno",
-        artistaId: idsArtistas[8],
-        nombreArtista: "Mariana León",
         titulo: "Renacer",
         duracionSegundos: 220,
         numeroPista: 3,
@@ -1619,9 +1396,6 @@ db.canciones.insertMany([
     // Mapas - idsAlbumes[18]
     {
         albumId: idsAlbumes[18],
-        nombreAlbum: "Mapas",
-        artistaId: idsArtistas[9],
-        nombreArtista: "Nicolás Fuentes",
         titulo: "Punto cardinal",
         duracionSegundos: 200,
         numeroPista: 1,
@@ -1629,9 +1403,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[18],
-        nombreAlbum: "Mapas",
-        artistaId: idsArtistas[9],
-        nombreArtista: "Nicolás Fuentes",
         titulo: "Caminos cruzados",
         duracionSegundos: 215,
         numeroPista: 2,
@@ -1639,9 +1410,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[18],
-        nombreAlbum: "Mapas",
-        artistaId: idsArtistas[9],
-        nombreArtista: "Nicolás Fuentes",
         titulo: "Norte",
         duracionSegundos: 185,
         numeroPista: 3,
@@ -1651,9 +1419,6 @@ db.canciones.insertMany([
     // Lugares Lejanos - idsAlbumes[19]
     {
         albumId: idsAlbumes[19],
-        nombreAlbum: "Lugares Lejanos",
-        artistaId: idsArtistas[9],
-        nombreArtista: "Nicolás Fuentes",
         titulo: "La distancia",
         duracionSegundos: 225,
         numeroPista: 1,
@@ -1661,9 +1426,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[19],
-        nombreAlbum: "Lugares Lejanos",
-        artistaId: idsArtistas[9],
-        nombreArtista: "Nicolás Fuentes",
         titulo: "Horizonte",
         duracionSegundos: 210,
         numeroPista: 2,
@@ -1671,9 +1433,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[19],
-        nombreAlbum: "Lugares Lejanos",
-        artistaId: idsArtistas[9],
-        nombreArtista: "Nicolás Fuentes",
         titulo: "Regreso a casa",
         duracionSegundos: 235,
         numeroPista: 3,
@@ -1687,9 +1446,6 @@ db.canciones.insertMany([
     // Espejos - idsAlbumes[20]
     {
         albumId: idsAlbumes[20],
-        nombreAlbum: "Espejos",
-        artistaId: idsArtistas[10],
-        nombreArtista: "Isabella Reyes",
         titulo: "Reflejo",
         duracionSegundos: 195,
         numeroPista: 1,
@@ -1697,9 +1453,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[20],
-        nombreAlbum: "Espejos",
-        artistaId: idsArtistas[10],
-        nombreArtista: "Isabella Reyes",
         titulo: "Otra versión",
         duracionSegundos: 220,
         numeroPista: 2,
@@ -1707,9 +1460,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[20],
-        nombreAlbum: "Espejos",
-        artistaId: idsArtistas[10],
-        nombreArtista: "Isabella Reyes",
         titulo: "Miradas",
         duracionSegundos: 205,
         numeroPista: 3,
@@ -1719,9 +1469,6 @@ db.canciones.insertMany([
     // Luz Interior - idsAlbumes[21]
     {
         albumId: idsAlbumes[21],
-        nombreAlbum: "Luz Interior",
-        artistaId: idsArtistas[10],
-        nombreArtista: "Isabella Reyes",
         titulo: "Brillo propio",
         duracionSegundos: 210,
         numeroPista: 1,
@@ -1729,9 +1476,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[21],
-        nombreAlbum: "Luz Interior",
-        artistaId: idsArtistas[10],
-        nombreArtista: "Isabella Reyes",
         titulo: "Sin miedo a amar",
         duracionSegundos: 225,
         numeroPista: 2,
@@ -1739,9 +1483,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[21],
-        nombreAlbum: "Luz Interior",
-        artistaId: idsArtistas[10],
-        nombreArtista: "Isabella Reyes",
         titulo: "Mi verdad",
         duracionSegundos: 190,
         numeroPista: 3,
@@ -1755,9 +1496,6 @@ db.canciones.insertMany([
     // Blue Nights - idsAlbumes[22]
     {
         albumId: idsAlbumes[22],
-        nombreAlbum: "Blue Nights",
-        artistaId: idsArtistas[11],
-        nombreArtista: "Gabriel Molina",
         titulo: "Midnight Walk",
         duracionSegundos: 240,
         numeroPista: 1,
@@ -1765,9 +1503,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[22],
-        nombreAlbum: "Blue Nights",
-        artistaId: idsArtistas[11],
-        nombreArtista: "Gabriel Molina",
         titulo: "Blue Moon",
         duracionSegundos: 255,
         numeroPista: 2,
@@ -1775,9 +1510,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[22],
-        nombreAlbum: "Blue Nights",
-        artistaId: idsArtistas[11],
-        nombreArtista: "Gabriel Molina",
         titulo: "Last Drink",
         duracionSegundos: 225,
         numeroPista: 3,
@@ -1787,9 +1519,6 @@ db.canciones.insertMany([
     // Café y Jazz - idsAlbumes[23]
     {
         albumId: idsAlbumes[23],
-        nombreAlbum: "Café y Jazz",
-        artistaId: idsArtistas[11],
-        nombreArtista: "Gabriel Molina",
         titulo: "Una taza más",
         duracionSegundos: 215,
         numeroPista: 1,
@@ -1797,9 +1526,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[23],
-        nombreAlbum: "Café y Jazz",
-        artistaId: idsArtistas[11],
-        nombreArtista: "Gabriel Molina",
         titulo: "Conversaciones",
         duracionSegundos: 235,
         numeroPista: 2,
@@ -1807,9 +1533,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[23],
-        nombreAlbum: "Café y Jazz",
-        artistaId: idsArtistas[11],
-        nombreArtista: "Gabriel Molina",
         titulo: "A media noche",
         duracionSegundos: 250,
         numeroPista: 3,
@@ -1823,9 +1546,6 @@ db.canciones.insertMany([
     // Sin Miedo - idsAlbumes[24]
     {
         albumId: idsAlbumes[24],
-        nombreAlbum: "Sin Miedo",
-        artistaId: idsArtistas[12],
-        nombreArtista: "Renata Castillo",
         titulo: "Libre",
         duracionSegundos: 195,
         numeroPista: 1,
@@ -1833,9 +1553,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[24],
-        nombreAlbum: "Sin Miedo",
-        artistaId: idsArtistas[12],
-        nombreArtista: "Renata Castillo",
         titulo: "Sin cadenas",
         duracionSegundos: 215,
         numeroPista: 2,
@@ -1843,9 +1560,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[24],
-        nombreAlbum: "Sin Miedo",
-        artistaId: idsArtistas[12],
-        nombreArtista: "Renata Castillo",
         titulo: "Valiente",
         duracionSegundos: 200,
         numeroPista: 3,
@@ -1855,9 +1569,6 @@ db.canciones.insertMany([
     // Nuevos Comienzos - idsAlbumes[25]
     {
         albumId: idsAlbumes[25],
-        nombreAlbum: "Nuevos Comienzos",
-        artistaId: idsArtistas[12],
-        nombreArtista: "Renata Castillo",
         titulo: "Hoy comienza",
         duracionSegundos: 210,
         numeroPista: 1,
@@ -1865,9 +1576,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[25],
-        nombreAlbum: "Nuevos Comienzos",
-        artistaId: idsArtistas[12],
-        nombreArtista: "Renata Castillo",
         titulo: "Un nuevo sol",
         duracionSegundos: 190,
         numeroPista: 2,
@@ -1875,9 +1583,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[25],
-        nombreAlbum: "Nuevos Comienzos",
-        artistaId: idsArtistas[12],
-        nombreArtista: "Renata Castillo",
         titulo: "Sin mirar atrás",
         duracionSegundos: 225,
         numeroPista: 3,
@@ -1891,9 +1596,6 @@ db.canciones.insertMany([
     // Cenizas - idsAlbumes[26]
     {
         albumId: idsAlbumes[26],
-        nombreAlbum: "Cenizas",
-        artistaId: idsArtistas[13],
-        nombreArtista: "Sebastián Luna",
         titulo: "Lo que quedó",
         duracionSegundos: 225,
         numeroPista: 1,
@@ -1901,9 +1603,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[26],
-        nombreAlbum: "Cenizas",
-        artistaId: idsArtistas[13],
-        nombreArtista: "Sebastián Luna",
         titulo: "Fuego apagado",
         duracionSegundos: 240,
         numeroPista: 2,
@@ -1911,9 +1610,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[26],
-        nombreAlbum: "Cenizas",
-        artistaId: idsArtistas[13],
-        nombreArtista: "Sebastián Luna",
         titulo: "Renacer del polvo",
         duracionSegundos: 215,
         numeroPista: 3,
@@ -1923,9 +1619,6 @@ db.canciones.insertMany([
     // Tormenta - idsAlbumes[27]
     {
         albumId: idsAlbumes[27],
-        nombreAlbum: "Tormenta",
-        artistaId: idsArtistas[13],
-        nombreArtista: "Sebastián Luna",
         titulo: "Truenos",
         duracionSegundos: 230,
         numeroPista: 1,
@@ -1933,9 +1626,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[27],
-        nombreAlbum: "Tormenta",
-        artistaId: idsArtistas[13],
-        nombreArtista: "Sebastián Luna",
         titulo: "Lluvia de fuego",
         duracionSegundos: 250,
         numeroPista: 2,
@@ -1943,9 +1633,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[27],
-        nombreAlbum: "Tormenta",
-        artistaId: idsArtistas[13],
-        nombreArtista: "Sebastián Luna",
         titulo: "Después del caos",
         duracionSegundos: 220,
         numeroPista: 3,
@@ -1959,9 +1646,6 @@ db.canciones.insertMany([
     // Flores de Invierno - idsAlbumes[28]
     {
         albumId: idsAlbumes[28],
-        nombreAlbum: "Flores de Invierno",
-        artistaId: idsArtistas[14],
-        nombreArtista: "Elena Vargas",
         titulo: "Nieve y pétalos",
         duracionSegundos: 190,
         numeroPista: 1,
@@ -1969,9 +1653,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[28],
-        nombreAlbum: "Flores de Invierno",
-        artistaId: idsArtistas[14],
-        nombreArtista: "Elena Vargas",
         titulo: "Frío en abril",
         duracionSegundos: 205,
         numeroPista: 2,
@@ -1979,9 +1660,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[28],
-        nombreAlbum: "Flores de Invierno",
-        artistaId: idsArtistas[14],
-        nombreArtista: "Elena Vargas",
         titulo: "Flor de hielo",
         duracionSegundos: 185,
         numeroPista: 3,
@@ -1991,9 +1669,6 @@ db.canciones.insertMany([
     // El Otro Lado - idsAlbumes[29]
     {
         albumId: idsAlbumes[29],
-        nombreAlbum: "El Otro Lado",
-        artistaId: idsArtistas[14],
-        nombreArtista: "Elena Vargas",
         titulo: "Puerta abierta",
         duracionSegundos: 215,
         numeroPista: 1,
@@ -2001,9 +1676,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[29],
-        nombreAlbum: "El Otro Lado",
-        artistaId: idsArtistas[14],
-        nombreArtista: "Elena Vargas",
         titulo: "Más allá",
         duracionSegundos: 200,
         numeroPista: 2,
@@ -2011,9 +1683,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[29],
-        nombreAlbum: "El Otro Lado",
-        artistaId: idsArtistas[14],
-        nombreArtista: "Elena Vargas",
         titulo: "Nuevo amanecer",
         duracionSegundos: 225,
         numeroPista: 3,
@@ -2027,9 +1696,6 @@ db.canciones.insertMany([
     // Luces de Medianoche - idsAlbumes[30]
     {
         albumId: idsAlbumes[30],
-        nombreAlbum: "Luces de Medianoche",
-        artistaId: idsArtistas[15],
-        nombreArtista: "Los Ecos del Norte",
         titulo: "Ecos en la ciudad",
         duracionSegundos: 240,
         numeroPista: 1,
@@ -2037,9 +1703,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[30],
-        nombreAlbum: "Luces de Medianoche",
-        artistaId: idsArtistas[15],
-        nombreArtista: "Los Ecos del Norte",
         titulo: "Asfalto",
         duracionSegundos: 215,
         numeroPista: 2,
@@ -2047,9 +1710,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[30],
-        nombreAlbum: "Luces de Medianoche",
-        artistaId: idsArtistas[15],
-        nombreArtista: "Los Ecos del Norte",
         titulo: "Último tren",
         duracionSegundos: 252,
         numeroPista: 3,
@@ -2059,9 +1719,6 @@ db.canciones.insertMany([
     // Fuego y Niebla - idsAlbumes[31]
     {
         albumId: idsAlbumes[31],
-        nombreAlbum: "Fuego y Niebla",
-        artistaId: idsArtistas[15],
-        nombreArtista: "Los Ecos del Norte",
         titulo: "Chispa",
         duracionSegundos: 201,
         numeroPista: 1,
@@ -2069,9 +1726,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[31],
-        nombreAlbum: "Fuego y Niebla",
-        artistaId: idsArtistas[15],
-        nombreArtista: "Los Ecos del Norte",
         titulo: "Neblina",
         duracionSegundos: 228,
         numeroPista: 2,
@@ -2079,9 +1733,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[31],
-        nombreAlbum: "Fuego y Niebla",
-        artistaId: idsArtistas[15],
-        nombreArtista: "Los Ecos del Norte",
         titulo: "Horizonte rojo",
         duracionSegundos: 235,
         numeroPista: 3,
@@ -2095,9 +1746,6 @@ db.canciones.insertMany([
     // Cielos Lejanos - idsAlbumes[32]
     {
         albumId: idsAlbumes[32],
-        nombreAlbum: "Cielos Lejanos",
-        artistaId: idsArtistas[16],
-        nombreArtista: "Horizonte Azul",
         titulo: "Nubes viajeras",
         duracionSegundos: 200,
         numeroPista: 1,
@@ -2105,9 +1753,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[32],
-        nombreAlbum: "Cielos Lejanos",
-        artistaId: idsArtistas[16],
-        nombreArtista: "Horizonte Azul",
         titulo: "Cielo abierto",
         duracionSegundos: 215,
         numeroPista: 2,
@@ -2115,9 +1760,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[32],
-        nombreAlbum: "Cielos Lejanos",
-        artistaId: idsArtistas[16],
-        nombreArtista: "Horizonte Azul",
         titulo: "Viento del sur",
         duracionSegundos: 190,
         numeroPista: 3,
@@ -2127,9 +1769,6 @@ db.canciones.insertMany([
     // Horizonte Infinito - idsAlbumes[33]
     {
         albumId: idsAlbumes[33],
-        nombreAlbum: "Horizonte Infinito",
-        artistaId: idsArtistas[16],
-        nombreArtista: "Horizonte Azul",
         titulo: "Más lejos",
         duracionSegundos: 225,
         numeroPista: 1,
@@ -2137,9 +1776,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[33],
-        nombreAlbum: "Horizonte Infinito",
-        artistaId: idsArtistas[16],
-        nombreArtista: "Horizonte Azul",
         titulo: "Sin final",
         duracionSegundos: 210,
         numeroPista: 2,
@@ -2147,9 +1783,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[33],
-        nombreAlbum: "Horizonte Infinito",
-        artistaId: idsArtistas[16],
-        nombreArtista: "Horizonte Azul",
         titulo: "El último cielo",
         duracionSegundos: 230,
         numeroPista: 3,
@@ -2163,9 +1796,6 @@ db.canciones.insertMany([
     // Caída Libre - idsAlbumes[34]
     {
         albumId: idsAlbumes[34],
-        nombreAlbum: "Caída Libre",
-        artistaId: idsArtistas[17],
-        nombreArtista: "Vértigo",
         titulo: "Sin gravedad",
         duracionSegundos: 225,
         numeroPista: 1,
@@ -2173,9 +1803,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[34],
-        nombreAlbum: "Caída Libre",
-        artistaId: idsArtistas[17],
-        nombreArtista: "Vértigo",
         titulo: "Al borde",
         duracionSegundos: 240,
         numeroPista: 2,
@@ -2183,9 +1810,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[34],
-        nombreAlbum: "Caída Libre",
-        artistaId: idsArtistas[17],
-        nombreArtista: "Vértigo",
         titulo: "Descontrol",
         duracionSegundos: 215,
         numeroPista: 3,
@@ -2195,9 +1819,6 @@ db.canciones.insertMany([
     // Gravedad - idsAlbumes[35]
     {
         albumId: idsAlbumes[35],
-        nombreAlbum: "Gravedad",
-        artistaId: idsArtistas[17],
-        nombreArtista: "Vértigo",
         titulo: "Atracción",
         duracionSegundos: 230,
         numeroPista: 1,
@@ -2205,9 +1826,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[35],
-        nombreAlbum: "Gravedad",
-        artistaId: idsArtistas[17],
-        nombreArtista: "Vértigo",
         titulo: "Órbita",
         duracionSegundos: 245,
         numeroPista: 2,
@@ -2215,9 +1833,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[35],
-        nombreAlbum: "Gravedad",
-        artistaId: idsArtistas[17],
-        nombreArtista: "Vértigo",
         titulo: "Caer contigo",
         duracionSegundos: 210,
         numeroPista: 3,
@@ -2231,9 +1846,6 @@ db.canciones.insertMany([
     // Electricidad - idsAlbumes[36]
     {
         albumId: idsAlbumes[36],
-        nombreAlbum: "Electricidad",
-        artistaId: idsArtistas[18],
-        nombreArtista: "Luna Eléctrica",
         titulo: "Descarga",
         duracionSegundos: 240,
         numeroPista: 1,
@@ -2241,9 +1853,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[36],
-        nombreAlbum: "Electricidad",
-        artistaId: idsArtistas[18],
-        nombreArtista: "Luna Eléctrica",
         titulo: "Voltaje",
         duracionSegundos: 225,
         numeroPista: 2,
@@ -2251,9 +1860,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[36],
-        nombreAlbum: "Electricidad",
-        artistaId: idsArtistas[18],
-        nombreArtista: "Luna Eléctrica",
         titulo: "Energía nocturna",
         duracionSegundos: 255,
         numeroPista: 3,
@@ -2263,9 +1869,6 @@ db.canciones.insertMany([
     // Desconexión - idsAlbumes[37]
     {
         albumId: idsAlbumes[37],
-        nombreAlbum: "Desconexión",
-        artistaId: idsArtistas[18],
-        nombreArtista: "Luna Eléctrica",
         titulo: "Modo avión",
         duracionSegundos: 220,
         numeroPista: 1,
@@ -2273,9 +1876,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[37],
-        nombreAlbum: "Desconexión",
-        artistaId: idsArtistas[18],
-        nombreArtista: "Luna Eléctrica",
         titulo: "Silencio digital",
         duracionSegundos: 235,
         numeroPista: 2,
@@ -2283,9 +1883,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[37],
-        nombreAlbum: "Desconexión",
-        artistaId: idsArtistas[18],
-        nombreArtista: "Luna Eléctrica",
         titulo: "Reiniciar",
         duracionSegundos: 250,
         numeroPista: 3,
@@ -2299,9 +1896,6 @@ db.canciones.insertMany([
     // Rutas Perdidas - idsAlbumes[38]
     {
         albumId: idsAlbumes[38],
-        nombreAlbum: "Rutas Perdidas",
-        artistaId: idsArtistas[19],
-        nombreArtista: "Los Viajeros",
         titulo: "Maletas listas",
         duracionSegundos: 200,
         numeroPista: 1,
@@ -2309,9 +1903,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[38],
-        nombreAlbum: "Rutas Perdidas",
-        artistaId: idsArtistas[19],
-        nombreArtista: "Los Viajeros",
         titulo: "Estación central",
         duracionSegundos: 215,
         numeroPista: 2,
@@ -2319,9 +1910,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[38],
-        nombreAlbum: "Rutas Perdidas",
-        artistaId: idsArtistas[19],
-        nombreArtista: "Los Viajeros",
         titulo: "Vagón vacío",
         duracionSegundos: 190,
         numeroPista: 3,
@@ -2331,9 +1919,6 @@ db.canciones.insertMany([
     // Kilómetro Final - idsAlbumes[39]
     {
         albumId: idsAlbumes[39],
-        nombreAlbum: "Kilómetro Final",
-        artistaId: idsArtistas[19],
-        nombreArtista: "Los Viajeros",
         titulo: "Última parada",
         duracionSegundos: 225,
         numeroPista: 1,
@@ -2341,9 +1926,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[39],
-        nombreAlbum: "Kilómetro Final",
-        artistaId: idsArtistas[19],
-        nombreArtista: "Los Viajeros",
         titulo: "Carreteras nuevas",
         duracionSegundos: 210,
         numeroPista: 2,
@@ -2351,9 +1933,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[39],
-        nombreAlbum: "Kilómetro Final",
-        artistaId: idsArtistas[19],
-        nombreArtista: "Los Viajeros",
         titulo: "Llegar a casa",
         duracionSegundos: 230,
         numeroPista: 3,
@@ -2367,9 +1946,6 @@ db.canciones.insertMany([
     // Instinto - idsAlbumes[40]
     {
         albumId: idsAlbumes[40],
-        nombreAlbum: "Instinto",
-        artistaId: idsArtistas[20],
-        nombreArtista: "Ritmo Salvaje",
         titulo: "Sin control",
         duracionSegundos: 230,
         numeroPista: 1,
@@ -2377,9 +1953,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[40],
-        nombreAlbum: "Instinto",
-        artistaId: idsArtistas[20],
-        nombreArtista: "Ritmo Salvaje",
         titulo: "Animal",
         duracionSegundos: 245,
         numeroPista: 2,
@@ -2387,9 +1960,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[40],
-        nombreAlbum: "Instinto",
-        artistaId: idsArtistas[20],
-        nombreArtista: "Ritmo Salvaje",
         titulo: "Piel de acero",
         duracionSegundos: 220,
         numeroPista: 3,
@@ -2399,9 +1969,6 @@ db.canciones.insertMany([
     // Furia - idsAlbumes[41]
     {
         albumId: idsAlbumes[41],
-        nombreAlbum: "Furia",
-        artistaId: idsArtistas[20],
-        nombreArtista: "Ritmo Salvaje",
         titulo: "Explosión",
         duracionSegundos: 235,
         numeroPista: 1,
@@ -2409,9 +1976,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[41],
-        nombreAlbum: "Furia",
-        artistaId: idsArtistas[20],
-        nombreArtista: "Ritmo Salvaje",
         titulo: "Romper las reglas",
         duracionSegundos: 250,
         numeroPista: 2,
@@ -2419,9 +1983,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[41],
-        nombreAlbum: "Furia",
-        artistaId: idsArtistas[20],
-        nombreArtista: "Ritmo Salvaje",
         titulo: "Último golpe",
         duracionSegundos: 225,
         numeroPista: 3,
@@ -2435,9 +1996,6 @@ db.canciones.insertMany([
     // Sombras - idsAlbumes[42]
     {
         albumId: idsAlbumes[42],
-        nombreAlbum: "Sombras",
-        artistaId: idsArtistas[21],
-        nombreArtista: "Niebla Roja",
         titulo: "En la penumbra",
         duracionSegundos: 230,
         numeroPista: 1,
@@ -2445,9 +2003,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[42],
-        nombreAlbum: "Sombras",
-        artistaId: idsArtistas[21],
-        nombreArtista: "Niebla Roja",
         titulo: "Espectros",
         duracionSegundos: 245,
         numeroPista: 2,
@@ -2455,9 +2010,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[42],
-        nombreAlbum: "Sombras",
-        artistaId: idsArtistas[21],
-        nombreArtista: "Niebla Roja",
         titulo: "Noche eterna",
         duracionSegundos: 220,
         numeroPista: 3,
@@ -2467,9 +2019,6 @@ db.canciones.insertMany([
     // Rojo Carmesí - idsAlbumes[43]
     {
         albumId: idsAlbumes[43],
-        nombreAlbum: "Rojo Carmesí",
-        artistaId: idsArtistas[21],
-        nombreArtista: "Niebla Roja",
         titulo: "Sangre y fuego",
         duracionSegundos: 235,
         numeroPista: 1,
@@ -2477,9 +2026,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[43],
-        nombreAlbum: "Rojo Carmesí",
-        artistaId: idsArtistas[21],
-        nombreArtista: "Niebla Roja",
         titulo: "Llamas",
         duracionSegundos: 250,
         numeroPista: 2,
@@ -2487,9 +2033,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[43],
-        nombreAlbum: "Rojo Carmesí",
-        artistaId: idsArtistas[21],
-        nombreArtista: "Niebla Roja",
         titulo: "Después del fuego",
         duracionSegundos: 225,
         numeroPista: 3,
@@ -2503,9 +2046,6 @@ db.canciones.insertMany([
     // Mareas - idsAlbumes[44]
     {
         albumId: idsAlbumes[44],
-        nombreAlbum: "Mareas",
-        artistaId: idsArtistas[22],
-        nombreArtista: "Mar Abierto",
         titulo: "Agua salada",
         duracionSegundos: 195,
         numeroPista: 1,
@@ -2513,9 +2053,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[44],
-        nombreAlbum: "Mareas",
-        artistaId: idsArtistas[22],
-        nombreArtista: "Mar Abierto",
         titulo: "Arena",
         duracionSegundos: 210,
         numeroPista: 2,
@@ -2523,9 +2060,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[44],
-        nombreAlbum: "Mareas",
-        artistaId: idsArtistas[22],
-        nombreArtista: "Mar Abierto",
         titulo: "Olas tranquilas",
         duracionSegundos: 185,
         numeroPista: 3,
@@ -2535,9 +2069,6 @@ db.canciones.insertMany([
     // Océanos - idsAlbumes[45]
     {
         albumId: idsAlbumes[45],
-        nombreAlbum: "Océanos",
-        artistaId: idsArtistas[22],
-        nombreArtista: "Mar Abierto",
         titulo: "Mar profundo",
         duracionSegundos: 220,
         numeroPista: 1,
@@ -2545,9 +2076,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[45],
-        nombreAlbum: "Océanos",
-        artistaId: idsArtistas[22],
-        nombreArtista: "Mar Abierto",
         titulo: "Navegantes",
         duracionSegundos: 205,
         numeroPista: 2,
@@ -2555,9 +2083,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[45],
-        nombreAlbum: "Océanos",
-        artistaId: idsArtistas[22],
-        nombreArtista: "Mar Abierto",
         titulo: "La última ola",
         duracionSegundos: 230,
         numeroPista: 3,
@@ -2571,9 +2096,6 @@ db.canciones.insertMany([
     // Luz Artificial - idsAlbumes[46]
     {
         albumId: idsAlbumes[46],
-        nombreAlbum: "Luz Artificial",
-        artistaId: idsArtistas[23],
-        nombreArtista: "Neón",
         titulo: "Ciudad brillante",
         duracionSegundos: 230,
         numeroPista: 1,
@@ -2581,9 +2103,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[46],
-        nombreAlbum: "Luz Artificial",
-        artistaId: idsArtistas[23],
-        nombreArtista: "Neón",
         titulo: "Luces de neón",
         duracionSegundos: 245,
         numeroPista: 2,
@@ -2591,9 +2110,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[46],
-        nombreAlbum: "Luz Artificial",
-        artistaId: idsArtistas[23],
-        nombreArtista: "Neón",
         titulo: "Noche sintética",
         duracionSegundos: 220,
         numeroPista: 3,
@@ -2603,9 +2119,6 @@ db.canciones.insertMany([
     // Pulsaciones - idsAlbumes[47]
     {
         albumId: idsAlbumes[47],
-        nombreAlbum: "Pulsaciones",
-        artistaId: idsArtistas[23],
-        nombreArtista: "Neón",
         titulo: "Latido eléctrico",
         duracionSegundos: 235,
         numeroPista: 1,
@@ -2613,9 +2126,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[47],
-        nombreAlbum: "Pulsaciones",
-        artistaId: idsArtistas[23],
-        nombreArtista: "Neón",
         titulo: "Ritmo artificial",
         duracionSegundos: 250,
         numeroPista: 2,
@@ -2623,9 +2133,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[47],
-        nombreAlbum: "Pulsaciones",
-        artistaId: idsArtistas[23],
-        nombreArtista: "Neón",
         titulo: "Bajo la luz",
         duracionSegundos: 225,
         numeroPista: 3,
@@ -2639,9 +2146,6 @@ db.canciones.insertMany([
     // Tierra Extraña - idsAlbumes[48]
     {
         albumId: idsAlbumes[48],
-        nombreAlbum: "Tierra Extraña",
-        artistaId: idsArtistas[24],
-        nombreArtista: "Los Errantes",
         titulo: "Pueblo fantasma",
         duracionSegundos: 230,
         numeroPista: 1,
@@ -2649,9 +2153,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[48],
-        nombreAlbum: "Tierra Extraña",
-        artistaId: idsArtistas[24],
-        nombreArtista: "Los Errantes",
         titulo: "Caminante",
         duracionSegundos: 215,
         numeroPista: 2,
@@ -2659,9 +2160,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[48],
-        nombreAlbum: "Tierra Extraña",
-        artistaId: idsArtistas[24],
-        nombreArtista: "Los Errantes",
         titulo: "Sin hogar",
         duracionSegundos: 245,
         numeroPista: 3,
@@ -2671,9 +2169,6 @@ db.canciones.insertMany([
     // Caminos - idsAlbumes[49]
     {
         albumId: idsAlbumes[49],
-        nombreAlbum: "Caminos",
-        artistaId: idsArtistas[24],
-        nombreArtista: "Los Errantes",
         titulo: "Cruce de caminos",
         duracionSegundos: 220,
         numeroPista: 1,
@@ -2681,9 +2176,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[49],
-        nombreAlbum: "Caminos",
-        artistaId: idsArtistas[24],
-        nombreArtista: "Los Errantes",
         titulo: "Polvo en los zapatos",
         duracionSegundos: 235,
         numeroPista: 2,
@@ -2691,9 +2183,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[49],
-        nombreAlbum: "Caminos",
-        artistaId: idsArtistas[24],
-        nombreArtista: "Los Errantes",
         titulo: "Sin destino",
         duracionSegundos: 210,
         numeroPista: 3,
@@ -2707,9 +2196,6 @@ db.canciones.insertMany([
     // Fragmentos - idsAlbumes[50]
     {
         albumId: idsAlbumes[50],
-        nombreAlbum: "Fragmentos",
-        artistaId: idsArtistas[25],
-        nombreArtista: "Prisma",
         titulo: "Piezas de cristal",
         duracionSegundos: 195,
         numeroPista: 1,
@@ -2717,9 +2203,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[50],
-        nombreAlbum: "Fragmentos",
-        artistaId: idsArtistas[25],
-        nombreArtista: "Prisma",
         titulo: "Rompecabezas",
         duracionSegundos: 210,
         numeroPista: 2,
@@ -2727,9 +2210,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[50],
-        nombreAlbum: "Fragmentos",
-        artistaId: idsArtistas[25],
-        nombreArtista: "Prisma",
         titulo: "Mil colores",
         duracionSegundos: 185,
         numeroPista: 3,
@@ -2739,9 +2219,6 @@ db.canciones.insertMany([
     // Transparencia - idsAlbumes[51]
     {
         albumId: idsAlbumes[51],
-        nombreAlbum: "Transparencia",
-        artistaId: idsArtistas[25],
-        nombreArtista: "Prisma",
         titulo: "Cristal",
         duracionSegundos: 215,
         numeroPista: 1,
@@ -2749,9 +2226,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[51],
-        nombreAlbum: "Transparencia",
-        artistaId: idsArtistas[25],
-        nombreArtista: "Prisma",
         titulo: "A través de ti",
         duracionSegundos: 200,
         numeroPista: 2,
@@ -2759,9 +2233,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[51],
-        nombreAlbum: "Transparencia",
-        artistaId: idsArtistas[25],
-        nombreArtista: "Prisma",
         titulo: "Reflejos de luz",
         duracionSegundos: 225,
         numeroPista: 3,
@@ -2775,9 +2246,6 @@ db.canciones.insertMany([
     // Ruido Blanco - idsAlbumes[52]
     {
         albumId: idsAlbumes[52],
-        nombreAlbum: "Ruido Blanco",
-        artistaId: idsArtistas[26],
-        nombreArtista: "Frecuencia Cero",
         titulo: "Interferencia",
         duracionSegundos: 230,
         numeroPista: 1,
@@ -2785,9 +2253,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[52],
-        nombreAlbum: "Ruido Blanco",
-        artistaId: idsArtistas[26],
-        nombreArtista: "Frecuencia Cero",
         titulo: "Estática",
         duracionSegundos: 245,
         numeroPista: 2,
@@ -2795,9 +2260,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[52],
-        nombreAlbum: "Ruido Blanco",
-        artistaId: idsArtistas[26],
-        nombreArtista: "Frecuencia Cero",
         titulo: "Sin señal",
         duracionSegundos: 220,
         numeroPista: 3,
@@ -2807,9 +2269,6 @@ db.canciones.insertMany([
     // Señales - idsAlbumes[53]
     {
         albumId: idsAlbumes[53],
-        nombreAlbum: "Señales",
-        artistaId: idsArtistas[26],
-        nombreArtista: "Frecuencia Cero",
         titulo: "Código perdido",
         duracionSegundos: 235,
         numeroPista: 1,
@@ -2817,9 +2276,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[53],
-        nombreAlbum: "Señales",
-        artistaId: idsArtistas[26],
-        nombreArtista: "Frecuencia Cero",
         titulo: "Mensaje oculto",
         duracionSegundos: 250,
         numeroPista: 2,
@@ -2827,9 +2283,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[53],
-        nombreAlbum: "Señales",
-        artistaId: idsArtistas[26],
-        nombreArtista: "Frecuencia Cero",
         titulo: "Frecuencia perdida",
         duracionSegundos: 225,
         numeroPista: 3,
@@ -2843,9 +2296,6 @@ db.canciones.insertMany([
     // Jardines Secretos - idsAlbumes[54]
     {
         albumId: idsAlbumes[54],
-        nombreAlbum: "Jardines Secretos",
-        artistaId: idsArtistas[27],
-        nombreArtista: "Jardín Lunar",
         titulo: "Entre las flores",
         duracionSegundos: 190,
         numeroPista: 1,
@@ -2853,9 +2303,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[54],
-        nombreAlbum: "Jardines Secretos",
-        artistaId: idsArtistas[27],
-        nombreArtista: "Jardín Lunar",
         titulo: "Mariposas nocturnas",
         duracionSegundos: 205,
         numeroPista: 2,
@@ -2863,9 +2310,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[54],
-        nombreAlbum: "Jardines Secretos",
-        artistaId: idsArtistas[27],
-        nombreArtista: "Jardín Lunar",
         titulo: "Raíces",
         duracionSegundos: 185,
         numeroPista: 3,
@@ -2875,9 +2319,6 @@ db.canciones.insertMany([
     // Luz de Luna - idsAlbumes[55]
     {
         albumId: idsAlbumes[55],
-        nombreAlbum: "Luz de Luna",
-        artistaId: idsArtistas[27],
-        nombreArtista: "Jardín Lunar",
         titulo: "Noche plateada",
         duracionSegundos: 215,
         numeroPista: 1,
@@ -2885,9 +2326,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[55],
-        nombreAlbum: "Luz de Luna",
-        artistaId: idsArtistas[27],
-        nombreArtista: "Jardín Lunar",
         titulo: "Sueños de jardín",
         duracionSegundos: 200,
         numeroPista: 2,
@@ -2895,9 +2333,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[55],
-        nombreAlbum: "Luz de Luna",
-        artistaId: idsArtistas[27],
-        nombreArtista: "Jardín Lunar",
         titulo: "Bajo las estrellas",
         duracionSegundos: 225,
         numeroPista: 3,
@@ -2911,9 +2346,6 @@ db.canciones.insertMany([
     // Ondas - idsAlbumes[56]
     {
         albumId: idsAlbumes[56],
-        nombreAlbum: "Ondas",
-        artistaId: idsArtistas[28],
-        nombreArtista: "Código Sonoro",
         titulo: "Señal de entrada",
         duracionSegundos: 240,
         numeroPista: 1,
@@ -2921,9 +2353,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[56],
-        nombreAlbum: "Ondas",
-        artistaId: idsArtistas[28],
-        nombreArtista: "Código Sonoro",
         titulo: "Vibración",
         duracionSegundos: 225,
         numeroPista: 2,
@@ -2931,9 +2360,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[56],
-        nombreAlbum: "Ondas",
-        artistaId: idsArtistas[28],
-        nombreArtista: "Código Sonoro",
         titulo: "Eco digital",
         duracionSegundos: 255,
         numeroPista: 3,
@@ -2943,9 +2369,6 @@ db.canciones.insertMany([
     // Resonancia - idsAlbumes[57]
     {
         albumId: idsAlbumes[57],
-        nombreAlbum: "Resonancia",
-        artistaId: idsArtistas[28],
-        nombreArtista: "Código Sonoro",
         titulo: "Reverberación",
         duracionSegundos: 220,
         numeroPista: 1,
@@ -2953,9 +2376,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[57],
-        nombreAlbum: "Resonancia",
-        artistaId: idsArtistas[28],
-        nombreArtista: "Código Sonoro",
         titulo: "Onda sonora",
         duracionSegundos: 235,
         numeroPista: 2,
@@ -2963,9 +2383,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[57],
-        nombreAlbum: "Resonancia",
-        artistaId: idsArtistas[28],
-        nombreArtista: "Código Sonoro",
         titulo: "Última frecuencia",
         duracionSegundos: 250,
         numeroPista: 3,
@@ -2979,9 +2396,6 @@ db.canciones.insertMany([
     // El Último Verano - idsAlbumes[58]
     {
         albumId: idsAlbumes[58],
-        nombreAlbum: "El Último Verano",
-        artistaId: idsArtistas[29],
-        nombreArtista: "Los Últimos Días",
         titulo: "Sol de agosto",
         duracionSegundos: 230,
         numeroPista: 1,
@@ -2989,9 +2403,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[58],
-        nombreAlbum: "El Último Verano",
-        artistaId: idsArtistas[29],
-        nombreArtista: "Los Últimos Días",
         titulo: "Arena caliente",
         duracionSegundos: 215,
         numeroPista: 2,
@@ -2999,9 +2410,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[58],
-        nombreAlbum: "El Último Verano",
-        artistaId: idsArtistas[29],
-        nombreArtista: "Los Últimos Días",
         titulo: "Adiós al verano",
         duracionSegundos: 245,
         numeroPista: 3,
@@ -3011,9 +2419,6 @@ db.canciones.insertMany([
     // Días Grises - idsAlbumes[59]
     {
         albumId: idsAlbumes[59],
-        nombreAlbum: "Días Grises",
-        artistaId: idsArtistas[29],
-        nombreArtista: "Los Últimos Días",
         titulo: "Cielo nublado",
         duracionSegundos: 220,
         numeroPista: 1,
@@ -3021,9 +2426,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[59],
-        nombreAlbum: "Días Grises",
-        artistaId: idsArtistas[29],
-        nombreArtista: "Los Últimos Días",
         titulo: "Última llamada",
         duracionSegundos: 235,
         numeroPista: 2,
@@ -3031,9 +2433,6 @@ db.canciones.insertMany([
     },
     {
         albumId: idsAlbumes[59],
-        nombreAlbum: "Días Grises",
-        artistaId: idsArtistas[29],
-        nombreArtista: "Los Últimos Días",
         titulo: "Cuando todo termine",
         duracionSegundos: 250,
         numeroPista: 3,

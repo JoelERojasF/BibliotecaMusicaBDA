@@ -23,6 +23,13 @@ public class FavoritoEntidad {
     public FavoritoEntidad() {
     }
 
+    public FavoritoEntidad(TipoFavoritoEnum tipo, ObjectId idItem, GeneroMusicalEnum generoMusical, LocalDateTime fechaHoraAgregado) {
+        this.tipo = tipo;
+        this.idItem = idItem;
+        this.generoMusical = generoMusical;
+        this.fechaHoraAgregado = fechaHoraAgregado;
+    }
+
     public FavoritoEntidad(ObjectId id, TipoFavoritoEnum tipo, ObjectId idItem, GeneroMusicalEnum generoMusical, LocalDateTime fechaHoraAgregado) {
         this.id = id;
         this.tipo = tipo;
@@ -30,6 +37,8 @@ public class FavoritoEntidad {
         this.generoMusical = generoMusical;
         this.fechaHoraAgregado = fechaHoraAgregado;
     }
+    
+    
 
     public ObjectId getId() {
         return id;

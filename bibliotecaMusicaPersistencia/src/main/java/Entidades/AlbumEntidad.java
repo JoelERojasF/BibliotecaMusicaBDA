@@ -15,6 +15,7 @@ import org.bson.types.ObjectId;
  */
 public class AlbumEntidad {
     private ObjectId id;
+    private ObjectId idArtista;
     private String nombre;
     private String imagenPortadaURL;
     private LocalDate fechaLanzamiento;
@@ -24,22 +25,47 @@ public class AlbumEntidad {
     public AlbumEntidad() {
     }
 
-    public AlbumEntidad(ObjectId id, String nombre, String imagenPortadaURL, LocalDate fechaLanzamiento, GeneroMusicalEnum generoMusical) {
-        this.id = id;
+    public AlbumEntidad(String nombre, LocalDate fechaLanzamiento, GeneroMusicalEnum generoMusical) {
+        this.nombre = nombre;
+        this.fechaLanzamiento = fechaLanzamiento;
+        this.generoMusical = generoMusical;
+    }
+
+    public AlbumEntidad(String nombre, String imagenPortadaURL, LocalDate fechaLanzamiento, GeneroMusicalEnum generoMusical) {
         this.nombre = nombre;
         this.imagenPortadaURL = imagenPortadaURL;
         this.fechaLanzamiento = fechaLanzamiento;
         this.generoMusical = generoMusical;
     }
 
-    public AlbumEntidad(ObjectId id, String nombre, String imagenPortadaURL, LocalDate fechaLanzamiento, GeneroMusicalEnum generoMusical, List<CancionEntidad> canciones) {
-        this.id = id;
+    public AlbumEntidad(String nombre, String imagenPortadaURL, LocalDate fechaLanzamiento, GeneroMusicalEnum generoMusical, List<CancionEntidad> canciones) {
         this.nombre = nombre;
         this.imagenPortadaURL = imagenPortadaURL;
         this.fechaLanzamiento = fechaLanzamiento;
         this.generoMusical = generoMusical;
         this.canciones = canciones;
     }
+
+    public AlbumEntidad(ObjectId idArtista, String nombre, String imagenPortadaURL, LocalDate fechaLanzamiento, GeneroMusicalEnum generoMusical, List<CancionEntidad> canciones) {
+        this.idArtista = idArtista;
+        this.nombre = nombre;
+        this.imagenPortadaURL = imagenPortadaURL;
+        this.fechaLanzamiento = fechaLanzamiento;
+        this.generoMusical = generoMusical;
+        this.canciones = canciones;
+    }
+
+    public AlbumEntidad(ObjectId id, ObjectId idArtista, String nombre, String imagenPortadaURL, LocalDate fechaLanzamiento, GeneroMusicalEnum generoMusical, List<CancionEntidad> canciones) {
+        this.id = id;
+        this.idArtista = idArtista;
+        this.nombre = nombre;
+        this.imagenPortadaURL = imagenPortadaURL;
+        this.fechaLanzamiento = fechaLanzamiento;
+        this.generoMusical = generoMusical;
+        this.canciones = canciones;
+    }
+    
+    
 
     public ObjectId getId() {
         return id;
@@ -89,10 +115,18 @@ public class AlbumEntidad {
         this.canciones = canciones;
     }
 
+    public ObjectId getIdArtista() {
+        return idArtista;
+    }
+
+    public void setIdArtista(ObjectId idArtista) {
+        this.idArtista = idArtista;
+    }
+
     @Override
     public String toString() {
-        return "AlbumEntidad{" + "id=" + id + ", nombre=" + nombre + ", imagenPortadaURL=" + imagenPortadaURL + ", fechaLanzamiento=" + fechaLanzamiento + ", generoMusical=" + generoMusical + ", canciones=" + canciones + '}';
+        return "AlbumEntidad{" + "id=" + id + ", idArtista=" + idArtista + ", nombre=" + nombre + ", imagenPortadaURL=" + imagenPortadaURL + ", fechaLanzamiento=" + fechaLanzamiento + ", generoMusical=" + generoMusical + ", canciones=" + canciones + '}';
     }
-    
+   
     
 }

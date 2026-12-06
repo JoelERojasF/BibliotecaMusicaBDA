@@ -14,7 +14,7 @@ import static org.bson.codecs.configuration.CodecRegistries.fromRegistries;
 import org.bson.codecs.configuration.CodecRegistry;
 import org.bson.codecs.pojo.PojoCodecProvider;
 
-public class ConexionDAO implements IConexion {
+public class Conexion implements IConexion {
 
     @Override
     public MongoDatabase conexion() {

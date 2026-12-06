@@ -24,12 +24,26 @@ public class UsuarioEntidad {
     public UsuarioEntidad() {
     }
 
-    public UsuarioEntidad(ObjectId id, String nombre, String contrasena, String correo, String fotoPerfilUrl) {
-        this.id = id;
+    public UsuarioEntidad(String nombre, String contrasena, String correo) {
+        this.nombre = nombre;
+        this.contrasena = contrasena;
+        this.correo = correo;
+    }
+
+    public UsuarioEntidad(String nombre, String contrasena, String correo, String fotoPerfilUrl) {
         this.nombre = nombre;
         this.contrasena = contrasena;
         this.correo = correo;
         this.fotoPerfilUrl = fotoPerfilUrl;
+    }
+
+    public UsuarioEntidad(String nombre, String contrasena, String correo, String fotoPerfilUrl, List<FavoritoEntidad> listaFavoritos, List<GeneroMusicalEnum> listaNegra) {
+        this.nombre = nombre;
+        this.contrasena = contrasena;
+        this.correo = correo;
+        this.fotoPerfilUrl = fotoPerfilUrl;
+        this.listaFavoritos = listaFavoritos;
+        this.listaNegra = listaNegra;
     }
 
     public UsuarioEntidad(ObjectId id, String nombre, String contrasena, String correo, String fotoPerfilUrl, List<FavoritoEntidad> listaFavoritos, List<GeneroMusicalEnum> listaNegra) {
@@ -41,6 +55,8 @@ public class UsuarioEntidad {
         this.listaFavoritos = listaFavoritos;
         this.listaNegra = listaNegra;
     }
+    
+    
 
     public ObjectId getId() {
         return id;

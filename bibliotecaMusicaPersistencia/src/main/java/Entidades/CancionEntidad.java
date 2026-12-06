@@ -4,6 +4,7 @@
  */
 package Entidades;
 
+import Enums.GeneroMusicalEnum;
 import org.bson.types.ObjectId;
 
 /**
@@ -12,17 +13,40 @@ import org.bson.types.ObjectId;
  */
 public class CancionEntidad {
     private ObjectId id;
+    private ObjectId idAlbum;
     private String titulo;
+    private Integer numeroPista;
     private Integer segundosDuracion;
+    private GeneroMusicalEnum generoMusical;
 
     public CancionEntidad() {
     }
 
-    public CancionEntidad(ObjectId id, String titulo, Integer segundosDuracion) {
-        this.id = id;
+    public CancionEntidad(String titulo, Integer numeroPista, Integer segundosDuracion, GeneroMusicalEnum generoMusical) {
         this.titulo = titulo;
+        this.numeroPista = numeroPista;
         this.segundosDuracion = segundosDuracion;
+        this.generoMusical = generoMusical;
     }
+
+    public CancionEntidad(ObjectId idAlbum, String titulo, Integer numeroPista, Integer segundosDuracion, GeneroMusicalEnum generoMusical) {
+        this.idAlbum = idAlbum;
+        this.titulo = titulo;
+        this.numeroPista = numeroPista;
+        this.segundosDuracion = segundosDuracion;
+        this.generoMusical = generoMusical;
+    }    
+
+    public CancionEntidad(ObjectId id, ObjectId idAlbum, String titulo, Integer numeroPista, Integer segundosDuracion, GeneroMusicalEnum generoMusical) {
+        this.id = id;
+        this.idAlbum = idAlbum;
+        this.titulo = titulo;
+        this.numeroPista = numeroPista;
+        this.segundosDuracion = segundosDuracion;
+        this.generoMusical = generoMusical;
+    }
+    
+    
 
     public ObjectId getId() {
         return id;
@@ -48,10 +72,35 @@ public class CancionEntidad {
         this.segundosDuracion = segundosDuracion;
     }
 
+    public ObjectId getIdAlbum() {
+        return idAlbum;
+    }
+
+    public void setIdAlbum(ObjectId idAlbum) {
+        this.idAlbum = idAlbum;
+    }
+
+    public Integer getNumeroPista() {
+        return numeroPista;
+    }
+
+    public void setNumeroPista(Integer numeroPista) {
+        this.numeroPista = numeroPista;
+    }
+
+    public GeneroMusicalEnum getGeneroMusical() {
+        return generoMusical;
+    }
+
+    public void setGeneroMusical(GeneroMusicalEnum generoMusical) {
+        this.generoMusical = generoMusical;
+    }
+
     @Override
     public String toString() {
-        return "CancionEntidad{" + "id=" + id + ", titulo=" + titulo + ", segundosDuracion=" + segundosDuracion + '}';
+        return "CancionEntidad{" + "id=" + id + ", idAlbum=" + idAlbum + ", titulo=" + titulo + ", numeroPista=" + numeroPista + ", segundosDuracion=" + segundosDuracion + ", generoMusical=" + generoMusical + '}';
     }
+    
     
     
 }

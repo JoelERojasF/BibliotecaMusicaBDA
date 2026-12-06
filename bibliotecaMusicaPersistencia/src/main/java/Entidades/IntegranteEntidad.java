@@ -22,6 +22,14 @@ public class IntegranteEntidad {
     public IntegranteEntidad() {
     }
 
+    public IntegranteEntidad(String nombreCompleto, String rol, LocalDate fechaIngreso, LocalDate fechaSalida, Boolean activo) {
+        this.nombreCompleto = nombreCompleto;
+        this.rol = rol;
+        this.fechaIngreso = fechaIngreso;
+        this.fechaSalida = fechaSalida;
+        this.activo = activo;
+    }
+
     public IntegranteEntidad(ObjectId id, String nombreCompleto, String rol, LocalDate fechaIngreso, LocalDate fechaSalida, Boolean activo) {
         this.id = id;
         this.nombreCompleto = nombreCompleto;
@@ -30,6 +38,8 @@ public class IntegranteEntidad {
         this.fechaSalida = fechaSalida;
         this.activo = activo;
     }
+    
+    
 
     public ObjectId getId() {
         return id;
