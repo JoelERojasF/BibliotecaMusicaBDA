@@ -20,7 +20,6 @@ public class AlbumEntidad {
     private String imagenPortadaURL;
     private LocalDate fechaLanzamiento;
     private GeneroMusicalEnum generoMusical;
-    private List<CancionEntidad> canciones;
 
     public AlbumEntidad() {
     }
@@ -38,31 +37,21 @@ public class AlbumEntidad {
         this.generoMusical = generoMusical;
     }
 
-    public AlbumEntidad(String nombre, String imagenPortadaURL, LocalDate fechaLanzamiento, GeneroMusicalEnum generoMusical, List<CancionEntidad> canciones) {
-        this.nombre = nombre;
-        this.imagenPortadaURL = imagenPortadaURL;
-        this.fechaLanzamiento = fechaLanzamiento;
-        this.generoMusical = generoMusical;
-        this.canciones = canciones;
-    }
-
-    public AlbumEntidad(ObjectId idArtista, String nombre, String imagenPortadaURL, LocalDate fechaLanzamiento, GeneroMusicalEnum generoMusical, List<CancionEntidad> canciones) {
+    public AlbumEntidad(ObjectId idArtista, String nombre, String imagenPortadaURL, LocalDate fechaLanzamiento, GeneroMusicalEnum generoMusical) {
         this.idArtista = idArtista;
         this.nombre = nombre;
         this.imagenPortadaURL = imagenPortadaURL;
         this.fechaLanzamiento = fechaLanzamiento;
         this.generoMusical = generoMusical;
-        this.canciones = canciones;
     }
 
-    public AlbumEntidad(ObjectId id, ObjectId idArtista, String nombre, String imagenPortadaURL, LocalDate fechaLanzamiento, GeneroMusicalEnum generoMusical, List<CancionEntidad> canciones) {
+    public AlbumEntidad(ObjectId id, ObjectId idArtista, String nombre, String imagenPortadaURL, LocalDate fechaLanzamiento, GeneroMusicalEnum generoMusical) {
         this.id = id;
         this.idArtista = idArtista;
         this.nombre = nombre;
         this.imagenPortadaURL = imagenPortadaURL;
         this.fechaLanzamiento = fechaLanzamiento;
         this.generoMusical = generoMusical;
-        this.canciones = canciones;
     }
     
     
@@ -107,14 +96,6 @@ public class AlbumEntidad {
         this.generoMusical = generoMusical;
     }
 
-    public List<CancionEntidad> getCanciones() {
-        return canciones;
-    }
-
-    public void setCanciones(List<CancionEntidad> canciones) {
-        this.canciones = canciones;
-    }
-
     public ObjectId getIdArtista() {
         return idArtista;
     }
@@ -125,7 +106,7 @@ public class AlbumEntidad {
 
     @Override
     public String toString() {
-        return "AlbumEntidad{" + "id=" + id + ", idArtista=" + idArtista + ", nombre=" + nombre + ", imagenPortadaURL=" + imagenPortadaURL + ", fechaLanzamiento=" + fechaLanzamiento + ", generoMusical=" + generoMusical + ", canciones=" + canciones + '}';
+        return "AlbumEntidad{" + "id=" + id + ", idArtista=" + idArtista + ", nombre=" + nombre + ", imagenPortadaURL=" + imagenPortadaURL + ", fechaLanzamiento=" + fechaLanzamiento + ", generoMusical=" + generoMusical + '}';
     }
    
     

@@ -14,13 +14,13 @@ import org.bson.types.ObjectId;
  * @author le0jx
  */
 public interface IIntegranteDAO {
-    public IntegranteEntidad insertarIntegrante(IntegranteEntidad Integrante) throws PersistenciaException;
+    public IntegranteEntidad insertarIntegrante(ObjectId idArtista, IntegranteEntidad Integrante) throws PersistenciaException;
 
-    public IntegranteEntidad actualizarIntegrante(IntegranteEntidad Integrante) throws PersistenciaException;
+    public IntegranteEntidad actualizarIntegrante(ObjectId idArtista, IntegranteEntidad Integrante) throws PersistenciaException;
 
-    public IntegranteEntidad buscarIntegrante(ObjectId id) throws PersistenciaException;
+    public IntegranteEntidad buscarIntegrante(ObjectId idArtista, ObjectId id) throws PersistenciaException;
 
-    public IntegranteEntidad eliminarIntegrante(ObjectId id) throws PersistenciaException;
+    public IntegranteEntidad eliminarIntegrante(ObjectId idArtista, ObjectId id) throws PersistenciaException;
 
-    public List<IntegranteEntidad> listarIntegrantes() throws PersistenciaException;
+    public List<IntegranteEntidad> listarIntegrantes(ObjectId idArtista) throws PersistenciaException;
 }

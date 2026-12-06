@@ -6,105 +6,105 @@ const resArtistas = db.artistas.insertMany([
 
     {
         nombre: "Valeria Solís",
-        imagen: "/imagenes/artistas/valeria.jpg",
+        imagenURL: "/imagenes/artistas/valeria.jpg",
         generoMusical: "INDIE",
         tipo: "SOLISTA",
         integrantes: []
     },
     {
         nombre: "Mateo Rivas",
-        imagen: "/imagenes/artistas/mateo.jpg",
+        imagenURL: "/imagenes/artistas/mateo.jpg",
         generoMusical: "POP",
         tipo: "SOLISTA",
         integrantes: []
     },
     {
         nombre: "Camila Torres",
-        imagen: "/imagenes/artistas/camila.jpg",
+        imagenURL: "/imagenes/artistas/camila.jpg",
         generoMusical: "POP",
         tipo: "SOLISTA",
         integrantes: []
     },
     {
         nombre: "Daniel Cruz",
-        imagen: "/imagenes/artistas/daniel.jpg",
+        imagenURL: "/imagenes/artistas/daniel.jpg",
         generoMusical: "ROCK",
         tipo: "SOLISTA",
         integrantes: []
     },
     {
         nombre: "Sofía Navarro",
-        imagen: "/imagenes/artistas/sofia.jpg",
+        imagenURL: "/imagenes/artistas/sofia.jpg",
         generoMusical: "INDIE",
         tipo: "SOLISTA",
         integrantes: []
     },
     {
         nombre: "Adrián Vega",
-        imagen: "/imagenes/artistas/adrian.jpg",
+        imagenURL: "/imagenes/artistas/adrian.jpg",
         generoMusical: "ELECTRONICA",
         tipo: "SOLISTA",
         integrantes: []
     },
     {
         nombre: "Lucía Montes",
-        imagen: "/imagenes/artistas/lucia.jpg",
+        imagenURL: "/imagenes/artistas/lucia.jpg",
         generoMusical: "JAZZ",
         tipo: "SOLISTA",
         integrantes: []
     },
     {
         nombre: "Emilio Santos",
-        imagen: "/imagenes/artistas/emilio.jpg",
+        imagenURL: "/imagenes/artistas/emilio.jpg",
         generoMusical: "ROCK",
         tipo: "SOLISTA",
         integrantes: []
     },
     {
         nombre: "Mariana León",
-        imagen: "/imagenes/artistas/mariana.jpg",
+        imagenURL: "/imagenes/artistas/mariana.jpg",
         generoMusical: "POP",
         tipo: "SOLISTA",
         integrantes: []
     },
     {
         nombre: "Nicolás Fuentes",
-        imagen: "/imagenes/artistas/nicolas.jpg",
+        imagenURL: "/imagenes/artistas/nicolas.jpg",
         generoMusical: "INDIE",
         tipo: "SOLISTA",
         integrantes: []
     },
     {
         nombre: "Isabella Reyes",
-        imagen: "/imagenes/artistas/isabella.jpg",
+        imagenURL: "/imagenes/artistas/isabella.jpg",
         generoMusical: "RB",
         tipo: "SOLISTA",
         integrantes: []
     },
     {
         nombre: "Gabriel Molina",
-        imagen: "/imagenes/artistas/gabriel.jpg",
+        imagenURL: "/imagenes/artistas/gabriel.jpg",
         generoMusical: "JAZZ",
         tipo: "SOLISTA",
         integrantes: []
     },
     {
         nombre: "Renata Castillo",
-        imagen: "/imagenes/artistas/renata.jpg",
+        imagenURL: "/imagenes/artistas/renata.jpg",
         generoMusical: "POP",
         tipo: "SOLISTA",
         integrantes: []
     },
     {
         nombre: "Sebastián Luna",
-        imagen: "/imagenes/artistas/sebastian.jpg",
+        imagenURL: "/imagenes/artistas/sebastian.jpg",
         generoMusical: "ROCK",
         tipo: "SOLISTA",
         integrantes: []
     },
     {
         nombre: "Elena Vargas",
-        imagen: "/imagenes/artistas/elena.jpg",
+        imagenURL: "/imagenes/artistas/elena.jpg",
         generoMusical: "INDIE",
         tipo: "SOLISTA",
         integrantes: []
@@ -116,11 +116,12 @@ const resArtistas = db.artistas.insertMany([
 
     {
         nombre: "Los Ecos del Norte",
-        imagen: "/imagenes/artistas/los_ecos.jpg",
+        imagenURL: "/imagenes/artistas/los_ecos.jpg",
         generoMusical: "ROCK_ALTERNATIVO",
         tipo: "BANDA",
         integrantes: [
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Carlos Mendoza",
                 rol: "Vocalista",
                 fechaIngreso: new Date("2019-03-15"),
@@ -128,6 +129,7 @@ const resArtistas = db.artistas.insertMany([
                 activo: true
             },
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Lucía Herrera",
                 rol: "Batería",
                 fechaIngreso: new Date("2020-01-10"),
@@ -138,11 +140,12 @@ const resArtistas = db.artistas.insertMany([
     },
     {
         nombre: "Horizonte Azul",
-        imagen: "/imagenes/artistas/horizonte.jpg",
+        imagenURL: "/imagenes/artistas/horizonte.jpg",
         generoMusical: "INDIE",
         tipo: "BANDA",
         integrantes: [
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Andrés Ramírez",
                 rol: "Vocalista",
                 fechaIngreso: new Date("2019-05-12"),
@@ -150,6 +153,7 @@ const resArtistas = db.artistas.insertMany([
                 activo: true
             },
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Paola Jiménez",
                 rol: "Guitarra",
                 fechaIngreso: new Date("2020-02-10"),
@@ -160,11 +164,12 @@ const resArtistas = db.artistas.insertMany([
     },
     {
         nombre: "Vértigo",
-        imagen: "/imagenes/artistas/vertigo.jpg",
+        imagenURL: "/imagenes/artistas/vertigo.jpg",
         generoMusical: "ROCK",
         tipo: "BANDA",
         integrantes: [
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Diego Flores",
                 rol: "Vocalista",
                 fechaIngreso: new Date("2018-06-20"),
@@ -172,6 +177,7 @@ const resArtistas = db.artistas.insertMany([
                 activo: true
             },
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Valentina Rojas",
                 rol: "Batería",
                 fechaIngreso: new Date("2019-04-15"),
@@ -182,11 +188,12 @@ const resArtistas = db.artistas.insertMany([
     },
     {
         nombre: "Luna Eléctrica",
-        imagen: "/imagenes/artistas/luna.jpg",
+        imagenURL: "/imagenes/artistas/luna.jpg",
         generoMusical: "ELECTRONICA",
         tipo: "BANDA",
         integrantes: [
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Fernando Ortiz",
                 rol: "Teclado",
                 fechaIngreso: new Date("2020-01-15"),
@@ -194,6 +201,7 @@ const resArtistas = db.artistas.insertMany([
                 activo: true
             },
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Natalia Campos",
                 rol: "Batería",
                 fechaIngreso: new Date("2020-03-20"),
@@ -204,11 +212,12 @@ const resArtistas = db.artistas.insertMany([
     },
     {
         nombre: "Los Viajeros",
-        imagen: "/imagenes/artistas/viajeros.jpg",
+        imagenURL: "/imagenes/artistas/viajeros.jpg",
         generoMusical: "POP",
         tipo: "BANDA",
         integrantes: [
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Ricardo Medina",
                 rol: "Vocalista",
                 fechaIngreso: new Date("2019-07-10"),
@@ -216,6 +225,7 @@ const resArtistas = db.artistas.insertMany([
                 activo: true
             },
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Daniela Silva",
                 rol: "Guitarra",
                 fechaIngreso: new Date("2021-02-05"),
@@ -226,11 +236,12 @@ const resArtistas = db.artistas.insertMany([
     },
     {
         nombre: "Ritmo Salvaje",
-        imagen: "/imagenes/artistas/ritmo.jpg",
+        imagenURL: "/imagenes/artistas/ritmo.jpg",
         generoMusical: "ROCK",
         tipo: "BANDA",
         integrantes: [
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Javier Romero",
                 rol: "Bajo",
                 fechaIngreso: new Date("2018-09-12"),
@@ -238,6 +249,7 @@ const resArtistas = db.artistas.insertMany([
                 activo: true
             },
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Andrea Castillo",
                 rol: "Batería",
                 fechaIngreso: new Date("2019-01-18"),
@@ -248,11 +260,12 @@ const resArtistas = db.artistas.insertMany([
     },
     {
         nombre: "Niebla Roja",
-        imagen: "/imagenes/artistas/niebla.jpg",
+        imagenURL: "/imagenes/artistas/niebla.jpg",
         generoMusical: "ROCK_ALTERNATIVO",
         tipo: "BANDA",
         integrantes: [
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Manuel Navarro",
                 rol: "Guitarra",
                 fechaIngreso: new Date("2019-02-14"),
@@ -260,6 +273,7 @@ const resArtistas = db.artistas.insertMany([
                 activo: true
             },
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Gabriela Cruz",
                 rol: "Teclado",
                 fechaIngreso: new Date("2020-06-01"),
@@ -270,11 +284,12 @@ const resArtistas = db.artistas.insertMany([
     },
     {
         nombre: "Mar Abierto",
-        imagen: "/imagenes/artistas/mar.jpg",
+        imagenURL: "/imagenes/artistas/mar.jpg",
         generoMusical: "INDIE",
         tipo: "BANDA",
         integrantes: [
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Santiago Vega",
                 rol: "Vocalista",
                 fechaIngreso: new Date("2019-08-20"),
@@ -282,6 +297,7 @@ const resArtistas = db.artistas.insertMany([
                 activo: true
             },
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Mariana Fuentes",
                 rol: "Bajo",
                 fechaIngreso: new Date("2020-03-15"),
@@ -292,11 +308,12 @@ const resArtistas = db.artistas.insertMany([
     },
     {
         nombre: "Neón",
-        imagen: "/imagenes/artistas/neon.jpg",
+        imagenURL: "/imagenes/artistas/neon.jpg",
         generoMusical: "ELECTRONICA",
         tipo: "BANDA",
         integrantes: [
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Alejandro Reyes",
                 rol: "Teclado",
                 fechaIngreso: new Date("2020-05-10"),
@@ -304,6 +321,7 @@ const resArtistas = db.artistas.insertMany([
                 activo: true
             },
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Camila Santos",
                 rol: "Guitarra",
                 fechaIngreso: new Date("2021-01-15"),
@@ -314,11 +332,12 @@ const resArtistas = db.artistas.insertMany([
     },
     {
         nombre: "Los Errantes",
-        imagen: "/imagenes/artistas/errantes.jpg",
+        imagenURL: "/imagenes/artistas/errantes.jpg",
         generoMusical: "ROCK",
         tipo: "BANDA",
         integrantes: [
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Roberto Luna",
                 rol: "Vocalista",
                 fechaIngreso: new Date("2018-04-12"),
@@ -326,6 +345,7 @@ const resArtistas = db.artistas.insertMany([
                 activo: true
             },
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Isabel Torres",
                 rol: "Batería",
                 fechaIngreso: new Date("2019-09-20"),
@@ -336,11 +356,12 @@ const resArtistas = db.artistas.insertMany([
     },
     {
         nombre: "Prisma",
-        imagen: "/imagenes/artistas/prisma.jpg",
+        imagenURL: "/imagenes/artistas/prisma.jpg",
         generoMusical: "POP",
         tipo: "BANDA",
         integrantes: [
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Eduardo Molina",
                 rol: "Guitarra",
                 fechaIngreso: new Date("2020-02-10"),
@@ -348,6 +369,7 @@ const resArtistas = db.artistas.insertMany([
                 activo: true
             },
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Sofía Vargas",
                 rol: "Bajo",
                 fechaIngreso: new Date("2020-06-15"),
@@ -358,11 +380,12 @@ const resArtistas = db.artistas.insertMany([
     },
     {
         nombre: "Frecuencia Cero",
-        imagen: "/imagenes/artistas/frecuencia.jpg",
+        imagenURL: "/imagenes/artistas/frecuencia.jpg",
         generoMusical: "ROCK_ALTERNATIVO",
         tipo: "BANDA",
         integrantes: [
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Pablo León",
                 rol: "Vocalista",
                 fechaIngreso: new Date("2019-04-12"),
@@ -370,6 +393,7 @@ const resArtistas = db.artistas.insertMany([
                 activo: true
             },
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Renata Morales",
                 rol: "Teclado",
                 fechaIngreso: new Date("2020-07-10"),
@@ -380,11 +404,12 @@ const resArtistas = db.artistas.insertMany([
     },
     {
         nombre: "Jardín Lunar",
-        imagen: "/imagenes/artistas/jardin.jpg",
+        imagenURL: "/imagenes/artistas/jardin.jpg",
         generoMusical: "INDIE",
         tipo: "BANDA",
         integrantes: [
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Arturo Rivas",
                 rol: "Batería",
                 fechaIngreso: new Date("2019-02-20"),
@@ -392,6 +417,7 @@ const resArtistas = db.artistas.insertMany([
                 activo: true
             },
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Elena Paredes",
                 rol: "Guitarra",
                 fechaIngreso: new Date("2020-05-12"),
@@ -402,11 +428,12 @@ const resArtistas = db.artistas.insertMany([
     },
     {
         nombre: "Código Sonoro",
-        imagen: "/imagenes/artistas/codigo.jpg",
+        imagenURL: "/imagenes/artistas/codigo.jpg",
         generoMusical: "ELECTRONICA",
         tipo: "BANDA",
         integrantes: [
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Tomás Aguilar",
                 rol: "Bajo",
                 fechaIngreso: new Date("2019-06-10"),
@@ -414,6 +441,7 @@ const resArtistas = db.artistas.insertMany([
                 activo: true
             },
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Julia Méndez",
                 rol: "Teclado",
                 fechaIngreso: new Date("2020-08-15"),
@@ -424,11 +452,12 @@ const resArtistas = db.artistas.insertMany([
     },
     {
         nombre: "Los Últimos Días",
-        imagen: "/imagenes/artistas/ultimos.jpg",
+        imagenURL: "/imagenes/artistas/ultimos.jpg",
         generoMusical: "ROCK",
         tipo: "BANDA",
         integrantes: [
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Iván Salazar",
                 rol: "Vocalista",
                 fechaIngreso: new Date("2018-11-10"),
@@ -436,6 +465,7 @@ const resArtistas = db.artistas.insertMany([
                 activo: true
             },
             {
+                _id: new ObjectId(),
                 nombreCompleto: "Claudia Herrera",
                 rol: "Guitarra",
                 fechaIngreso: new Date("2019-12-01"),
@@ -458,14 +488,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Días de Sol",
         fechaLanzamiento: new Date("2022-04-12"),
         generoMusical: "INDIE",
-        imagenPortada: "/imagenes/albumes/dias_de_sol.jpg"
+        imagenPortadaURL: "/imagenes/albumes/dias_de_sol.jpg"
     },
     {
         artistaId: idsArtistas[0],
         nombre: "Noches de Abril",
         fechaLanzamiento: new Date("2024-02-20"),
         generoMusical: "INDIE",
-        imagenPortada: "/imagenes/albumes/noches_de_abril.jpg"
+        imagenPortadaURL: "/imagenes/albumes/noches_de_abril.jpg"
     },
 
     // MATEO RIVAS
@@ -474,14 +504,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Primer Vuelo",
         fechaLanzamiento: new Date("2021-03-15"),
         generoMusical: "POP",
-        imagenPortada: "/imagenes/albumes/primer_vuelo.jpg"
+        imagenPortadaURL: "/imagenes/albumes/primer_vuelo.jpg"
     },
     {
         artistaId: idsArtistas[1],
         nombre: "Entre Mundos",
         fechaLanzamiento: new Date("2023-07-20"),
         generoMusical: "POP",
-        imagenPortada: "/imagenes/albumes/entre_mundos.jpg"
+        imagenPortadaURL: "/imagenes/albumes/entre_mundos.jpg"
     },
 
     // CAMILA TORRES
@@ -490,14 +520,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Colores del Alma",
         fechaLanzamiento: new Date("2020-05-10"),
         generoMusical: "POP",
-        imagenPortada: "/imagenes/albumes/colores_del_alma.jpg"
+        imagenPortadaURL: "/imagenes/albumes/colores_del_alma.jpg"
     },
     {
         artistaId: idsArtistas[2],
         nombre: "Ecos del Corazón",
         fechaLanzamiento: new Date("2023-09-18"),
         generoMusical: "POP",
-        imagenPortada: "/imagenes/albumes/ecos_del_corazon.jpg"
+        imagenPortadaURL: "/imagenes/albumes/ecos_del_corazon.jpg"
     },
 
     // DANIEL CRUZ
@@ -506,14 +536,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Kilómetros",
         fechaLanzamiento: new Date("2021-02-14"),
         generoMusical: "ROCK",
-        imagenPortada: "/imagenes/albumes/kilometros.jpg"
+        imagenPortadaURL: "/imagenes/albumes/kilometros.jpg"
     },
     {
         artistaId: idsArtistas[3],
         nombre: "Sin Dirección",
         fechaLanzamiento: new Date("2024-06-12"),
         generoMusical: "ROCK",
-        imagenPortada: "/imagenes/albumes/sin_direccion.jpg"
+        imagenPortadaURL: "/imagenes/albumes/sin_direccion.jpg"
     },
 
     // SOFÍA NAVARRO
@@ -522,14 +552,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Pequeños Instantes",
         fechaLanzamiento: new Date("2022-01-20"),
         generoMusical: "INDIE",
-        imagenPortada: "/imagenes/albumes/pequenos_instantes.jpg"
+        imagenPortadaURL: "/imagenes/albumes/pequenos_instantes.jpg"
     },
     {
         artistaId: idsArtistas[4],
         nombre: "Tiempo Perdido",
         fechaLanzamiento: new Date("2024-04-10"),
         generoMusical: "INDIE",
-        imagenPortada: "/imagenes/albumes/tiempo_perdido.jpg"
+        imagenPortadaURL: "/imagenes/albumes/tiempo_perdido.jpg"
     },
 
     // ADRIÁN VEGA
@@ -538,14 +568,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Circuitos",
         fechaLanzamiento: new Date("2021-08-15"),
         generoMusical: "ELECTRONICA",
-        imagenPortada: "/imagenes/albumes/circuitos.jpg"
+        imagenPortadaURL: "/imagenes/albumes/circuitos.jpg"
     },
     {
         artistaId: idsArtistas[5],
         nombre: "Frecuencia",
         fechaLanzamiento: new Date("2023-11-12"),
         generoMusical: "ELECTRONICA",
-        imagenPortada: "/imagenes/albumes/frecuencia.jpg"
+        imagenPortadaURL: "/imagenes/albumes/frecuencia.jpg"
     },
 
     // LUCÍA MONTES
@@ -554,14 +584,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Melodías de Medianoche",
         fechaLanzamiento: new Date("2020-10-10"),
         generoMusical: "JAZZ",
-        imagenPortada: "/imagenes/albumes/melodias_medianoche.jpg"
+        imagenPortadaURL: "/imagenes/albumes/melodias_medianoche.jpg"
     },
     {
         artistaId: idsArtistas[6],
         nombre: "Jazz en la Lluvia",
         fechaLanzamiento: new Date("2023-05-20"),
         generoMusical: "JAZZ",
-        imagenPortada: "/imagenes/albumes/jazz_lluvia.jpg"
+        imagenPortadaURL: "/imagenes/albumes/jazz_lluvia.jpg"
     },
 
     // EMILIO SANTOS
@@ -570,14 +600,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Voces del Silencio",
         fechaLanzamiento: new Date("2021-04-15"),
         generoMusical: "ROCK",
-        imagenPortada: "/imagenes/albumes/voces_silencio.jpg"
+        imagenPortadaURL: "/imagenes/albumes/voces_silencio.jpg"
     },
     {
         artistaId: idsArtistas[7],
         nombre: "Punto de Partida",
         fechaLanzamiento: new Date("2024-08-10"),
         generoMusical: "ROCK",
-        imagenPortada: "/imagenes/albumes/punto_partida.jpg"
+        imagenPortadaURL: "/imagenes/albumes/punto_partida.jpg"
     },
 
     // MARIANA LEÓN
@@ -586,14 +616,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Mariposas",
         fechaLanzamiento: new Date("2020-06-12"),
         generoMusical: "POP",
-        imagenPortada: "/imagenes/albumes/mariposas.jpg"
+        imagenPortadaURL: "/imagenes/albumes/mariposas.jpg"
     },
     {
         artistaId: idsArtistas[8],
         nombre: "Después del Invierno",
         fechaLanzamiento: new Date("2023-10-15"),
         generoMusical: "POP",
-        imagenPortada: "/imagenes/albumes/despues_invierno.jpg"
+        imagenPortadaURL: "/imagenes/albumes/despues_invierno.jpg"
     },
 
     // NICOLÁS FUENTES
@@ -602,14 +632,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Mapas",
         fechaLanzamiento: new Date("2021-07-10"),
         generoMusical: "INDIE",
-        imagenPortada: "/imagenes/albumes/mapas.jpg"
+        imagenPortadaURL: "/imagenes/albumes/mapas.jpg"
     },
     {
         artistaId: idsArtistas[9],
         nombre: "Lugares Lejanos",
         fechaLanzamiento: new Date("2024-01-20"),
         generoMusical: "INDIE",
-        imagenPortada: "/imagenes/albumes/lugares_lejanos.jpg"
+        imagenPortadaURL: "/imagenes/albumes/lugares_lejanos.jpg"
     },
 
     // ISABELLA REYES
@@ -618,14 +648,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Espejos",
         fechaLanzamiento: new Date("2020-09-12"),
         generoMusical: "RB",
-        imagenPortada: "/imagenes/albumes/espejos.jpg"
+        imagenPortadaURL: "/imagenes/albumes/espejos.jpg"
     },
     {
         artistaId: idsArtistas[10],
         nombre: "Luz Interior",
         fechaLanzamiento: new Date("2023-12-10"),
         generoMusical: "RB",
-        imagenPortada: "/imagenes/albumes/luz_interior.jpg"
+        imagenPortadaURL: "/imagenes/albumes/luz_interior.jpg"
     },
 
     // GABRIEL MOLINA
@@ -634,14 +664,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Blue Nights",
         fechaLanzamiento: new Date("2021-05-15"),
         generoMusical: "JAZZ",
-        imagenPortada: "/imagenes/albumes/blue_nights.jpg"
+        imagenPortadaURL: "/imagenes/albumes/blue_nights.jpg"
     },
     {
         artistaId: idsArtistas[11],
         nombre: "Café y Jazz",
         fechaLanzamiento: new Date("2024-02-12"),
         generoMusical: "JAZZ",
-        imagenPortada: "/imagenes/albumes/cafe_jazz.jpg"
+        imagenPortadaURL: "/imagenes/albumes/cafe_jazz.jpg"
     },
 
     // RENATA CASTILLO
@@ -650,14 +680,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Sin Miedo",
         fechaLanzamiento: new Date("2020-04-20"),
         generoMusical: "POP",
-        imagenPortada: "/imagenes/albumes/sin_miedo.jpg"
+        imagenPortadaURL: "/imagenes/albumes/sin_miedo.jpg"
     },
     {
         artistaId: idsArtistas[12],
         nombre: "Nuevos Comienzos",
         fechaLanzamiento: new Date("2023-08-15"),
         generoMusical: "POP",
-        imagenPortada: "/imagenes/albumes/nuevos_comienzos.jpg"
+        imagenPortadaURL: "/imagenes/albumes/nuevos_comienzos.jpg"
     },
 
     // SEBASTIÁN LUNA
@@ -666,14 +696,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Cenizas",
         fechaLanzamiento: new Date("2021-01-15"),
         generoMusical: "ROCK",
-        imagenPortada: "/imagenes/albumes/cenizas.jpg"
+        imagenPortadaURL: "/imagenes/albumes/cenizas.jpg"
     },
     {
         artistaId: idsArtistas[13],
         nombre: "Tormenta",
         fechaLanzamiento: new Date("2024-05-20"),
         generoMusical: "ROCK",
-        imagenPortada: "/imagenes/albumes/tormenta.jpg"
+        imagenPortadaURL: "/imagenes/albumes/tormenta.jpg"
     },
 
     // ELENA VARGAS
@@ -682,14 +712,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Flores de Invierno",
         fechaLanzamiento: new Date("2020-11-10"),
         generoMusical: "INDIE",
-        imagenPortada: "/imagenes/albumes/flores_invierno.jpg"
+        imagenPortadaURL: "/imagenes/albumes/flores_invierno.jpg"
     },
     {
         artistaId: idsArtistas[14],
         nombre: "El Otro Lado",
         fechaLanzamiento: new Date("2023-06-15"),
         generoMusical: "INDIE",
-        imagenPortada: "/imagenes/albumes/el_otro_lado.jpg"
+        imagenPortadaURL: "/imagenes/albumes/el_otro_lado.jpg"
     },
 
     // LOS ECOS DEL NORTE
@@ -698,14 +728,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Luces de Medianoche",
         fechaLanzamiento: new Date("2020-11-01"),
         generoMusical: "ROCK_ALTERNATIVO",
-        imagenPortada: "/imagenes/albumes/luces_medianoche.jpg"
+        imagenPortadaURL: "/imagenes/albumes/luces_medianoche.jpg"
     },
     {
         artistaId: idsArtistas[15],
         nombre: "Fuego y Niebla",
         fechaLanzamiento: new Date("2023-06-14"),
         generoMusical: "ROCK_ALTERNATIVO",
-        imagenPortada: "/imagenes/albumes/fuego_niebla.jpg"
+        imagenPortadaURL: "/imagenes/albumes/fuego_niebla.jpg"
     },
 
     // HORIZONTE AZUL
@@ -714,14 +744,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Cielos Lejanos",
         fechaLanzamiento: new Date("2021-02-10"),
         generoMusical: "INDIE",
-        imagenPortada: "/imagenes/albumes/cielos_lejanos.jpg"
+        imagenPortadaURL: "/imagenes/albumes/cielos_lejanos.jpg"
     },
     {
         artistaId: idsArtistas[16],
         nombre: "Horizonte Infinito",
         fechaLanzamiento: new Date("2024-03-15"),
         generoMusical: "INDIE",
-        imagenPortada: "/imagenes/albumes/horizonte_infinito.jpg"
+        imagenPortadaURL: "/imagenes/albumes/horizonte_infinito.jpg"
     },
 
     // VÉRTIGO
@@ -730,14 +760,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Caída Libre",
         fechaLanzamiento: new Date("2020-07-20"),
         generoMusical: "ROCK",
-        imagenPortada: "/imagenes/albumes/caida_libre.jpg"
+        imagenPortadaURL: "/imagenes/albumes/caida_libre.jpg"
     },
     {
         artistaId: idsArtistas[17],
         nombre: "Gravedad",
         fechaLanzamiento: new Date("2023-10-10"),
         generoMusical: "ROCK",
-        imagenPortada: "/imagenes/albumes/gravedad.jpg"
+        imagenPortadaURL: "/imagenes/albumes/gravedad.jpg"
     },
 
     // LUNA ELÉCTRICA
@@ -746,14 +776,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Electricidad",
         fechaLanzamiento: new Date("2021-04-15"),
         generoMusical: "ELECTRONICA",
-        imagenPortada: "/imagenes/albumes/electricidad.jpg"
+        imagenPortadaURL: "/imagenes/albumes/electricidad.jpg"
     },
     {
         artistaId: idsArtistas[18],
         nombre: "Desconexión",
         fechaLanzamiento: new Date("2024-07-20"),
         generoMusical: "ELECTRONICA",
-        imagenPortada: "/imagenes/albumes/desconexion.jpg"
+        imagenPortadaURL: "/imagenes/albumes/desconexion.jpg"
     },
 
     // LOS VIAJEROS
@@ -762,14 +792,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Rutas Perdidas",
         fechaLanzamiento: new Date("2020-03-12"),
         generoMusical: "POP",
-        imagenPortada: "/imagenes/albumes/rutas_perdidas.jpg"
+        imagenPortadaURL: "/imagenes/albumes/rutas_perdidas.jpg"
     },
     {
         artistaId: idsArtistas[19],
         nombre: "Kilómetro Final",
         fechaLanzamiento: new Date("2023-09-20"),
         generoMusical: "POP",
-        imagenPortada: "/imagenes/albumes/kilometro_final.jpg"
+        imagenPortadaURL: "/imagenes/albumes/kilometro_final.jpg"
     },
 
     // RITMO SALVAJE
@@ -778,14 +808,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Instinto",
         fechaLanzamiento: new Date("2021-01-10"),
         generoMusical: "ROCK",
-        imagenPortada: "/imagenes/albumes/instinto.jpg"
+        imagenPortadaURL: "/imagenes/albumes/instinto.jpg"
     },
     {
         artistaId: idsArtistas[20],
         nombre: "Furia",
         fechaLanzamiento: new Date("2024-04-15"),
         generoMusical: "ROCK",
-        imagenPortada: "/imagenes/albumes/furia.jpg"
+        imagenPortadaURL: "/imagenes/albumes/furia.jpg"
     },
 
     // NIEBLA ROJA
@@ -794,14 +824,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Sombras",
         fechaLanzamiento: new Date("2020-06-20"),
         generoMusical: "ROCK_ALTERNATIVO",
-        imagenPortada: "/imagenes/albumes/sombras.jpg"
+        imagenPortadaURL: "/imagenes/albumes/sombras.jpg"
     },
     {
         artistaId: idsArtistas[21],
         nombre: "Rojo Carmesí",
         fechaLanzamiento: new Date("2023-12-15"),
         generoMusical: "ROCK_ALTERNATIVO",
-        imagenPortada: "/imagenes/albumes/rojo_carmesi.jpg"
+        imagenPortadaURL: "/imagenes/albumes/rojo_carmesi.jpg"
     },
 
     // MAR ABIERTO
@@ -810,14 +840,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Mareas",
         fechaLanzamiento: new Date("2021-06-10"),
         generoMusical: "INDIE",
-        imagenPortada: "/imagenes/albumes/mareas.jpg"
+        imagenPortadaURL: "/imagenes/albumes/mareas.jpg"
     },
     {
         artistaId: idsArtistas[22],
         nombre: "Océanos",
         fechaLanzamiento: new Date("2024-02-20"),
         generoMusical: "INDIE",
-        imagenPortada: "/imagenes/albumes/oceanos.jpg"
+        imagenPortadaURL: "/imagenes/albumes/oceanos.jpg"
     },
 
     // NEÓN
@@ -826,14 +856,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Luz Artificial",
         fechaLanzamiento: new Date("2020-08-15"),
         generoMusical: "ELECTRONICA",
-        imagenPortada: "/imagenes/albumes/luz_artificial.jpg"
+        imagenPortadaURL: "/imagenes/albumes/luz_artificial.jpg"
     },
     {
         artistaId: idsArtistas[23],
         nombre: "Pulsaciones",
         fechaLanzamiento: new Date("2023-11-10"),
         generoMusical: "ELECTRONICA",
-        imagenPortada: "/imagenes/albumes/pulsaciones.jpg"
+        imagenPortadaURL: "/imagenes/albumes/pulsaciones.jpg"
     },
 
     // LOS ERRANTES
@@ -842,14 +872,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Tierra Extraña",
         fechaLanzamiento: new Date("2021-05-20"),
         generoMusical: "ROCK",
-        imagenPortada: "/imagenes/albumes/tierra_extrana.jpg"
+        imagenPortadaURL: "/imagenes/albumes/tierra_extrana.jpg"
     },
     {
         artistaId: idsArtistas[24],
         nombre: "Caminos",
         fechaLanzamiento: new Date("2024-06-10"),
         generoMusical: "ROCK",
-        imagenPortada: "/imagenes/albumes/caminos.jpg"
+        imagenPortadaURL: "/imagenes/albumes/caminos.jpg"
     },
 
     // PRISMA
@@ -858,14 +888,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Fragmentos",
         fechaLanzamiento: new Date("2020-04-12"),
         generoMusical: "POP",
-        imagenPortada: "/imagenes/albumes/fragmentos.jpg"
+        imagenPortadaURL: "/imagenes/albumes/fragmentos.jpg"
     },
     {
         artistaId: idsArtistas[25],
         nombre: "Transparencia",
         fechaLanzamiento: new Date("2023-08-20"),
         generoMusical: "POP",
-        imagenPortada: "/imagenes/albumes/transparencia.jpg"
+        imagenPortadaURL: "/imagenes/albumes/transparencia.jpg"
     },
 
     // FRECUENCIA CERO
@@ -874,14 +904,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Ruido Blanco",
         fechaLanzamiento: new Date("2021-09-10"),
         generoMusical: "ROCK_ALTERNATIVO",
-        imagenPortada: "/imagenes/albumes/ruido_blanco.jpg"
+        imagenPortadaURL: "/imagenes/albumes/ruido_blanco.jpg"
     },
     {
         artistaId: idsArtistas[26],
         nombre: "Señales",
         fechaLanzamiento: new Date("2024-01-15"),
         generoMusical: "ROCK_ALTERNATIVO",
-        imagenPortada: "/imagenes/albumes/senales.jpg"
+        imagenPortadaURL: "/imagenes/albumes/senales.jpg"
     },
 
     // JARDÍN LUNAR
@@ -890,14 +920,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Jardines Secretos",
         fechaLanzamiento: new Date("2020-10-15"),
         generoMusical: "INDIE",
-        imagenPortada: "/imagenes/albumes/jardines_secretos.jpg"
+        imagenPortadaURL: "/imagenes/albumes/jardines_secretos.jpg"
     },
     {
         artistaId: idsArtistas[27],
         nombre: "Luz de Luna",
         fechaLanzamiento: new Date("2023-05-10"),
         generoMusical: "INDIE",
-        imagenPortada: "/imagenes/albumes/luz_de_luna.jpg"
+        imagenPortadaURL: "/imagenes/albumes/luz_de_luna.jpg"
     },
 
     // CÓDIGO SONORO
@@ -906,14 +936,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "Ondas",
         fechaLanzamiento: new Date("2021-07-15"),
         generoMusical: "ELECTRONICA",
-        imagenPortada: "/imagenes/albumes/ondas.jpg"
+        imagenPortadaURL: "/imagenes/albumes/ondas.jpg"
     },
     {
         artistaId: idsArtistas[28],
         nombre: "Resonancia",
         fechaLanzamiento: new Date("2024-03-10"),
         generoMusical: "ELECTRONICA",
-        imagenPortada: "/imagenes/albumes/resonancia.jpg"
+        imagenPortadaURL: "/imagenes/albumes/resonancia.jpg"
     },
 
     // LOS ÚLTIMOS DÍAS
@@ -922,14 +952,14 @@ const resAlbumes = db.albumes.insertMany([
         nombre: "El Último Verano",
         fechaLanzamiento: new Date("2020-12-10"),
         generoMusical: "ROCK",
-        imagenPortada: "/imagenes/albumes/ultimo_verano.jpg"
+        imagenPortadaURL: "/imagenes/albumes/ultimo_verano.jpg"
     },
     {
         artistaId: idsArtistas[29],
         nombre: "Días Grises",
         fechaLanzamiento: new Date("2023-10-20"),
         generoMusical: "ROCK",
-        imagenPortada: "/imagenes/albumes/dias_grises.jpg"
+        imagenPortadaURL: "/imagenes/albumes/dias_grises.jpg"
     }
 
 ]);

@@ -6,6 +6,7 @@ package Entidades;
 
 import Enums.GeneroMusicalEnum;
 import Enums.TipoArtistaEnum;
+import java.util.ArrayList;
 import java.util.List;
 import org.bson.types.ObjectId;
 
@@ -28,6 +29,7 @@ public class ArtistaEntidad {
         this.nombre = nombre;
         this.generoMusical = generoMusical;
         this.tipo = tipo;
+        integrantes = new ArrayList<>();
     }
 
     public ArtistaEntidad(String nombre, String imagenURL, GeneroMusicalEnum generoMusical, TipoArtistaEnum tipo) {
@@ -35,6 +37,7 @@ public class ArtistaEntidad {
         this.imagenURL = imagenURL;
         this.generoMusical = generoMusical;
         this.tipo = tipo;
+        integrantes = new ArrayList<>();
     }
 
     public ArtistaEntidad(String nombre, String imagenURL, GeneroMusicalEnum generoMusical, TipoArtistaEnum tipo, List<IntegranteEntidad> integrantes) {
@@ -53,8 +56,6 @@ public class ArtistaEntidad {
         this.tipo = tipo;
         this.integrantes = integrantes;
     }
-    
-    
 
     public ObjectId getId() {
         return id;
@@ -76,8 +77,8 @@ public class ArtistaEntidad {
         return imagenURL;
     }
 
-    public void setImagenURL(String imagenURL) {
-        this.imagenURL = imagenURL;
+    public void setImagenURL(String imagenURLURL) {
+        this.imagenURL = imagenURLURL;
     }
 
     public GeneroMusicalEnum getGeneroMusical() {
@@ -103,6 +104,8 @@ public class ArtistaEntidad {
     public void setIntegrantes(List<IntegranteEntidad> integrantes) {
         this.integrantes = integrantes;
     }
+    
+    
 
     @Override
     public String toString() {

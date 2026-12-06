@@ -5,6 +5,7 @@
 package Entidades;
 
 import Enums.GeneroMusicalEnum;
+import java.util.ArrayList;
 import java.util.List;
 import org.bson.types.ObjectId;
 
@@ -28,6 +29,8 @@ public class UsuarioEntidad {
         this.nombre = nombre;
         this.contrasena = contrasena;
         this.correo = correo;
+        listaFavoritos = new ArrayList<>();
+        listaNegra = new ArrayList<>();
     }
 
     public UsuarioEntidad(String nombre, String contrasena, String correo, String fotoPerfilUrl) {
@@ -35,6 +38,9 @@ public class UsuarioEntidad {
         this.contrasena = contrasena;
         this.correo = correo;
         this.fotoPerfilUrl = fotoPerfilUrl;
+        listaFavoritos = new ArrayList<>();
+        listaNegra = new ArrayList<>();
+        
     }
 
     public UsuarioEntidad(String nombre, String contrasena, String correo, String fotoPerfilUrl, List<FavoritoEntidad> listaFavoritos, List<GeneroMusicalEnum> listaNegra) {

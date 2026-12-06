@@ -14,13 +14,13 @@ import org.bson.types.ObjectId;
  * @author le0jx
  */
 public interface IFavoritoDAO {
-    public FavoritoEntidad insertarFavorito(FavoritoEntidad Favorito) throws PersistenciaException;
+    public FavoritoEntidad insertarFavorito(ObjectId idUsuario,FavoritoEntidad Favorito) throws PersistenciaException;
 
-    public FavoritoEntidad actualizarFavorito(FavoritoEntidad Favorito) throws PersistenciaException;
+    public FavoritoEntidad actualizarFavorito(ObjectId idUsuario, FavoritoEntidad Favorito) throws PersistenciaException;
 
-    public FavoritoEntidad buscarFavorito(ObjectId id) throws PersistenciaException;
+    public FavoritoEntidad buscarFavorito(ObjectId idUsuario, ObjectId id) throws PersistenciaException;
 
-    public FavoritoEntidad eliminarFavorito(ObjectId id) throws PersistenciaException;
+    public FavoritoEntidad eliminarFavorito(ObjectId idUsuario, ObjectId id) throws PersistenciaException;
 
-    public List<FavoritoEntidad> listarFavoritos() throws PersistenciaException;
+    public List<FavoritoEntidad> listarFavoritos(ObjectId idUsuario) throws PersistenciaException;
 }
