@@ -6,9 +6,13 @@ package Pantallas;
 
 import Entidades.ArtistaEntidad;
 import Entidades.AlbumEntidad;
+import Exception.NegocioException;
 import control.ControlArtista;
 import control.ControlAlbum;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 /**
@@ -20,6 +24,8 @@ public class panelMenu extends javax.swing.JPanel {
     private frmMain frame;
     private final ControlArtista controlArtista = new ControlArtista();
     private final ControlAlbum controlAlbum = new ControlAlbum();
+    private List<AlbumEntidad> listaAlbumes = new ArrayList<>();
+    private List<ArtistaEntidad> listaArtistas = new ArrayList<>();
 
     /**
      * Creates new form panelMenu
@@ -30,49 +36,93 @@ public class panelMenu extends javax.swing.JPanel {
     }
 
     //vaciar panel para llenarlo con otra cosa
-    public void actualizarPanel() {
+    public void actualizarPanel() throws NegocioException {
+        holaUserLbl.setText("Hola, " + frame.getUsuario().getNombre());
+//        if(frame.getUsuario().getFotoPerfilUrl() != null || frame.getUsuario().getFotoPerfilUrl().isBlank()){
+//        fotoPerfilBtn.setIcon(new ImageIcon(getClass().getResource(frame.getUsuario().getFotoPerfilUrl())));
+//        }else{
+//            fotoPerfilBtn.setIcon(new ImageIcon("imagenes/usuario/foto0.jpg"));
+//        }
+        
+        listaAlbumes = new ArrayList<>();
+        listaArtistas = new ArrayList<>();
 
+        seleccionAleatoria();
+        
+        artista1Lbl.setText(listaArtistas.get(0).getNombre());
+        btnArtista1.setIcon(new ImageIcon(getClass().getResource(listaArtistas.get(0).getImagenURL())));
+        artista2Lbl.setText(listaArtistas.get(1).getNombre());
+        btnArtista2.setIcon(new ImageIcon(getClass().getResource(listaArtistas.get(1).getImagenURL())));
+        artista3Lbl.setText(listaArtistas.get(2).getNombre());
+        btnArtista3.setIcon(new ImageIcon(getClass().getResource(listaArtistas.get(2).getImagenURL())));
+        artista4Lbl.setText(listaArtistas.get(3).getNombre());
+        btnArtista4.setIcon(new ImageIcon(getClass().getResource(listaArtistas.get(3).getImagenURL())));
+        artista5Lbl.setText(listaArtistas.get(4).getNombre());
+        btnArtista5.setIcon(new ImageIcon(getClass().getResource(listaArtistas.get(4).getImagenURL())));
+        artista6Lbl.setText(listaArtistas.get(5).getNombre());
+        btnArtista6.setIcon(new ImageIcon(getClass().getResource(listaArtistas.get(5).getImagenURL())));
+        artista7Lbl.setText(listaArtistas.get(6).getNombre());
+        btnArtista7.setIcon(new ImageIcon(getClass().getResource(listaArtistas.get(6).getImagenURL())));
+
+        album1Lbl.setText(listaAlbumes.get(0).getNombre());
+        btnAlbum1.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(0).getImagenPortadaURL())));
+        album2Lbl.setText(listaAlbumes.get(1).getNombre());
+        btnAlbum2.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(1).getImagenPortadaURL())));
+        album3Lbl.setText(listaAlbumes.get(2).getNombre());
+        btnAlbum3.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(2).getImagenPortadaURL())));
+        album4Lbl.setText(listaAlbumes.get(3).getNombre());
+        btnAlbum4.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(3).getImagenPortadaURL())));
+        album5Lbl.setText(listaAlbumes.get(4).getNombre());
+        btnAlbum5.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(4).getImagenPortadaURL())));
+        album6Lbl.setText(listaAlbumes.get(5).getNombre());
+        btnAlbum6.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(5).getImagenPortadaURL())));
+        album7Lbl.setText(listaAlbumes.get(6).getNombre());
+        btnAlbum7.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(6).getImagenPortadaURL())));
+        album8Lbl.setText(listaAlbumes.get(7).getNombre());
+        btnAlbum8.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(7).getImagenPortadaURL())));
+        album9Lbl.setText(listaAlbumes.get(8).getNombre());
+        btnAlbum9.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(8).getImagenPortadaURL())));
+        album10Lbl.setText(listaAlbumes.get(9).getNombre());
+        btnAlbum10.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(9).getImagenPortadaURL())));
+        album11Lbl.setText(listaAlbumes.get(10).getNombre());
+        btnAlbum11.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(10).getImagenPortadaURL())));
+        album12Lbl.setText(listaAlbumes.get(11).getNombre());
+        btnAlbum12.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(11).getImagenPortadaURL())));
+        album13Lbl.setText(listaAlbumes.get(12).getNombre());
+        btnAlbum13.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(12).getImagenPortadaURL())));
+        album14Lbl.setText(listaAlbumes.get(13).getNombre());
+        btnAlbum14.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(13).getImagenPortadaURL())));
     }
-
-    private void abrirArtista(String nombre) {
-        if (nombre == null || nombre.trim().isEmpty()) {
-            return;
-        }
-
-        try {
-            List<ArtistaEntidad> artistas = controlArtista.consultarArtistas();
-
-            for (ArtistaEntidad artista : artistas) {
-                if (artista.getNombre() != null && artista.getNombre().equalsIgnoreCase(nombre)) {
-                    frame.mostrarArtista(artista);
-                    return;
+    
+    public void seleccionAleatoria() throws NegocioException{
+        try{
+            int maximosArtistas = 7;
+            int maximosAlbumes = 14;
+            
+            List<AlbumEntidad> listaAlbumesCompleta = controlAlbum.consultarAlbumes();
+            List<ArtistaEntidad> listaArtistasCompleta = controlArtista.consultarArtistas();
+        
+            Collections.shuffle(listaArtistasCompleta);
+            Collections.shuffle(listaAlbumesCompleta);
+            
+            for (ArtistaEntidad a : listaArtistasCompleta){
+                if(!frame.getUsuario().getListaNegra().contains(a.getGeneroMusical())){
+                    listaArtistas.add(a);
+                }
+            }
+            
+            for (AlbumEntidad a : listaAlbumesCompleta){
+                if(!frame.getUsuario().getListaNegra().contains(a.getGeneroMusical())){
+                    listaAlbumes.add(a);
                 }
             }
 
-            JOptionPane.showMessageDialog(this, "No se encontró el artista: " + nombre);
+            listaArtistas = listaArtistas.subList(0, maximosArtistas);
+
+            listaAlbumes = listaAlbumes.subList(0, maximosAlbumes);
+        
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Error al consultar el artista: " + ex.getMessage());
-        }
-    }
-
-    private void abrirAlbum(String nombre) {
-        if (nombre == null || nombre.trim().isEmpty()) {
-            return;
-        }
-
-        try {
-            List<AlbumEntidad> albumes = controlAlbum.consultarAlbumes();
-
-            for (AlbumEntidad album : albumes) {
-                if (album.getNombre() != null && album.getNombre().equalsIgnoreCase(nombre)) {
-                    frame.mostrarAlbum(album);
-                    return;
-                }
-            }
-
-            JOptionPane.showMessageDialog(this, "No se encontró el álbum: " + nombre);
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Error al consultar el álbum: " + ex.getMessage());
         }
     }
 
@@ -89,40 +139,64 @@ public class panelMenu extends javax.swing.JPanel {
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        jButton10 = new javax.swing.JButton();
-        jButton11 = new javax.swing.JButton();
-        jButton12 = new javax.swing.JButton();
-        jButton13 = new javax.swing.JButton();
-        jButton14 = new javax.swing.JButton();
-        jButton15 = new javax.swing.JButton();
+        favoritoBtn = new javax.swing.JButton();
+        perfilBtn = new javax.swing.JButton();
+        salirBtn = new javax.swing.JButton();
+        fotoPerfilBtn = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
-        jLabel3 = new javax.swing.JLabel();
+        holaUserLbl = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
+        buscarBtn = new javax.swing.JButton();
         jPanel4 = new javax.swing.JPanel();
         jLabel5 = new javax.swing.JLabel();
-        btnJuanGabriel = new javax.swing.JButton();
-        btnBadBunny = new javax.swing.JButton();
-        btnVertigo = new javax.swing.JButton();
-        btnIsabella = new javax.swing.JButton();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
+        btnArtista1 = new javax.swing.JButton();
+        btnArtista2 = new javax.swing.JButton();
+        btnArtista3 = new javax.swing.JButton();
+        btnArtista4 = new javax.swing.JButton();
+        artista1Lbl = new javax.swing.JLabel();
+        artista2Lbl = new javax.swing.JLabel();
+        artista3Lbl = new javax.swing.JLabel();
+        artista4Lbl = new javax.swing.JLabel();
+        btnArtista7 = new javax.swing.JButton();
+        artista7Lbl = new javax.swing.JLabel();
+        btnArtista6 = new javax.swing.JButton();
+        artista6Lbl = new javax.swing.JLabel();
+        btnArtista5 = new javax.swing.JButton();
+        artista5Lbl = new javax.swing.JLabel();
         jPanel6 = new javax.swing.JPanel();
-        btnAM = new javax.swing.JButton();
-        btnStarboy = new javax.swing.JButton();
-        btnElComienzo = new javax.swing.JButton();
-        jLabel10 = new javax.swing.JLabel();
-        jLabel11 = new javax.swing.JLabel();
-        jLabel12 = new javax.swing.JLabel();
-        jLabel13 = new javax.swing.JLabel();
+        btnAlbum2 = new javax.swing.JButton();
+        btnAlbum3 = new javax.swing.JButton();
+        btnAlbum4 = new javax.swing.JButton();
+        album1Lbl = new javax.swing.JLabel();
+        album2Lbl = new javax.swing.JLabel();
+        album3Lbl = new javax.swing.JLabel();
+        album4Lbl = new javax.swing.JLabel();
         jLabel14 = new javax.swing.JLabel();
-        btnDtMF = new javax.swing.JButton();
+        btnAlbum1 = new javax.swing.JButton();
+        btnAlbum5 = new javax.swing.JButton();
+        btnAlbum6 = new javax.swing.JButton();
+        btnAlbum7 = new javax.swing.JButton();
+        album7Lbl = new javax.swing.JLabel();
+        album6Lbl = new javax.swing.JLabel();
+        album5Lbl = new javax.swing.JLabel();
+        btnAlbum9 = new javax.swing.JButton();
+        btnAlbum8 = new javax.swing.JButton();
+        btnAlbum10 = new javax.swing.JButton();
+        btnAlbum11 = new javax.swing.JButton();
+        btnAlbum12 = new javax.swing.JButton();
+        btnAlbum13 = new javax.swing.JButton();
+        btnAlbum14 = new javax.swing.JButton();
+        album14Lbl = new javax.swing.JLabel();
+        album13Lbl = new javax.swing.JLabel();
+        album12Lbl = new javax.swing.JLabel();
+        album11Lbl = new javax.swing.JLabel();
+        album10Lbl = new javax.swing.JLabel();
+        album9Lbl = new javax.swing.JLabel();
+        album8Lbl = new javax.swing.JLabel();
 
-        setMaximumSize(new java.awt.Dimension(638, 508));
-        setMinimumSize(new java.awt.Dimension(638, 508));
-        setPreferredSize(new java.awt.Dimension(638, 508));
+        setMaximumSize(new java.awt.Dimension(810, 549));
+        setMinimumSize(new java.awt.Dimension(810, 549));
+        setPreferredSize(new java.awt.Dimension(810, 549));
 
         jPanel1.setBackground(new java.awt.Color(51, 51, 51));
 
@@ -133,35 +207,46 @@ public class panelMenu extends javax.swing.JPanel {
         jLabel2.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
         jLabel2.setText("BibliotecaMusical");
 
-        jButton10.setBackground(new java.awt.Color(0, 204, 0));
-        jButton10.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
-        jButton10.setForeground(new java.awt.Color(0, 0, 0));
-        jButton10.setText("Inicio");
+        favoritoBtn.setBackground(new java.awt.Color(0, 204, 0));
+        favoritoBtn.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
+        favoritoBtn.setForeground(new java.awt.Color(0, 0, 0));
+        favoritoBtn.setText("Favoritos");
+        favoritoBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                favoritoBtnActionPerformed(evt);
+            }
+        });
 
-        jButton11.setBackground(new java.awt.Color(0, 204, 0));
-        jButton11.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
-        jButton11.setForeground(new java.awt.Color(0, 0, 0));
-        jButton11.setText("Buscar");
+        perfilBtn.setBackground(new java.awt.Color(0, 204, 0));
+        perfilBtn.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
+        perfilBtn.setForeground(new java.awt.Color(0, 0, 0));
+        perfilBtn.setText("Mi Perfil");
+        perfilBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                perfilBtnActionPerformed(evt);
+            }
+        });
 
-        jButton12.setBackground(new java.awt.Color(0, 204, 0));
-        jButton12.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
-        jButton12.setForeground(new java.awt.Color(0, 0, 0));
-        jButton12.setText("Favoritos");
+        salirBtn.setBackground(new java.awt.Color(255, 0, 0));
+        salirBtn.setFont(new java.awt.Font("Ebrima", 0, 12)); // NOI18N
+        salirBtn.setForeground(new java.awt.Color(255, 255, 255));
+        salirBtn.setText("Cerrar Sesion");
+        salirBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                salirBtnActionPerformed(evt);
+            }
+        });
 
-        jButton13.setBackground(new java.awt.Color(0, 204, 0));
-        jButton13.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
-        jButton13.setForeground(new java.awt.Color(0, 0, 0));
-        jButton13.setText("Mi Perfil");
-
-        jButton14.setBackground(new java.awt.Color(0, 204, 0));
-        jButton14.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
-        jButton14.setForeground(new java.awt.Color(0, 0, 0));
-        jButton14.setText("Bloqueados");
-
-        jButton15.setBackground(new java.awt.Color(255, 0, 0));
-        jButton15.setFont(new java.awt.Font("Ebrima", 0, 12)); // NOI18N
-        jButton15.setForeground(new java.awt.Color(255, 255, 255));
-        jButton15.setText("Cerrar Sesion");
+        fotoPerfilBtn.setBackground(new java.awt.Color(255, 255, 255));
+        fotoPerfilBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/usuarios/foto0.jpg"))); // NOI18N
+        fotoPerfilBtn.setMaximumSize(new java.awt.Dimension(72, 78));
+        fotoPerfilBtn.setMinimumSize(new java.awt.Dimension(72, 78));
+        fotoPerfilBtn.setPreferredSize(new java.awt.Dimension(72, 78));
+        fotoPerfilBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                fotoPerfilBtnActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -176,13 +261,12 @@ public class panelMenu extends javax.swing.JPanel {
                         .addComponent(jLabel2))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGap(20, 20, 20)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jButton11, javax.swing.GroupLayout.DEFAULT_SIZE, 121, Short.MAX_VALUE)
-                            .addComponent(jButton10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jButton12, javax.swing.GroupLayout.DEFAULT_SIZE, 121, Short.MAX_VALUE)
-                            .addComponent(jButton13, javax.swing.GroupLayout.DEFAULT_SIZE, 121, Short.MAX_VALUE)
-                            .addComponent(jButton14, javax.swing.GroupLayout.DEFAULT_SIZE, 121, Short.MAX_VALUE)
-                            .addComponent(jButton15, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(fotoPerfilBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(favoritoBtn, javax.swing.GroupLayout.DEFAULT_SIZE, 121, Short.MAX_VALUE)
+                                .addComponent(perfilBtn, javax.swing.GroupLayout.DEFAULT_SIZE, 121, Short.MAX_VALUE)
+                                .addComponent(salirBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -193,32 +277,36 @@ public class panelMenu extends javax.swing.JPanel {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jLabel1)
                     .addComponent(jLabel2))
-                .addGap(75, 75, 75)
-                .addComponent(jButton10, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(28, 28, 28)
-                .addComponent(jButton11, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(27, 27, 27)
-                .addComponent(jButton12, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(27, 27, 27)
-                .addComponent(jButton13, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(26, 26, 26)
-                .addComponent(jButton14, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(fotoPerfilBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(perfilBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(favoritoBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jButton15, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(salirBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(19, 19, 19))
         );
 
         jPanel3.setBackground(new java.awt.Color(51, 51, 51));
 
-        jLabel3.setFont(new java.awt.Font("Ebrima", 1, 36)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel3.setText("¡Hola, User!");
+        holaUserLbl.setFont(new java.awt.Font("Ebrima", 1, 36)); // NOI18N
+        holaUserLbl.setForeground(new java.awt.Color(255, 255, 255));
+        holaUserLbl.setText("¡Hola, User!");
 
         jLabel4.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(204, 204, 204));
         jLabel4.setText("Descubre y disfruta tu musica favorita");
 
-        jButton1.setBackground(new java.awt.Color(255, 255, 255));
+        buscarBtn.setBackground(new java.awt.Color(0, 204, 0));
+        buscarBtn.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
+        buscarBtn.setForeground(new java.awt.Color(0, 0, 0));
+        buscarBtn.setText("Buscar");
+        buscarBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                buscarBtnActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -227,24 +315,22 @@ public class panelMenu extends javax.swing.JPanel {
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGap(39, 39, 39)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addComponent(jLabel4)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addComponent(jLabel3)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(25, 25, 25))))
+                    .addComponent(jLabel4)
+                    .addComponent(holaUserLbl))
+                .addGap(171, 171, 171)
+                .addComponent(buscarBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(20, 20, 20))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGap(37, 37, 37)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel4)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(buscarBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(holaUserLbl)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel4)))
                 .addContainerGap(21, Short.MAX_VALUE))
         );
 
@@ -254,49 +340,82 @@ public class panelMenu extends javax.swing.JPanel {
         jLabel5.setForeground(new java.awt.Color(255, 255, 255));
         jLabel5.setText("Artista destacados");
 
-        btnJuanGabriel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Gabriel.png"))); // NOI18N
-        btnJuanGabriel.addActionListener(new java.awt.event.ActionListener() {
+        btnArtista1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Gabriel.png"))); // NOI18N
+        btnArtista1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnJuanGabrielActionPerformed(evt);
+                btnArtista1ActionPerformed(evt);
             }
         });
 
-        btnBadBunny.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/BadBunny.png"))); // NOI18N
-        btnBadBunny.addActionListener(new java.awt.event.ActionListener() {
+        btnArtista2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/BadBunny.png"))); // NOI18N
+        btnArtista2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnBadBunnyActionPerformed(evt);
+                btnArtista2ActionPerformed(evt);
             }
         });
 
-        btnVertigo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/vertigo.png"))); // NOI18N
-        btnVertigo.addActionListener(new java.awt.event.ActionListener() {
+        btnArtista3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/vertigo.png"))); // NOI18N
+        btnArtista3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnVertigoActionPerformed(evt);
+                btnArtista3ActionPerformed(evt);
             }
         });
 
-        btnIsabella.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/isa.png"))); // NOI18N
-        btnIsabella.addActionListener(new java.awt.event.ActionListener() {
+        btnArtista4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/isa.png"))); // NOI18N
+        btnArtista4.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnIsabellaActionPerformed(evt);
+                btnArtista4ActionPerformed(evt);
             }
         });
 
-        jLabel6.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel6.setText("Juan Gabriel");
+        artista1Lbl.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        artista1Lbl.setForeground(new java.awt.Color(255, 255, 255));
+        artista1Lbl.setText("Juan Gabriel");
 
-        jLabel7.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel7.setText("Bad Bunny");
+        artista2Lbl.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        artista2Lbl.setForeground(new java.awt.Color(255, 255, 255));
+        artista2Lbl.setText("Bad Bunny");
 
-        jLabel8.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
-        jLabel8.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel8.setText("Vertigo");
+        artista3Lbl.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        artista3Lbl.setForeground(new java.awt.Color(255, 255, 255));
+        artista3Lbl.setText("Vertigo");
 
-        jLabel9.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
-        jLabel9.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel9.setText("Isabella");
+        artista4Lbl.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        artista4Lbl.setForeground(new java.awt.Color(255, 255, 255));
+        artista4Lbl.setText("Isabella");
+
+        btnArtista7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/vertigo.png"))); // NOI18N
+        btnArtista7.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnArtista7ActionPerformed(evt);
+            }
+        });
+
+        artista7Lbl.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        artista7Lbl.setForeground(new java.awt.Color(255, 255, 255));
+        artista7Lbl.setText("Vertigo");
+
+        btnArtista6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/BadBunny.png"))); // NOI18N
+        btnArtista6.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnArtista6ActionPerformed(evt);
+            }
+        });
+
+        artista6Lbl.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        artista6Lbl.setForeground(new java.awt.Color(255, 255, 255));
+        artista6Lbl.setText("Bad Bunny");
+
+        btnArtista5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Gabriel.png"))); // NOI18N
+        btnArtista5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnArtista5ActionPerformed(evt);
+            }
+        });
+
+        artista5Lbl.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        artista5Lbl.setForeground(new java.awt.Color(255, 255, 255));
+        artista5Lbl.setText("Juan Gabriel");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -305,26 +424,50 @@ public class panelMenu extends javax.swing.JPanel {
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addGap(36, 36, 36)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel5)
                     .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addComponent(btnJuanGabriel, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnArtista1, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel4Layout.createSequentialGroup()
+                                .addGap(6, 6, 6)
+                                .addComponent(artista1Lbl)))
                         .addGap(18, 18, 18)
-                        .addComponent(btnBadBunny, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel4Layout.createSequentialGroup()
+                                .addGap(6, 6, 6)
+                                .addComponent(artista2Lbl))
+                            .addComponent(btnArtista2, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
-                        .addComponent(btnVertigo, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnArtista3, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel4Layout.createSequentialGroup()
+                                .addGap(6, 6, 6)
+                                .addComponent(artista3Lbl)))
                         .addGap(18, 18, 18)
-                        .addComponent(btnIsabella, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jLabel5))
-                .addContainerGap(16, Short.MAX_VALUE))
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(61, 61, 61)
-                .addComponent(jLabel6)
-                .addGap(87, 87, 87)
-                .addComponent(jLabel7)
-                .addGap(99, 99, 99)
-                .addComponent(jLabel8)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel9)
-                .addGap(77, 77, 77))
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel4Layout.createSequentialGroup()
+                                .addGap(6, 6, 6)
+                                .addComponent(artista4Lbl))
+                            .addComponent(btnArtista4, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnArtista5, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(artista5Lbl)))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnArtista6, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(artista6Lbl)))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnArtista7, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(artista7Lbl)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -332,69 +475,192 @@ public class panelMenu extends javax.swing.JPanel {
                 .addGap(6, 6, 6)
                 .addComponent(jLabel5)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(btnIsabella, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                    .addComponent(btnVertigo, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                    .addComponent(btnJuanGabriel, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                    .addComponent(btnBadBunny, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel6)
-                    .addComponent(jLabel7)
-                    .addComponent(jLabel8)
-                    .addComponent(jLabel9))
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(btnArtista4, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                            .addComponent(btnArtista3, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                            .addComponent(btnArtista1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                            .addComponent(btnArtista2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(artista1Lbl)
+                                .addComponent(artista2Lbl)
+                                .addComponent(artista3Lbl))
+                            .addComponent(artista4Lbl)))
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(btnArtista7, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                            .addComponent(btnArtista5, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                            .addComponent(btnArtista6))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(artista6Lbl)
+                            .addComponent(artista7Lbl)
+                            .addComponent(artista5Lbl))))
                 .addGap(0, 11, Short.MAX_VALUE))
         );
 
         jPanel6.setBackground(new java.awt.Color(0, 0, 0));
 
-        btnAM.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/arti.png"))); // NOI18N
-        btnAM.addActionListener(new java.awt.event.ActionListener() {
+        btnAlbum2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/arti.png"))); // NOI18N
+        btnAlbum2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnAMActionPerformed(evt);
+                btnAlbum2ActionPerformed(evt);
             }
         });
 
-        btnStarboy.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/starboy.png"))); // NOI18N
-        btnStarboy.addActionListener(new java.awt.event.ActionListener() {
+        btnAlbum3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/starboy.png"))); // NOI18N
+        btnAlbum3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnStarboyActionPerformed(evt);
+                btnAlbum3ActionPerformed(evt);
             }
         });
 
-        btnElComienzo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comienzo.png"))); // NOI18N
-        btnElComienzo.addActionListener(new java.awt.event.ActionListener() {
+        btnAlbum4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comienzo.png"))); // NOI18N
+        btnAlbum4.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnElComienzoActionPerformed(evt);
+                btnAlbum4ActionPerformed(evt);
             }
         });
 
-        jLabel10.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
-        jLabel10.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel10.setText("DtMf");
+        album1Lbl.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        album1Lbl.setForeground(new java.awt.Color(255, 255, 255));
+        album1Lbl.setText("DtMf");
 
-        jLabel11.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
-        jLabel11.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel11.setText("AM");
+        album2Lbl.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        album2Lbl.setForeground(new java.awt.Color(255, 255, 255));
+        album2Lbl.setText("AM");
 
-        jLabel12.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
-        jLabel12.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel12.setText("STARBOY");
+        album3Lbl.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        album3Lbl.setForeground(new java.awt.Color(255, 255, 255));
+        album3Lbl.setText("STARBOY");
 
-        jLabel13.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
-        jLabel13.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel13.setText("El Comienzo");
+        album4Lbl.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        album4Lbl.setForeground(new java.awt.Color(255, 255, 255));
+        album4Lbl.setText("El Comienzo");
 
         jLabel14.setFont(new java.awt.Font("Ebrima", 0, 24)); // NOI18N
         jLabel14.setForeground(new java.awt.Color(255, 255, 255));
         jLabel14.setText("ALbumes recientes");
 
-        btnDtMF.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Dtmf.png"))); // NOI18N
-        btnDtMF.addActionListener(new java.awt.event.ActionListener() {
+        btnAlbum1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Dtmf.png"))); // NOI18N
+        btnAlbum1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnDtMFActionPerformed(evt);
+                btnAlbum1ActionPerformed(evt);
             }
         });
+
+        btnAlbum5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Dtmf.png"))); // NOI18N
+        btnAlbum5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAlbum5ActionPerformed(evt);
+            }
+        });
+
+        btnAlbum6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/arti.png"))); // NOI18N
+        btnAlbum6.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAlbum6ActionPerformed(evt);
+            }
+        });
+
+        btnAlbum7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/starboy.png"))); // NOI18N
+        btnAlbum7.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAlbum7ActionPerformed(evt);
+            }
+        });
+
+        album7Lbl.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        album7Lbl.setForeground(new java.awt.Color(255, 255, 255));
+        album7Lbl.setText("STARBOY");
+
+        album6Lbl.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        album6Lbl.setForeground(new java.awt.Color(255, 255, 255));
+        album6Lbl.setText("AM");
+
+        album5Lbl.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        album5Lbl.setForeground(new java.awt.Color(255, 255, 255));
+        album5Lbl.setText("DtMf");
+
+        btnAlbum9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/arti.png"))); // NOI18N
+        btnAlbum9.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAlbum9ActionPerformed(evt);
+            }
+        });
+
+        btnAlbum8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Dtmf.png"))); // NOI18N
+        btnAlbum8.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAlbum8ActionPerformed(evt);
+            }
+        });
+
+        btnAlbum10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/starboy.png"))); // NOI18N
+        btnAlbum10.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAlbum10ActionPerformed(evt);
+            }
+        });
+
+        btnAlbum11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comienzo.png"))); // NOI18N
+        btnAlbum11.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAlbum11ActionPerformed(evt);
+            }
+        });
+
+        btnAlbum12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Dtmf.png"))); // NOI18N
+        btnAlbum12.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAlbum12ActionPerformed(evt);
+            }
+        });
+
+        btnAlbum13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/arti.png"))); // NOI18N
+        btnAlbum13.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAlbum13ActionPerformed(evt);
+            }
+        });
+
+        btnAlbum14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/starboy.png"))); // NOI18N
+        btnAlbum14.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAlbum14ActionPerformed(evt);
+            }
+        });
+
+        album14Lbl.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        album14Lbl.setForeground(new java.awt.Color(255, 255, 255));
+        album14Lbl.setText("STARBOY");
+
+        album13Lbl.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        album13Lbl.setForeground(new java.awt.Color(255, 255, 255));
+        album13Lbl.setText("AM");
+
+        album12Lbl.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        album12Lbl.setForeground(new java.awt.Color(255, 255, 255));
+        album12Lbl.setText("DtMf");
+
+        album11Lbl.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        album11Lbl.setForeground(new java.awt.Color(255, 255, 255));
+        album11Lbl.setText("El Comienzo");
+
+        album10Lbl.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        album10Lbl.setForeground(new java.awt.Color(255, 255, 255));
+        album10Lbl.setText("STARBOY");
+
+        album9Lbl.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        album9Lbl.setForeground(new java.awt.Color(255, 255, 255));
+        album9Lbl.setText("AM");
+
+        album8Lbl.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        album8Lbl.setForeground(new java.awt.Color(255, 255, 255));
+        album8Lbl.setText("DtMf");
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
         jPanel6.setLayout(jPanel6Layout);
@@ -403,35 +669,92 @@ public class panelMenu extends javax.swing.JPanel {
             .addGroup(jPanel6Layout.createSequentialGroup()
                 .addGap(36, 36, 36)
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnAlbum8, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel6Layout.createSequentialGroup()
+                                .addGap(6, 6, 6)
+                                .addComponent(album8Lbl)))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel6Layout.createSequentialGroup()
+                                .addGap(6, 6, 6)
+                                .addComponent(album9Lbl))
+                            .addComponent(btnAlbum9, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnAlbum10, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel6Layout.createSequentialGroup()
+                                .addGap(6, 6, 6)
+                                .addComponent(album10Lbl)))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnAlbum11, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel6Layout.createSequentialGroup()
+                                .addGap(6, 6, 6)
+                                .addComponent(album11Lbl)))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel6Layout.createSequentialGroup()
+                                .addGap(6, 6, 6)
+                                .addComponent(album12Lbl))
+                            .addComponent(btnAlbum12, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel6Layout.createSequentialGroup()
+                                .addGap(6, 6, 6)
+                                .addComponent(album13Lbl))
+                            .addComponent(btnAlbum13, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(34, 34, 34)
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel6Layout.createSequentialGroup()
+                                .addGap(6, 6, 6)
+                                .addComponent(album14Lbl))
+                            .addComponent(btnAlbum14, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(jLabel14)
                     .addGroup(jPanel6Layout.createSequentialGroup()
-                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnAlbum1, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel6Layout.createSequentialGroup()
-                                .addComponent(btnDtMF, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(btnAM, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel6Layout.createSequentialGroup()
-                                .addGap(48, 48, 48)
-                                .addComponent(jLabel10)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jLabel11)
-                                .addGap(58, 58, 58)))
+                                .addGap(6, 6, 6)
+                                .addComponent(album1Lbl)))
+                        .addGap(18, 18, 18)
                         .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel6Layout.createSequentialGroup()
-                                .addGap(18, 18, 18)
-                                .addComponent(btnStarboy, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(6, 6, 6)
+                                .addComponent(album2Lbl))
+                            .addComponent(btnAlbum2, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnAlbum3, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel6Layout.createSequentialGroup()
-                                .addGap(56, 56, 56)
-                                .addComponent(jLabel12)))
+                                .addGap(6, 6, 6)
+                                .addComponent(album3Lbl)))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnAlbum4, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel6Layout.createSequentialGroup()
+                                .addGap(6, 6, 6)
+                                .addComponent(album4Lbl)))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnAlbum5, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel6Layout.createSequentialGroup()
+                                .addGap(6, 6, 6)
+                                .addComponent(album5Lbl)))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnAlbum6, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel6Layout.createSequentialGroup()
+                                .addGap(6, 6, 6)
+                                .addComponent(album6Lbl)))
+                        .addGap(18, 18, 18)
                         .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel6Layout.createSequentialGroup()
-                                .addGap(26, 26, 26)
-                                .addComponent(btnElComienzo, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel6Layout.createSequentialGroup()
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jLabel13)
-                                .addGap(27, 27, 27)))))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addGap(6, 6, 6)
+                                .addComponent(album7Lbl))
+                            .addComponent(btnAlbum7, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(218, Short.MAX_VALUE))
         );
         jPanel6Layout.setVerticalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -442,21 +765,62 @@ public class panelMenu extends javax.swing.JPanel {
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel6Layout.createSequentialGroup()
                         .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(btnDtMF, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnAM, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                            .addComponent(btnAlbum1, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnAlbum2, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel10)
-                            .addComponent(jLabel11)))
+                            .addComponent(album1Lbl)
+                            .addComponent(album2Lbl)))
                     .addGroup(jPanel6Layout.createSequentialGroup()
                         .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(btnStarboy, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                            .addComponent(btnElComienzo, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(btnAlbum3, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                            .addComponent(btnAlbum4, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(album3Lbl)
+                            .addComponent(album4Lbl)))
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnAlbum5, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnAlbum6, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnAlbum7, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(album5Lbl)
+                            .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(album6Lbl)
+                                .addComponent(album7Lbl)))))
+                .addGap(14, 14, 14)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(btnAlbum8, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnAlbum9, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel13)
-                            .addComponent(jLabel12))))
-                .addGap(0, 56, Short.MAX_VALUE))
+                            .addComponent(album8Lbl)
+                            .addComponent(album9Lbl)))
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(btnAlbum10, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                            .addComponent(btnAlbum11, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(album11Lbl)
+                            .addComponent(album10Lbl)))
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(btnAlbum12, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnAlbum13, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(album12Lbl)
+                            .addComponent(album13Lbl)))
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addComponent(btnAlbum14, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(album14Lbl)))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -493,81 +857,300 @@ public class panelMenu extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnJuanGabrielActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnJuanGabrielActionPerformed
-        // TODO add your handling code here:
-        abrirArtista("Juan Gabriel");
-    }//GEN-LAST:event_btnJuanGabrielActionPerformed
+    private void btnArtista1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnArtista1ActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarArtista(listaArtistas.get(0));
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnArtista1ActionPerformed
 
-    private void btnBadBunnyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBadBunnyActionPerformed
-        // TODO add your handling code here:
-        abrirArtista("Bad Bunny");
-    }//GEN-LAST:event_btnBadBunnyActionPerformed
+    private void btnArtista2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnArtista2ActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarArtista(listaArtistas.get(1));
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnArtista2ActionPerformed
 
-    private void btnVertigoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVertigoActionPerformed
-        // TODO add your handling code here:
-        abrirArtista("Vertigo");
-    }//GEN-LAST:event_btnVertigoActionPerformed
+    private void btnArtista3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnArtista3ActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarArtista(listaArtistas.get(2));
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnArtista3ActionPerformed
 
-    private void btnIsabellaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIsabellaActionPerformed
-        // TODO add your handling code here:
-        abrirArtista("Isabella");
-    }//GEN-LAST:event_btnIsabellaActionPerformed
+    private void btnArtista4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnArtista4ActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarArtista(listaArtistas.get(3));
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnArtista4ActionPerformed
 
-    private void btnDtMFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDtMFActionPerformed
-        // TODO add your handling code here:
-        abrirAlbum("Debí Tirar Más Fotos");
-    }//GEN-LAST:event_btnDtMFActionPerformed
+    private void btnAlbum1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlbum1ActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarAlbum(listaAlbumes.get(0));
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnAlbum1ActionPerformed
 
-    private void btnAMActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAMActionPerformed
-        // TODO add your handling code here:
-        abrirAlbum("AM");
-    }//GEN-LAST:event_btnAMActionPerformed
+    private void btnAlbum2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlbum2ActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarAlbum(listaAlbumes.get(1));
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnAlbum2ActionPerformed
 
-    private void btnStarboyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStarboyActionPerformed
-        // TODO add your handling code here:
-        abrirAlbum("Starboy");
-    }//GEN-LAST:event_btnStarboyActionPerformed
+    private void btnAlbum3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlbum3ActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarAlbum(listaAlbumes.get(2));
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnAlbum3ActionPerformed
 
-    private void btnElComienzoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnElComienzoActionPerformed
+    private void btnAlbum4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlbum4ActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarAlbum(listaAlbumes.get(3));
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnAlbum4ActionPerformed
+
+    private void salirBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_salirBtnActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarPanel("inicioSesion");
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_salirBtnActionPerformed
+
+    private void favoritoBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_favoritoBtnActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarPanel("favoritos");
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_favoritoBtnActionPerformed
+
+    private void perfilBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_perfilBtnActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarPanel("perfil");
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_perfilBtnActionPerformed
+
+    private void fotoPerfilBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fotoPerfilBtnActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarPanel("perfil");
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_fotoPerfilBtnActionPerformed
+
+    private void btnArtista7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnArtista7ActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarArtista(listaArtistas.get(6));
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnArtista7ActionPerformed
+
+    private void btnArtista6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnArtista6ActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarArtista(listaArtistas.get(5));
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnArtista6ActionPerformed
+
+    private void btnArtista5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnArtista5ActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarArtista(listaArtistas.get(4));
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnArtista5ActionPerformed
+
+    private void btnAlbum5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlbum5ActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarAlbum(listaAlbumes.get(4));
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnAlbum5ActionPerformed
+
+    private void btnAlbum6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlbum6ActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarAlbum(listaAlbumes.get(5));
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnAlbum6ActionPerformed
+
+    private void btnAlbum7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlbum7ActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarAlbum(listaAlbumes.get(6));
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnAlbum7ActionPerformed
+
+    private void btnAlbum9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlbum9ActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarAlbum(listaAlbumes.get(8));
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnAlbum9ActionPerformed
+
+    private void btnAlbum8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlbum8ActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarAlbum(listaAlbumes.get(7));
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnAlbum8ActionPerformed
+
+    private void btnAlbum10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlbum10ActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarAlbum(listaAlbumes.get(9));
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnAlbum10ActionPerformed
+
+    private void btnAlbum11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlbum11ActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarAlbum(listaAlbumes.get(10));
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnAlbum11ActionPerformed
+
+    private void btnAlbum12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlbum12ActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarAlbum(listaAlbumes.get(11));
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnAlbum12ActionPerformed
+
+    private void btnAlbum13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlbum13ActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarAlbum(listaAlbumes.get(12));
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnAlbum13ActionPerformed
+
+    private void btnAlbum14ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlbum14ActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarAlbum(listaAlbumes.get(13));
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnAlbum14ActionPerformed
+
+    private void buscarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buscarBtnActionPerformed
         // TODO add your handling code here:
-        abrirAlbum("El Comienzo");
-    }//GEN-LAST:event_btnElComienzoActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarPanel("busqueda");
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_buscarBtnActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAM;
-    private javax.swing.JButton btnBadBunny;
-    private javax.swing.JButton btnDtMF;
-    private javax.swing.JButton btnElComienzo;
-    private javax.swing.JButton btnIsabella;
-    private javax.swing.JButton btnJuanGabriel;
-    private javax.swing.JButton btnStarboy;
-    private javax.swing.JButton btnVertigo;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton10;
-    private javax.swing.JButton jButton11;
-    private javax.swing.JButton jButton12;
-    private javax.swing.JButton jButton13;
-    private javax.swing.JButton jButton14;
-    private javax.swing.JButton jButton15;
+    private javax.swing.JLabel album10Lbl;
+    private javax.swing.JLabel album11Lbl;
+    private javax.swing.JLabel album12Lbl;
+    private javax.swing.JLabel album13Lbl;
+    private javax.swing.JLabel album14Lbl;
+    private javax.swing.JLabel album1Lbl;
+    private javax.swing.JLabel album2Lbl;
+    private javax.swing.JLabel album3Lbl;
+    private javax.swing.JLabel album4Lbl;
+    private javax.swing.JLabel album5Lbl;
+    private javax.swing.JLabel album6Lbl;
+    private javax.swing.JLabel album7Lbl;
+    private javax.swing.JLabel album8Lbl;
+    private javax.swing.JLabel album9Lbl;
+    private javax.swing.JLabel artista1Lbl;
+    private javax.swing.JLabel artista2Lbl;
+    private javax.swing.JLabel artista3Lbl;
+    private javax.swing.JLabel artista4Lbl;
+    private javax.swing.JLabel artista5Lbl;
+    private javax.swing.JLabel artista6Lbl;
+    private javax.swing.JLabel artista7Lbl;
+    private javax.swing.JButton btnAlbum1;
+    private javax.swing.JButton btnAlbum10;
+    private javax.swing.JButton btnAlbum11;
+    private javax.swing.JButton btnAlbum12;
+    private javax.swing.JButton btnAlbum13;
+    private javax.swing.JButton btnAlbum14;
+    private javax.swing.JButton btnAlbum2;
+    private javax.swing.JButton btnAlbum3;
+    private javax.swing.JButton btnAlbum4;
+    private javax.swing.JButton btnAlbum5;
+    private javax.swing.JButton btnAlbum6;
+    private javax.swing.JButton btnAlbum7;
+    private javax.swing.JButton btnAlbum8;
+    private javax.swing.JButton btnAlbum9;
+    private javax.swing.JButton btnArtista1;
+    private javax.swing.JButton btnArtista2;
+    private javax.swing.JButton btnArtista3;
+    private javax.swing.JButton btnArtista4;
+    private javax.swing.JButton btnArtista5;
+    private javax.swing.JButton btnArtista6;
+    private javax.swing.JButton btnArtista7;
+    private javax.swing.JButton buscarBtn;
+    private javax.swing.JButton favoritoBtn;
+    private javax.swing.JButton fotoPerfilBtn;
+    private javax.swing.JLabel holaUserLbl;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel6;
+    private javax.swing.JButton perfilBtn;
+    private javax.swing.JButton salirBtn;
     // End of variables declaration//GEN-END:variables
 }

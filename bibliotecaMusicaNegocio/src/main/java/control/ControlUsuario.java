@@ -200,10 +200,14 @@ public class ControlUsuario {
         }
     }
 
-    public UsuarioEntidad actualizarPerfil(ObjectId idUsuario, String nombre, String fotoPerfilUrl) throws NegocioException {
+    public UsuarioEntidad actualizarPerfil(ObjectId idUsuario, String nombre, String fotoPerfilUrl, String correo) throws NegocioException {
 
         if (nombre == null || nombre.isBlank()) {
             throw new NegocioException("El nombre es obligatorio.");
+        }
+        
+        if (correo == null || correo.isBlank()) {
+            throw new NegocioException("El correo es obligatorio.");
         }
 
         UsuarioEntidad usuario = buscarUsuario(idUsuario);
@@ -211,9 +215,23 @@ public class ControlUsuario {
         if (usuario == null) {
             throw new NegocioException("El usuario no existe.");
         }
+        
+        if(buscarPorNombre(nombre) != null && !buscarPorNombre(nombre).getId().equals( usuario.getId())){
+            throw new NegocioException("Error: el nombre ya le pertenece a otro usuario.");
+        }
+        
+        if(!valCorreo(correo)){
+            throw new NegocioException("Error: el correo es invalido.");
+        }
+        
+        if(buscarPorCorreo(correo) != null && !buscarPorCorreo(correo).getId().equals(usuario.getId())){
+            throw new NegocioException("Error: el correo ya le pertenece a otro usuario.");
+        }
+        
 
         usuario.setNombre(nombre.trim());
         usuario.setFotoPerfilUrl(fotoPerfilUrl);
+        usuario.setCorreo(correo.trim());
 
         try {
             return usuarioDAO.actualizarUsuario(usuario);

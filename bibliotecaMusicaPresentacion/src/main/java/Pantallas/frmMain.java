@@ -5,9 +5,13 @@
 package Pantallas;
 
 
+import Entidades.AlbumEntidad;
+import Entidades.ArtistaEntidad;
 import Entidades.UsuarioEntidad;
+import Exception.NegocioException;
 import java.awt.CardLayout;
-import java.sql.Date;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.JPanel;
 
 /**
@@ -21,15 +25,20 @@ public class frmMain extends javax.swing.JFrame {
     
 
     private final panelMenu menu = new panelMenu(this);
-    private final panelInicioSesion inicioSesion = new panelInicioSesion(this);
-    private final panelRegistrar registrar = new panelRegistrar(this);
-    private final panelResultado resultado = new panelResultado(this);
+    private final PanelLogin inicioSesion = new PanelLogin(this);
+    private final PanelRegitstro registrar = new PanelRegitstro(this);
+    private final PanelBusqueda busqueda = new PanelBusqueda(this);
+    private final PanelDetalleAlbum detalleAlbum = new PanelDetalleAlbum(this);
+    private final PanelDetalleArtista detalleArtista = new PanelDetalleArtista(this);
+    private final PanelFavoritos favoritos = new PanelFavoritos(this);
+    private final PanelPerfil perfil = new PanelPerfil(this);
+    private final PanelBusqueda buscar = new PanelBusqueda(this);
     
     
     /**
      * Creates new form frmMain
      */
-    public frmMain() {
+    public frmMain() throws NegocioException {
         initComponents();
         
                 
@@ -41,23 +50,43 @@ public class frmMain extends javax.swing.JFrame {
         contenedor.add(menu, "menu");
         contenedor.add(inicioSesion, "inicioSesion");
         contenedor.add(registrar, "registrar");
-        contenedor.add(resultado, "resultado");
+        contenedor.add(busqueda, "busqueda");
+        contenedor.add(detalleAlbum, "detalleAlbum");
+        contenedor.add(detalleArtista, "detalleArtista");
+        contenedor.add(favoritos, "favoritos");
+        contenedor.add(perfil, "perfil");
 
         
         setContentPane(contenedor);
         mostrarPanel("inicioSesion");
     }
     
-    public void mostrarPanel(String nombre) {
+    public void mostrarPanel(String nombre) throws NegocioException {
         switch (nombre){
             case "inicioSesion": inicioSesion.actualizarPanel(); break;
             case "registrar": registrar.actualizarPanel(); break; 
             case "menu": menu.actualizarPanel(); break;
-            case "resultado": resultado.actualizarPanel(); break;
+            case "busqueda": busqueda.actualizarPanel(); break;
+            case "detalleAlbum": detalleAlbum.actualizarPanel(); break;
+            case "detalleArtista": detalleArtista.actualizarPanel(); break;
+            case "favoritos": favoritos.actualizarPanel(); break;
+            case "perfil": perfil.actualizarPanel(); break;
         }
         cardLayout.show(contenedor, nombre);
         
     }
+    
+    public void mostrarAlbum(AlbumEntidad album) throws NegocioException{
+        detalleAlbum.setAlbumActual(album);
+        mostrarPanel("detalleAlbum");
+    }
+    
+    public void mostrarArtista(ArtistaEntidad artista) throws NegocioException{
+        detalleArtista.setArtistaActual(artista);
+        mostrarPanel("detalleArtista");
+    }
+    
+    
 
     public UsuarioEntidad getUsuario() {
         return usuario;
@@ -78,8 +107,10 @@ public class frmMain extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        setExtendedState(6);
+        setLocation(new java.awt.Point(0, 0));
+        setLocationByPlatform(true);
         setMinimumSize(new java.awt.Dimension(638, 508));
-        setResizable(false);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -129,7 +160,11 @@ public class frmMain extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new frmMain().setVisible(true);
+                try {
+                    new frmMain().setVisible(true);
+                } catch (NegocioException ex) {
+                    Logger.getLogger(frmMain.class.getName()).log(Level.SEVERE, null, ex);
+                }
             }
         });
     }
