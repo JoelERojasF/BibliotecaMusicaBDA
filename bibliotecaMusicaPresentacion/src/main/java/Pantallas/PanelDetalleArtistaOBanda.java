@@ -1,0 +1,529 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
+ */
+package Pantallas;
+
+import Entidades.*;
+import Enums.*;
+import control.*;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import org.bson.types.ObjectId;
+import utiliddades.Tablas;
+
+/**
+ *
+ * @author urias
+ */
+public class PanelDetalleArtistaOBanda extends javax.swing.JPanel {
+
+    private frmMain frame;
+
+    private ArtistaEntidad artistaActual;
+
+    private final ControlAlbum controlAlbum = new ControlAlbum();
+
+    private final ControlCancion controlCancion = new ControlCancion();
+
+    private final ControlArtista controlArtista = new ControlArtista();
+
+    private final ControlUsuario controlUsuario = new ControlUsuario();
+
+    private final List<AlbumEntidad> albumes = new ArrayList<>();
+
+    private final List<CancionEntidad> canciones = new ArrayList<>();
+
+    private DefaultTableModel modeloAlbumes;
+    private DefaultTableModel modeloCanciones;
+    private DefaultTableModel modeloIntegrantes;
+
+    /**
+     * Creates new form PanelDetalle
+     */
+    public PanelDetalleArtistaOBanda(frmMain frame) {
+        initComponents();
+
+        this.frame = frame;
+
+        String[] columnasAlbumes = {
+            "Nombre",
+            "Fecha de lanzamiento",
+            "Género"
+        };
+
+        String[] columnasCanciones = {
+            "Título",
+            "Álbum",
+            "Duración"
+        };
+
+        String[] columnasIntegrantes = {
+            "Nombre",
+            "Rol",
+            "Ingreso",
+            "Salida",
+            "Estado"
+        };
+
+        modeloAlbumes = Tablas.configurar(
+                tblAlbumes, columnasAlbumes);
+
+        modeloCanciones = Tablas.configurar(
+                tblCanciones, columnasCanciones);
+
+        modeloIntegrantes = Tablas.configurar(
+                tblIntegrantes, columnasIntegrantes);
+    }
+
+    public void mostrarArtista(ArtistaEntidad artista) {
+
+        this.artistaActual = artista;
+
+        lblNombre.setText(artista.getNombre());
+
+        lblTipo.setText(
+                String.valueOf(artista.getTipo()));
+
+        lblGenero.setText(
+                String.valueOf(artista.getGeneroMusical()));
+
+        tabsDetalle.setEnabledAt(
+                2,
+                artista.getTipo() == TipoArtistaEnum.BANDA
+        );
+
+        tabsDetalle.setSelectedIndex(0);
+
+        cargarAlbumesYCanciones();
+        cargarIntegrantes();
+    }
+
+    private void cargarAlbumesYCanciones() {
+        try {
+            albumes.clear();
+            canciones.clear();
+            modeloAlbumes.setRowCount(0);
+            modeloCanciones.setRowCount(0);
+
+            List<AlbumEntidad> listaAlbumes = controlAlbum.consultarPorArtista(artistaActual.getId());
+            albumes.addAll(listaAlbumes);
+
+            for (AlbumEntidad album : albumes) {
+                modeloAlbumes.addRow(new Object[]{album.getNombre(), album.getFechaLanzamiento(), album.getGeneroMusical()});
+
+                List<CancionEntidad> cancionesAlbum = controlCancion.consultarPorAlbum(album.getId());
+
+                for (CancionEntidad cancion : cancionesAlbum) {
+                    canciones.add(cancion);
+                    String duracion = controlCancion.formatearDuracion(cancion.getSegundosDuracion());
+                    modeloCanciones.addRow(new Object[]{cancion.getTitulo(), album.getNombre(), duracion});
+                }
+            }
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage());
+        }
+    }
+
+    private void cargarIntegrantes() {
+        modeloIntegrantes.setRowCount(0);
+
+        if (artistaActual.getTipo() != TipoArtistaEnum.BANDA) {
+            return;
+        }
+
+        try {
+            List<IntegranteEntidad> integrantes = controlArtista.consultarIntegrantes(artistaActual.getId());
+
+            for (IntegranteEntidad integrante : integrantes) {
+                String estado = "Inactivo";
+                if (integrante.getActivo() != null && integrante.getActivo()) {
+                    estado = "Activo";
+                }
+
+                modeloIntegrantes.addRow(new Object[]{
+                    integrante.getNombreCompleto(),
+                    integrante.getRol(),
+                    integrante.getFechaIngreso(),
+                    integrante.getFechaSalida(),
+                    estado
+                });
+            }
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage());
+        }
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        jPanel1 = new javax.swing.JPanel();
+        lblImagen = new javax.swing.JLabel();
+        lblNombre = new javax.swing.JLabel();
+        lblGenero = new javax.swing.JLabel();
+        btnFavortio = new javax.swing.JButton();
+        btnVer = new javax.swing.JButton();
+        tabsDetalle = new javax.swing.JTabbedPane();
+        pnlAlbumes = new javax.swing.JPanel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tblAlbumes = new javax.swing.JTable();
+        pnlCanciones = new javax.swing.JPanel();
+        no = new javax.swing.JScrollPane();
+        tblCanciones = new javax.swing.JTable();
+        pnlIntegrantes = new javax.swing.JPanel();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        tblIntegrantes = new javax.swing.JTable();
+        btnFavoritoSeleccion = new javax.swing.JButton();
+        lblTipo = new javax.swing.JLabel();
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane1.setViewportView(jTable1);
+
+        jPanel1.setBackground(new java.awt.Color(0, 0, 0));
+
+        lblImagen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/bad2.png"))); // NOI18N
+
+        lblNombre.setFont(new java.awt.Font("Ebrima", 1, 36)); // NOI18N
+        lblNombre.setText("Bad Bunny");
+
+        lblGenero.setFont(new java.awt.Font("Ebrima", 1, 18)); // NOI18N
+        lblGenero.setText("Artista - Regaeeton");
+
+        btnFavortio.setBackground(new java.awt.Color(0, 0, 0));
+        btnFavortio.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
+        btnFavortio.setText("Agregar a Favoritos");
+        btnFavortio.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 204, 0)));
+        btnFavortio.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnFavortioActionPerformed(evt);
+            }
+        });
+
+        btnVer.setBackground(new java.awt.Color(0, 204, 0));
+        btnVer.setFont(new java.awt.Font("Ebrima", 1, 24)); // NOI18N
+        btnVer.setForeground(new java.awt.Color(0, 0, 0));
+        btnVer.setText("Ver Detalles");
+        btnVer.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVerActionPerformed(evt);
+            }
+        });
+
+        tabsDetalle.setBackground(new java.awt.Color(255, 255, 255));
+
+        tblAlbumes.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
+            },
+            new String [] {
+                "Nombre", "Fecha de lanzamiento", "Genero"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane2.setViewportView(tblAlbumes);
+
+        javax.swing.GroupLayout pnlAlbumesLayout = new javax.swing.GroupLayout(pnlAlbumes);
+        pnlAlbumes.setLayout(pnlAlbumesLayout);
+        pnlAlbumesLayout.setHorizontalGroup(
+            pnlAlbumesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 749, Short.MAX_VALUE)
+        );
+        pnlAlbumesLayout.setVerticalGroup(
+            pnlAlbumesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 184, Short.MAX_VALUE)
+        );
+
+        tabsDetalle.addTab("Albumes", pnlAlbumes);
+
+        tblCanciones.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
+            },
+            new String [] {
+                "Titulo", "Album", "Duracion"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        no.setViewportView(tblCanciones);
+
+        javax.swing.GroupLayout pnlCancionesLayout = new javax.swing.GroupLayout(pnlCanciones);
+        pnlCanciones.setLayout(pnlCancionesLayout);
+        pnlCancionesLayout.setHorizontalGroup(
+            pnlCancionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(no, javax.swing.GroupLayout.DEFAULT_SIZE, 749, Short.MAX_VALUE)
+        );
+        pnlCancionesLayout.setVerticalGroup(
+            pnlCancionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(no, javax.swing.GroupLayout.DEFAULT_SIZE, 184, Short.MAX_VALUE)
+        );
+
+        tabsDetalle.addTab("Canciones", pnlCanciones);
+
+        tblIntegrantes.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
+            },
+            new String [] {
+                "Nombre", "Rol", "Ingreso", "Salida", "Estado"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, true, true
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane4.setViewportView(tblIntegrantes);
+
+        javax.swing.GroupLayout pnlIntegrantesLayout = new javax.swing.GroupLayout(pnlIntegrantes);
+        pnlIntegrantes.setLayout(pnlIntegrantesLayout);
+        pnlIntegrantesLayout.setHorizontalGroup(
+            pnlIntegrantesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 749, Short.MAX_VALUE)
+        );
+        pnlIntegrantesLayout.setVerticalGroup(
+            pnlIntegrantesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 184, Short.MAX_VALUE)
+        );
+
+        tabsDetalle.addTab("Integrantes", pnlIntegrantes);
+
+        btnFavoritoSeleccion.setBackground(new java.awt.Color(51, 51, 51));
+        btnFavoritoSeleccion.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
+        btnFavoritoSeleccion.setText("Guardar");
+        btnFavoritoSeleccion.setBorder(null);
+        btnFavoritoSeleccion.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnFavoritoSeleccionActionPerformed(evt);
+            }
+        });
+
+        lblTipo.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
+        lblTipo.setText("jLabel1");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addComponent(lblImagen)
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(lblNombre, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(lblGenero)
+                                .addComponent(btnFavortio, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(lblTipo))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addGap(375, 375, 375)
+                        .addComponent(btnFavoritoSeleccion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnVer, javax.swing.GroupLayout.PREFERRED_SIZE, 191, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(tabsDetalle)))
+                .addContainerGap())
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(127, 127, 127)
+                        .addComponent(lblTipo)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(lblNombre)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblGenero)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnFavortio))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(20, 20, 20)
+                        .addComponent(lblImagen)))
+                .addGap(18, 18, 18)
+                .addComponent(tabsDetalle, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnVer, javax.swing.GroupLayout.DEFAULT_SIZE, 47, Short.MAX_VALUE)
+                    .addComponent(btnFavoritoSeleccion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(25, 25, 25))
+        );
+
+        tabsDetalle.getAccessibleContext().setAccessibleName("Albumes");
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void btnFavortioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFavortioActionPerformed
+        // TODO add your handling code here:
+        if (artistaActual == null) {
+            return;
+        }
+
+        try {
+            ObjectId idUsuario = frame.getUsuario().getId();
+            ObjectId idArtista = artistaActual.getId();
+
+            controlUsuario.agregarFavorito(idUsuario, TipoFavoritoEnum.ARTISTA, idArtista);
+            JOptionPane.showMessageDialog(this, "Artista agregado a favoritos.");
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage());
+        }
+    }//GEN-LAST:event_btnFavortioActionPerformed
+
+    private void btnFavoritoSeleccionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFavoritoSeleccionActionPerformed
+        // TODO add your handling code here:
+        try {
+            int pestana = tabsDetalle.getSelectedIndex();
+            ObjectId idUsuario = frame.getUsuario().getId();
+
+            if (pestana == 0) {
+                int fila = Tablas.filaSeleccionada(tblAlbumes);
+
+                if (fila == -1) {
+                    JOptionPane.showMessageDialog(this, "Selecciona un álbum.");
+                    return;
+                }
+
+                AlbumEntidad albumSeleccionado = albumes.get(fila);
+                controlUsuario.agregarFavorito(idUsuario, TipoFavoritoEnum.ALBUM, albumSeleccionado.getId());
+
+            } else if (pestana == 1) {
+                int fila = Tablas.filaSeleccionada(tblCanciones);
+
+                if (fila == -1) {
+                    JOptionPane.showMessageDialog(this, "Selecciona una canción.");
+                    return;
+                }
+
+                CancionEntidad cancionSeleccionada = canciones.get(fila);
+                controlUsuario.agregarFavorito(idUsuario, TipoFavoritoEnum.CANCION, cancionSeleccionada.getId());
+
+            } else {
+                JOptionPane.showMessageDialog(this, "Los integrantes no son favoritos.");
+                return;
+            }
+
+            JOptionPane.showMessageDialog(this, "Agregado a favoritos.");
+
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage());
+        }
+    }//GEN-LAST:event_btnFavoritoSeleccionActionPerformed
+
+    private void btnVerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVerActionPerformed
+        // TODO add your handling code here:
+        int fila = Tablas.filaSeleccionada(tblAlbumes);
+
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this, "Selecciona un álbum.");
+            return;
+        }
+
+        AlbumEntidad albumSeleccionado = albumes.get(fila);
+        frame.mostrarAlbum(albumSeleccionado);
+    }//GEN-LAST:event_btnVerActionPerformed
+
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnFavoritoSeleccion;
+    private javax.swing.JButton btnFavortio;
+    private javax.swing.JButton btnVer;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane4;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JLabel lblGenero;
+    private javax.swing.JLabel lblImagen;
+    private javax.swing.JLabel lblNombre;
+    private javax.swing.JLabel lblTipo;
+    private javax.swing.JScrollPane no;
+    private javax.swing.JPanel pnlAlbumes;
+    private javax.swing.JPanel pnlCanciones;
+    private javax.swing.JPanel pnlIntegrantes;
+    private javax.swing.JTabbedPane tabsDetalle;
+    private javax.swing.JTable tblAlbumes;
+    private javax.swing.JTable tblCanciones;
+    private javax.swing.JTable tblIntegrantes;
+    // End of variables declaration//GEN-END:variables
+}
