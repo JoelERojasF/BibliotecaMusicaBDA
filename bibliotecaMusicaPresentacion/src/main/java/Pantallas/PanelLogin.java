@@ -4,12 +4,26 @@
  */
 package Pantallas;
 
+import Entidades.ArtistaEntidad;
 import Entidades.UsuarioEntidad;
 import Exception.NegocioException;
 import control.ControlUsuario;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JOptionPane;
+import control.ControlArtista;
+import control.DatosArtistasIniciales;
+import java.util.List;
+import Entidades.ArtistaEntidad;
+import Entidades.AlbumEntidad;
+import control.ControlArtista;
+import control.ControlAlbum;
+import control.DatosArtistasIniciales;
+import control.DatosAlbumesIniciales;
+import java.util.List;
+import Entidades.CancionEntidad;
+import control.ControlCancion;
+import control.DatosCancionesIniciales;
 
 /**
  *
@@ -19,6 +33,9 @@ public class PanelLogin extends javax.swing.JPanel {
 
     private final frmMain frame;
     ControlUsuario CUsuario = new ControlUsuario();
+    private final ControlArtista controlArtista = new ControlArtista();
+    private final ControlAlbum controlAlbum = new ControlAlbum();
+    private final ControlCancion controlCancion = new ControlCancion();
 
     /**
      * Creates new form PanelLogin
@@ -52,6 +69,7 @@ public class PanelLogin extends javax.swing.JPanel {
         jButton1 = new javax.swing.JButton();
         jLabel6 = new javax.swing.JLabel();
         registrarseBtn = new javax.swing.JButton();
+        cargarArtistasBtn = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -104,6 +122,15 @@ public class PanelLogin extends javax.swing.JPanel {
             }
         });
 
+        cargarArtistasBtn.setBackground(new java.awt.Color(51, 51, 51));
+        cargarArtistasBtn.setForeground(new java.awt.Color(0, 204, 0));
+        cargarArtistasBtn.setText("Cargar Datos");
+        cargarArtistasBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cargarArtistasBtnActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -111,19 +138,25 @@ public class PanelLogin extends javax.swing.JPanel {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(48, 48, 48)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jLabel5)
-                            .addComponent(jLabel3)
-                            .addComponent(usuarioTxt)
-                            .addComponent(contraseñaTxt)
-                            .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 278, Short.MAX_VALUE)))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(58, 58, 58)
-                        .addComponent(jLabel6)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(registrarseBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(50, Short.MAX_VALUE))
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGap(48, 48, 48)
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(jLabel5)
+                                    .addComponent(jLabel3)
+                                    .addComponent(usuarioTxt)
+                                    .addComponent(contraseñaTxt)
+                                    .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 278, Short.MAX_VALUE)))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGap(58, 58, 58)
+                                .addComponent(jLabel6)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(registrarseBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 39, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(cargarArtistasBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -138,19 +171,23 @@ public class PanelLogin extends javax.swing.JPanel {
                 .addComponent(contraseñaTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(33, 33, 33)
                 .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 47, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel6)
                     .addComponent(registrarseBtn))
-                .addGap(40, 40, 40))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 33, Short.MAX_VALUE)
+                .addComponent(cargarArtistasBtn)
+                .addContainerGap())
         );
 
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/logo.png"))); // NOI18N
 
         jLabel1.setFont(new java.awt.Font("Ebrima", 1, 36)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("   Biblioteca Musical");
 
         jLabel4.setFont(new java.awt.Font("Ebrima", 1, 18)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
         jLabel4.setText("                Inicia sesion en tu cuenta");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -166,7 +203,9 @@ public class PanelLogin extends javax.swing.JPanel {
                         .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                             .addComponent(jLabel2)
                             .addGap(132, 132, 132)))
-                    .addComponent(jLabel1))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(17, 17, 17)
+                        .addComponent(jLabel1)))
                 .addContainerGap(46, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -224,8 +263,43 @@ public class PanelLogin extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_registrarseBtnActionPerformed
 
+    private void cargarArtistasBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cargarArtistasBtnActionPerformed
+        // TODO add your handling code here:
+        try {
+            List<ArtistaEntidad> artistasExistentes = controlArtista.consultarArtistas();
+            List<AlbumEntidad> albumesExistentes = controlAlbum.consultarAlbumes();
+            List<CancionEntidad> cancionesExistentes = controlCancion.consultarCanciones();
+
+            if (!artistasExistentes.isEmpty() || !albumesExistentes.isEmpty() || !cancionesExistentes.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Ya hay datos en el catálogo. No se inició la carga para evitar duplicados.");
+                return;
+            }
+
+            int opcion = JOptionPane.showConfirmDialog(this, "Se cargarán 30 artistas, 60 álbumes y 180 canciones. ¿Continuar?", "Confirmar carga inicial", JOptionPane.YES_NO_OPTION);
+
+            if (opcion != JOptionPane.YES_OPTION) {
+                return;
+            }
+
+            List<ArtistaEntidad> artistas = DatosArtistasIniciales.crear();
+            List<ArtistaEntidad> artistasGuardados = controlArtista.registrarArtistasMasivamente(artistas, 1);
+
+            List<AlbumEntidad> albumes = DatosAlbumesIniciales.crear(artistasGuardados);
+            List<AlbumEntidad> albumesGuardados = controlAlbum.registrarAlbumesMasivamente(albumes, artistasGuardados);
+
+            List<CancionEntidad> canciones = DatosCancionesIniciales.crear(albumesGuardados);
+            controlCancion.registrarCancionesMasivamente(canciones, albumesGuardados);
+
+            JOptionPane.showMessageDialog(this, "Carga completa: 30 artistas, 60 álbumes y 180 canciones.");
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "No se pudo completar la carga: " + ex.getMessage());
+        }
+
+    }//GEN-LAST:event_cargarArtistasBtnActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton cargarArtistasBtn;
     private javax.swing.JTextField contraseñaTxt;
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;

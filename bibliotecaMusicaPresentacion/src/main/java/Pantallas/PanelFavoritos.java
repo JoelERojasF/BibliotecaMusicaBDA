@@ -29,6 +29,7 @@ public class PanelFavoritos extends javax.swing.JPanel {
     private final ControlAlbum controlAlbum = new ControlAlbum();
     private final ControlCancion controlCancion = new ControlCancion();
     private final List<FavoritoEntidad> favoritos = new ArrayList<>();
+    private final List<CancionEntidad> canciones = new ArrayList<>();
     private DefaultTableModel modelo;
 
     /**
@@ -161,13 +162,16 @@ public class PanelFavoritos extends javax.swing.JPanel {
         cmbTipo = new javax.swing.JComboBox<>();
         menuBtn = new javax.swing.JButton();
         btnBuscar = new javax.swing.JButton();
+        btnReproducirCancion = new javax.swing.JButton();
 
         jPanel1.setBackground(new java.awt.Color(0, 0, 0));
 
         jLabel2.setFont(new java.awt.Font("Ebrima", 1, 36)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("Tus Me Gusta");
 
         jLabel3.setFont(new java.awt.Font("Ebrima", 1, 18)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(153, 153, 153));
         jLabel3.setText("Tu coleccion de musica");
 
         tblFavoritos.setModel(new javax.swing.table.DefaultTableModel(
@@ -249,6 +253,15 @@ public class PanelFavoritos extends javax.swing.JPanel {
             }
         });
 
+        btnReproducirCancion.setBackground(new java.awt.Color(51, 51, 51));
+        btnReproducirCancion.setForeground(new java.awt.Color(255, 255, 255));
+        btnReproducirCancion.setText("Reproducir");
+        btnReproducirCancion.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnReproducirCancionActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -273,11 +286,12 @@ public class PanelFavoritos extends javax.swing.JPanel {
                         .addGap(18, 18, 18)
                         .addComponent(btnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 182, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnVerDetalle, javax.swing.GroupLayout.PREFERRED_SIZE, 191, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnVerDetalle, javax.swing.GroupLayout.PREFERRED_SIZE, 191, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnReproducirCancion, javax.swing.GroupLayout.PREFERRED_SIZE, 198, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
@@ -301,11 +315,15 @@ public class PanelFavoritos extends javax.swing.JPanel {
                             .addComponent(btnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(menuBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 302, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 253, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(btnVerDetalle, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnEliminar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(btnVerDetalle)
+                        .addComponent(btnEliminar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(btnReproducirCancion, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
 
@@ -403,10 +421,37 @@ public class PanelFavoritos extends javax.swing.JPanel {
         cargarFavoritos();
     }//GEN-LAST:event_btnBuscarActionPerformed
 
+    private void btnReproducirCancionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReproducirCancionActionPerformed
+        // TODO add your handling code here:
+        FavoritoEntidad favorito = seleccionado();
+        if (favorito == null) {
+            return;
+        }
+
+        if (favorito.getTipo() != TipoFavoritoEnum.CANCION) {
+            JOptionPane.showMessageDialog(this, "Selecciona una canción de tus favoritos.");
+            return;
+        }
+
+        try {
+            CancionEntidad cancion = controlCancion.buscarCancion(favorito.getIdItem());
+
+            if (cancion == null) {
+                JOptionPane.showMessageDialog(this, "No se encontró la canción.");
+                return;
+            }
+
+            frame.reproducirCancion(cancion);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "No se pudo abrir el reproductor: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnReproducirCancionActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBuscar;
     private javax.swing.JButton btnEliminar;
+    private javax.swing.JButton btnReproducirCancion;
     private javax.swing.JButton btnVerDetalle;
     private javax.swing.JComboBox<String> cmbTipo;
     private javax.swing.JLabel jLabel1;

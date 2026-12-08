@@ -227,7 +227,6 @@ public class ControlArtista {
         return activos;
     }
 
-
     public IntegranteEntidad darDeBajaIntegrante(ObjectId idArtista, ObjectId idIntegrante) throws NegocioException {
 
         try {
@@ -251,6 +250,69 @@ public class ControlArtista {
         } catch (PersistenciaException e) {
 
             throw new NegocioException("Error al dar de baja integrante.", e);
+        }
+    }
+
+    public List<ArtistaEntidad> registrarArtistasMasivamente(List<ArtistaEntidad> artistas, int integrantesEquipo) throws NegocioException {
+        if (integrantesEquipo <= 0) {
+            throw new NegocioException("La cantidad de integrantes del equipo debe ser mayor que cero.");
+        }
+
+        int cantidadEsperada = 30 * integrantesEquipo;
+
+        if (artistas == null || artistas.size() != cantidadEsperada) {
+            throw new NegocioException("Se esperaban " + cantidadEsperada + " artistas para un equipo de " + integrantesEquipo + " integrante(s).");
+        }
+
+        int cantidadSolistas = 0;
+        int cantidadBandas = 0;
+
+        for (ArtistaEntidad artista : artistas) {
+            valArtista(artista);
+
+            if (artista.getImagenURL() == null || artista.getImagenURL().trim().isEmpty()) {
+                throw new NegocioException("Todos los artistas deben tener una imagen.");
+            }
+
+            List<IntegranteEntidad> integrantes = artista.getIntegrantes();
+
+            if (integrantes == null) {
+                integrantes = new ArrayList<>();
+                artista.setIntegrantes(integrantes);
+            }
+
+            if (artista.getTipo() == TipoArtistaEnum.SOLISTA) {
+                cantidadSolistas++;
+
+                if (!integrantes.isEmpty()) {
+                    throw new NegocioException("Un solista no puede tener integrantes.");
+                }
+            } else if (artista.getTipo() == TipoArtistaEnum.BANDA) {
+                cantidadBandas++;
+
+                if (integrantes.isEmpty()) {
+                    throw new NegocioException("Cada banda debe tener al menos un integrante.");
+                }
+
+                for (IntegranteEntidad integrante : integrantes) {
+                    validarIntegrante(integrante);
+                    integrante.setId(new ObjectId());
+                }
+            }
+
+            artista.setId(new ObjectId());
+        }
+
+        int cantidadPorTipo = cantidadEsperada / 2;
+
+        if (cantidadSolistas != cantidadPorTipo || cantidadBandas != cantidadPorTipo) {
+            throw new NegocioException("La carga debe tener " + cantidadPorTipo + " solistas y " + cantidadPorTipo + " bandas.");
+        }
+
+        try {
+            return artistaDAO.insertarArtistas(artistas);
+        } catch (PersistenciaException ex) {
+            throw new NegocioException("Error al insertar artistas masivamente.", ex);
         }
     }
 

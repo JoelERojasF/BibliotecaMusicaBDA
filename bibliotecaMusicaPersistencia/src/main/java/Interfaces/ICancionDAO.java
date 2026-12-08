@@ -15,6 +15,8 @@ import org.bson.types.ObjectId;
  */
 public interface ICancionDAO {
     public CancionEntidad insertarCancion(CancionEntidad Cancion) throws PersistenciaException;
+    
+    public List<CancionEntidad> insertarCanciones(List<CancionEntidad> canciones) throws PersistenciaException;
 
     public CancionEntidad actualizarCancion(CancionEntidad Cancion) throws PersistenciaException;
 

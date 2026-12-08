@@ -14,7 +14,10 @@ import org.bson.types.ObjectId;
  * @author le0jx
  */
 public interface IArtistaDAO {
+
     public ArtistaEntidad insertarArtista(ArtistaEntidad Artista) throws PersistenciaException;
+
+    public List<ArtistaEntidad> insertarArtistas(List<ArtistaEntidad> artistas) throws PersistenciaException;
 
     public ArtistaEntidad actualizarArtista(ArtistaEntidad Artista) throws PersistenciaException;
 
@@ -23,4 +26,5 @@ public interface IArtistaDAO {
     public ArtistaEntidad eliminarArtista(ObjectId id) throws PersistenciaException;
 
     public List<ArtistaEntidad> listarArtistas() throws PersistenciaException;
+
 }

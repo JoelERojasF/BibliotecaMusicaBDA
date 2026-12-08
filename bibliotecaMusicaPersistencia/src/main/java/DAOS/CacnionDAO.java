@@ -21,7 +21,7 @@ import org.bson.types.ObjectId;
  * @author le0jx
  */
 public class CacnionDAO implements ICancionDAO {
-    
+
     private final IConexion conexion;
 
     public CacnionDAO(IConexion conexion) {
@@ -40,7 +40,8 @@ public class CacnionDAO implements ICancionDAO {
         } catch (Exception ex) {
             System.out.println(ex.getMessage());
             throw new PersistenciaException(ex.getMessage());
-        }    }
+        }
+    }
 
     @Override
     public CancionEntidad actualizarCancion(CancionEntidad Cancion) throws PersistenciaException {
@@ -111,6 +112,22 @@ public class CacnionDAO implements ICancionDAO {
             throw new PersistenciaException(ex.getMessage());
         }
     }
-    
-    
+
+    @Override
+    public List<CancionEntidad> insertarCanciones(List<CancionEntidad> listaCanciones) throws PersistenciaException {
+        if (listaCanciones == null || listaCanciones.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        try {
+            MongoDatabase bd = conexion.conexion();
+            MongoCollection<CancionEntidad> coleccionCanciones = bd.getCollection("canciones", CancionEntidad.class);
+
+            coleccionCanciones.insertMany(listaCanciones);
+            return listaCanciones;
+        } catch (Exception ex) {
+            throw new PersistenciaException("No se pudieron insertar las canciones: " + ex.getMessage());
+        }
+    }
+
 }

@@ -9,6 +9,7 @@ import Entidades.UsuarioEntidad;
 import Enums.GeneroMusicalEnum;
 import Exception.NegocioException;
 import control.ControlUsuario;
+import java.awt.Image;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
@@ -33,7 +34,7 @@ public class PanelPerfil extends javax.swing.JPanel {
     private final List<GeneroMusicalEnum> bloqueados = new ArrayList<>();
 
     private DefaultTableModel modelo;
-    
+
     private String UrlFotoUsuario = null;
 
     /**
@@ -59,14 +60,16 @@ public class PanelPerfil extends javax.swing.JPanel {
         UsuarioEntidad usuario = frame.getUsuario();
         txtNombre.setText(usuario.getNombre());
         txtCorreo.setText(usuario.getCorreo());
-//        if(usuario.getFotoPerfilUrl() != null || frame.getUsuario().getFotoPerfilUrl() != null || frame.getUsuario().getFotoPerfilUrl().isBlank()){
-//        URL url = getClass().getResource(usuario.getFotoPerfilUrl());
-//        lblFoto.setIcon(new ImageIcon(url));
-//        UrlFotoUsuario = usuario.getFotoPerfilUrl();
-//        }else{
-//        lblFoto.setIcon(new ImageIcon("imagenes/usuario/foto0.jpg"));
-//        }
-        btnCambiarImagen.setVisible(false);
+        UrlFotoUsuario = usuario.getFotoPerfilUrl();
+
+        if (UrlFotoUsuario == null || UrlFotoUsuario.isBlank()) {
+            UrlFotoUsuario = "/imagenes/usuarios/foto0.jpg";
+        }
+
+        mostrarFoto(UrlFotoUsuario);
+
+        btnCambiarImagen.setVisible(true);
+        btnCambiarImagen.setEnabled(true);
         cargarBloqueados();
     }
 
@@ -89,7 +92,32 @@ public class PanelPerfil extends javax.swing.JPanel {
         }
     }
 
-    
+    private void mostrarFoto(String ruta) {
+        URL url = getClass().getResource(ruta);
+
+        if (url == null) {
+            JOptionPane.showMessageDialog(this, "No se encontró la imagen: " + ruta);
+            return;
+        }
+
+        ImageIcon icono = new ImageIcon(url);
+
+        int ancho = 120;
+        if (lblFoto.getWidth() > 0) {
+            ancho = lblFoto.getWidth();
+        }
+
+        int alto = 120;
+        if (lblFoto.getHeight() > 0) {
+            alto = lblFoto.getHeight();
+        }
+
+        Image imagenOriginal = icono.getImage();
+        Image imagenEscalada = imagenOriginal.getScaledInstance(ancho, alto, Image.SCALE_SMOOTH);
+        ImageIcon iconoEscalado = new ImageIcon(imagenEscalada);
+
+        lblFoto.setIcon(iconoEscalado);
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -384,8 +412,6 @@ public class PanelPerfil extends javax.swing.JPanel {
             GeneroMusicalEnum genero = GeneroMusicalEnum.valueOf(seleccionado);
             ObjectId idUsuario = frame.getUsuario().getId();
 
-
-            
             int opcion = JOptionPane.showConfirmDialog(
                     null,
                     "se podrian eliminar elementos de la lista de favoritos que coincidan con el genero " + genero + " ¿Seguro que desea bloquear el genero: " + genero + "?",
@@ -395,21 +421,20 @@ public class PanelPerfil extends javax.swing.JPanel {
             if (opcion == JOptionPane.YES_OPTION) {
                 controlUsuario.bloquearGenero(idUsuario, genero);
                 cargarBloqueados();
-                
+
                 List<FavoritoEntidad> nuevaLista = new ArrayList<>();
-                for(FavoritoEntidad f : frame.getUsuario().getListaFavoritos()){
-                    if(f.getGeneroMusical() == genero)
+                for (FavoritoEntidad f : frame.getUsuario().getListaFavoritos()) {
+                    if (f.getGeneroMusical() == genero) {
                         controlUsuario.eliminarFavorito(idUsuario, f.getId());
+                    }
                 }
                 frame.getUsuario().setListaFavoritos(nuevaLista);
-                
-                
+
                 UsuarioEntidad usuarioActualizado = controlUsuario.actualizarPerfil(idUsuario, frame.getUsuario().getNombre(), frame.getUsuario().getFotoPerfilUrl(), frame.getUsuario().getCorreo());
                 frame.setUsuario(usuarioActualizado);
 
                 JOptionPane.showMessageDialog(this, "Género bloqueado.");
             }
-            
 
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage());
@@ -449,7 +474,18 @@ public class PanelPerfil extends javax.swing.JPanel {
 
     private void btnCambiarImagenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCambiarImagenActionPerformed
         // TODO add your handling code here:
-        
+
+        String[] opciones = {"foto0.jpg", "foto1.jpg", "foto2.jpg", "foto3.jpg", "foto4.jpg", "foto5.jpg", "foto6.jpg"};
+
+        Object seleccionObj = JOptionPane.showInputDialog(this, "Selecciona una imagen de perfil:", "Fotos disponibles", JOptionPane.PLAIN_MESSAGE, null, opciones, opciones[0]);
+
+        if (seleccionObj == null) {
+            return;
+        }
+
+        String seleccion = seleccionObj.toString();
+        UrlFotoUsuario = "/imagenes/usuarios/" + seleccion;
+        mostrarFoto(UrlFotoUsuario);
     }//GEN-LAST:event_btnCambiarImagenActionPerformed
 
 

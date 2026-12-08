@@ -14,7 +14,10 @@ import org.bson.types.ObjectId;
  * @author le0jx
  */
 public interface IAlbumDAO {
+
     public AlbumEntidad insertarAlbum(AlbumEntidad Album) throws PersistenciaException;
+
+    public List<AlbumEntidad> insertarAlbumes(List<AlbumEntidad> albumes) throws PersistenciaException;
 
     public AlbumEntidad actualizarAlbum(AlbumEntidad Album) throws PersistenciaException;
 

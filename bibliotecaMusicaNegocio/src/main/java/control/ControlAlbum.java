@@ -18,6 +18,9 @@ import org.bson.types.ObjectId;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Locale;
+import Entidades.ArtistaEntidad;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  *
@@ -125,7 +128,6 @@ public class ControlAlbum {
         return resultado;
     }
 
-
     public AlbumEntidad actualizarAlbum(AlbumEntidad album) throws NegocioException {
         validarAlbum(album);
 
@@ -146,6 +148,67 @@ public class ControlAlbum {
         } catch (PersistenciaException e) {
 
             throw new NegocioException("Error al actualizar album.", e);
+        }
+    }
+
+    public List<AlbumEntidad> registrarAlbumesMasivamente(List<AlbumEntidad> albumes, List<ArtistaEntidad> artistas) throws NegocioException {
+        if (artistas == null || artistas.isEmpty()) {
+            throw new NegocioException("Primero deben estar registrados los artistas.");
+        }
+
+        if (albumes == null || albumes.isEmpty()) {
+            throw new NegocioException("No hay álbumes para registrar.");
+        }
+
+        Map<ObjectId, Integer> cantidadPorArtista = new HashMap<>();
+
+        try {
+            
+            for (ArtistaEntidad artista : artistas) {
+                if (artista == null || artista.getId() == null) {
+                    throw new NegocioException("Hay un artista sin identificador.");
+                }
+
+                ObjectId idArtista = artista.getId();
+                ArtistaEntidad artistaEncontrado = artistaDAO.buscarArtista(idArtista);
+
+                if (artistaEncontrado == null) {
+                    throw new NegocioException("No se encontró un artista de la lista en la base de datos.");
+                }
+
+                cantidadPorArtista.put(idArtista, 0);
+            }
+
+            
+            for (AlbumEntidad album : albumes) {
+                validarAlbum(album);
+
+                if (album.getImagenPortadaURL() == null || album.getImagenPortadaURL().trim().isEmpty()) {
+                    throw new NegocioException("Todos los álbumes deben tener una imagen de portada.");
+                }
+
+                ObjectId idArtista = album.getIdArtista();
+
+                if (idArtista == null || !cantidadPorArtista.containsKey(idArtista)) {
+                    throw new NegocioException("Un álbum está asociado a un artista que no está en la lista.");
+                }
+
+                int cantidadActual = cantidadPorArtista.get(idArtista);
+                cantidadPorArtista.put(idArtista, cantidadActual + 1);
+
+                album.setId(new ObjectId());
+            }
+
+            
+            for (Map.Entry<ObjectId, Integer> entrada : cantidadPorArtista.entrySet()) {
+                if (entrada.getValue() < 2) {
+                    throw new NegocioException("Cada artista debe tener al menos dos álbumes.");
+                }
+            }
+
+            return albumDAO.insertarAlbumes(albumes);
+        } catch (PersistenciaException ex) {
+            throw new NegocioException("Error al registrar los álbumes masivamente.", ex);
         }
     }
 

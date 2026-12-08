@@ -202,13 +202,16 @@ public class PanelDetalleArtista extends javax.swing.JPanel {
         lblImagen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/BadBunny.png"))); // NOI18N
 
         lblNombre.setFont(new java.awt.Font("Ebrima", 1, 36)); // NOI18N
+        lblNombre.setForeground(new java.awt.Color(255, 255, 255));
         lblNombre.setText("Bad Bunny");
 
         lblTipo.setFont(new java.awt.Font("Ebrima", 1, 18)); // NOI18N
+        lblTipo.setForeground(new java.awt.Color(255, 255, 255));
         lblTipo.setText("Artista");
 
         btnFavortioArtista.setBackground(new java.awt.Color(0, 0, 0));
         btnFavortioArtista.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
+        btnFavortioArtista.setForeground(new java.awt.Color(0, 204, 0));
         btnFavortioArtista.setText("Agregar artista a favoritos");
         btnFavortioArtista.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 204, 0)));
         btnFavortioArtista.addActionListener(new java.awt.event.ActionListener() {
@@ -328,6 +331,7 @@ public class PanelDetalleArtista extends javax.swing.JPanel {
         });
 
         lblGenero.setFont(new java.awt.Font("Ebrima", 1, 18)); // NOI18N
+        lblGenero.setForeground(new java.awt.Color(255, 255, 255));
         lblGenero.setText("Regaeeton");
 
         menuBtn.setBackground(new java.awt.Color(255, 255, 255));

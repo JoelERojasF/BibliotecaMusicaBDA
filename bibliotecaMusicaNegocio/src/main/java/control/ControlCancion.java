@@ -19,6 +19,9 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Locale;
+import Entidades.AlbumEntidad;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  *
@@ -175,6 +178,63 @@ public class ControlCancion {
         }
 
         return minutos + ":" + restoSegundos;
+    }
+
+    public List<CancionEntidad> registrarCancionesMasivamente(List<CancionEntidad> canciones, List<AlbumEntidad> albumes) throws NegocioException {
+        if (albumes == null || albumes.isEmpty()) {
+            throw new NegocioException("Primero deben estar registrados los álbumes.");
+        }
+
+        if (canciones == null || canciones.isEmpty()) {
+            throw new NegocioException("No hay canciones para registrar.");
+        }
+
+        Map<ObjectId, Integer> cantidadPorAlbum = new HashMap<>();
+
+        try {
+            
+            for (AlbumEntidad album : albumes) {
+                if (album == null || album.getId() == null) {
+                    throw new NegocioException("Hay un álbum sin identificador.");
+                }
+
+                ObjectId idAlbum = album.getId();
+                AlbumEntidad albumEncontrado = albumDAO.buscarAlbum(idAlbum);
+
+                if (albumEncontrado == null) {
+                    throw new NegocioException("No se encontró un álbum de la lista en la base de datos.");
+                }
+
+                cantidadPorAlbum.put(idAlbum, 0);
+            }
+
+            
+            for (CancionEntidad cancion : canciones) {
+                validarCancion(cancion);
+
+                ObjectId idAlbum = cancion.getIdAlbum();
+
+                if (idAlbum == null || !cantidadPorAlbum.containsKey(idAlbum)) {
+                    throw new NegocioException("Una canción está asociada a un álbum que no está en la lista.");
+                }
+
+                int cantidadActual = cantidadPorAlbum.get(idAlbum);
+                cantidadPorAlbum.put(idAlbum, cantidadActual + 1);
+
+                cancion.setId(new ObjectId());
+            }
+
+            
+            for (Map.Entry<ObjectId, Integer> entrada : cantidadPorAlbum.entrySet()) {
+                if (entrada.getValue() < 3) {
+                    throw new NegocioException("Cada álbum debe tener al menos tres canciones.");
+                }
+            }
+
+            return cancionDAO.insertarCanciones(canciones);
+        } catch (PersistenciaException ex) {
+            throw new NegocioException("Error al registrar las canciones masivamente.", ex);
+        }
     }
 
     private void validarCancion(CancionEntidad cancion) throws NegocioException {

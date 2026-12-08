@@ -20,8 +20,8 @@ import org.bson.types.ObjectId;
  *
  * @author le0jx
  */
-public class AlbumDAO implements IAlbumDAO{
-    
+public class AlbumDAO implements IAlbumDAO {
+
     private final IConexion conexion;
 
     public AlbumDAO(IConexion conexion) {
@@ -112,6 +112,22 @@ public class AlbumDAO implements IAlbumDAO{
             throw new PersistenciaException(ex.getMessage());
         }
     }
-    
-    
+
+    @Override
+    public List<AlbumEntidad> insertarAlbumes(List<AlbumEntidad> listaAlbumes) throws PersistenciaException {
+        if (listaAlbumes == null || listaAlbumes.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        try {
+            MongoDatabase bd = conexion.conexion();
+            MongoCollection<AlbumEntidad> coleccionAlbumes = bd.getCollection("albumes", AlbumEntidad.class);
+
+            coleccionAlbumes.insertMany(listaAlbumes);
+            return listaAlbumes;
+        } catch (Exception ex) {
+            throw new PersistenciaException("No se pudieron insertar los álbumes: " + ex.getMessage());
+        }
+    }
+
 }

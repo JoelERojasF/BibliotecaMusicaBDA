@@ -20,8 +20,8 @@ import org.bson.types.ObjectId;
  *
  * @author le0jx
  */
-public class ArtistaDAO implements IArtistaDAO{
-    
+public class ArtistaDAO implements IArtistaDAO {
+
     private final IConexion conexion;
 
     public ArtistaDAO(IConexion conexion) {
@@ -53,7 +53,7 @@ public class ArtistaDAO implements IArtistaDAO{
                     Filters.eq("_id", Artista.getId()),
                     Updates.combine(
                             Updates.set("nombre", Artista.getNombre()),
-                            Updates.set("imagen", Artista.getImagenURL()),
+                            Updates.set("imagenURL", Artista.getImagenURL()),
                             Updates.set("generoMusical", Artista.getGeneroMusical()),
                             Updates.set("tipo", Artista.getTipo()),
                             Updates.set("integrantes", Artista.getIntegrantes())
@@ -112,7 +112,22 @@ public class ArtistaDAO implements IArtistaDAO{
             throw new PersistenciaException(ex.getMessage());
         }
     }
-    
-    
-    
+
+    @Override
+    public List<ArtistaEntidad> insertarArtistas(List<ArtistaEntidad> listaArtistas) throws PersistenciaException {
+        if (listaArtistas == null || listaArtistas.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        try {
+            MongoDatabase bd = conexion.conexion();
+            MongoCollection<ArtistaEntidad> artistas = bd.getCollection("artistas", ArtistaEntidad.class);
+            artistas.insertMany(listaArtistas);
+            return listaArtistas;
+
+        } catch (Exception ex) {
+            throw new PersistenciaException("No se pudieron insertar los artistas: " + ex.getMessage());
+        }
+    }
+
 }

@@ -4,7 +4,6 @@
  */
 package Pantallas;
 
-
 import Entidades.AlbumEntidad;
 import Entidades.ArtistaEntidad;
 import Entidades.UsuarioEntidad;
@@ -13,16 +12,18 @@ import java.awt.CardLayout;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JPanel;
+import Entidades.CancionEntidad;
+import control.ControlAlbum;
 
 /**
  *
  * @author le0jx
  */
 public class frmMain extends javax.swing.JFrame {
+
     private CardLayout cardLayout;
     private JPanel contenedor;
     private UsuarioEntidad usuario = new UsuarioEntidad();
-    
 
     private final panelMenu menu = new panelMenu(this);
     private final PanelLogin inicioSesion = new PanelLogin(this);
@@ -33,20 +34,21 @@ public class frmMain extends javax.swing.JFrame {
     private final PanelFavoritos favoritos = new PanelFavoritos(this);
     private final PanelPerfil perfil = new PanelPerfil(this);
     private final PanelBusqueda buscar = new PanelBusqueda(this);
-    
-    
+    private final PanelGestionArtistas gestionArtistas = new PanelGestionArtistas();
+    private final PanelReproductorMusical reproductor = new PanelReproductorMusical();
+    private final ControlAlbum controlAlbum = new ControlAlbum();
+
     /**
      * Creates new form frmMain
      */
     public frmMain() throws NegocioException {
         initComponents();
-        
-                
+
         cardLayout = new CardLayout();
         contenedor = new JPanel(cardLayout);
-        
-        
-        
+
+        gestionArtistas.setFrame(this);
+        contenedor.add(gestionArtistas, "gestionArtistas");
         contenedor.add(menu, "menu");
         contenedor.add(inicioSesion, "inicioSesion");
         contenedor.add(registrar, "registrar");
@@ -55,38 +57,56 @@ public class frmMain extends javax.swing.JFrame {
         contenedor.add(detalleArtista, "detalleArtista");
         contenedor.add(favoritos, "favoritos");
         contenedor.add(perfil, "perfil");
+        contenedor.add(reproductor, "reproductor");
 
-        
+        reproductor.setFrame(this);
         setContentPane(contenedor);
         mostrarPanel("inicioSesion");
     }
-    
+
     public void mostrarPanel(String nombre) throws NegocioException {
-        switch (nombre){
-            case "inicioSesion": inicioSesion.actualizarPanel(); break;
-            case "registrar": registrar.actualizarPanel(); break; 
-            case "menu": menu.actualizarPanel(); break;
-            case "busqueda": busqueda.actualizarPanel(); break;
-            case "detalleAlbum": detalleAlbum.actualizarPanel(); break;
-            case "detalleArtista": detalleArtista.actualizarPanel(); break;
-            case "favoritos": favoritos.actualizarPanel(); break;
-            case "perfil": perfil.actualizarPanel(); break;
+        switch (nombre) {
+            case "inicioSesion":
+                inicioSesion.actualizarPanel();
+                break;
+            case "registrar":
+                registrar.actualizarPanel();
+                break;
+            case "menu":
+                menu.actualizarPanel();
+                break;
+            case "busqueda":
+                busqueda.actualizarPanel();
+                break;
+            case "detalleAlbum":
+                detalleAlbum.actualizarPanel();
+                break;
+            case "detalleArtista":
+                detalleArtista.actualizarPanel();
+                break;
+            case "favoritos":
+                favoritos.actualizarPanel();
+                break;
+            case "perfil":
+                perfil.actualizarPanel();
+                break;
+            case "gestionArtistas":
+                gestionArtistas.actualizarPanel();
+                break;
         }
         cardLayout.show(contenedor, nombre);
-        
+
     }
-    
-    public void mostrarAlbum(AlbumEntidad album) throws NegocioException{
+
+    public void mostrarAlbum(AlbumEntidad album) throws NegocioException {
         detalleAlbum.setAlbumActual(album);
         mostrarPanel("detalleAlbum");
     }
-    
-    public void mostrarArtista(ArtistaEntidad artista) throws NegocioException{
+
+    public void mostrarArtista(ArtistaEntidad artista) throws NegocioException {
         detalleArtista.setArtistaActual(artista);
         mostrarPanel("detalleArtista");
     }
-    
-    
 
     public UsuarioEntidad getUsuario() {
         return usuario;
@@ -95,7 +115,23 @@ public class frmMain extends javax.swing.JFrame {
     public void setUsuario(UsuarioEntidad usuario) {
         this.usuario = usuario;
     }
-    
+
+    public void reproducirCancion(CancionEntidad cancion) throws NegocioException {
+
+        if (cancion == null) {
+            throw new NegocioException("No se seleccionó una canción.");
+        }
+
+        AlbumEntidad album = controlAlbum.buscarAlbum(cancion.getIdAlbum());
+
+        if (album == null) {
+            throw new NegocioException("No se encontró el álbum de la canción.");
+        }
+
+        reproductor.mostrarCancion(cancion, album);
+        mostrarPanel("reproductor");
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

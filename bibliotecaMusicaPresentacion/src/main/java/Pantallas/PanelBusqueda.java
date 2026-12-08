@@ -184,6 +184,7 @@ public class PanelBusqueda extends javax.swing.JPanel {
         jPanel1.setBackground(new java.awt.Color(0, 0, 0));
 
         jLabel2.setFont(new java.awt.Font("Ebrima", 1, 36)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("Resultados de Busqueda");
 
         txtBuscar.setBackground(new java.awt.Color(255, 255, 255));
@@ -391,6 +392,26 @@ public class PanelBusqueda extends javax.swing.JPanel {
 
     private void btnDetalleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDetalleActionPerformed
         // TODO add your handling code here:
+        Object elemento = seleccionado();
+
+        if (elemento == null) {
+            return;
+        }
+
+        try {
+            if (elemento instanceof CancionEntidad) {
+                CancionEntidad cancion = (CancionEntidad) elemento;
+                frame.reproducirCancion(cancion);
+            } else if (elemento instanceof AlbumEntidad) {
+                AlbumEntidad album = (AlbumEntidad) elemento;
+                frame.mostrarAlbum(album);
+            } else if (elemento instanceof ArtistaEntidad) {
+                ArtistaEntidad artista = (ArtistaEntidad) elemento;
+                frame.mostrarArtista(artista);
+            }
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage());
+        }
 
     }//GEN-LAST:event_btnDetalleActionPerformed
 
