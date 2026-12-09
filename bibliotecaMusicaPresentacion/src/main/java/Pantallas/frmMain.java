@@ -33,9 +33,7 @@ public class frmMain extends javax.swing.JFrame {
     private final PanelDetalleArtista detalleArtista = new PanelDetalleArtista(this);
     private final PanelFavoritos favoritos = new PanelFavoritos(this);
     private final PanelPerfil perfil = new PanelPerfil(this);
-    private final PanelBusqueda buscar = new PanelBusqueda(this);
-    private final PanelGestionArtistas gestionArtistas = new PanelGestionArtistas();
-    private final PanelReproductorMusical reproductor = new PanelReproductorMusical();
+    private final PanelReproductorMusical reproductor = new PanelReproductorMusical(this);
     private final ControlAlbum controlAlbum = new ControlAlbum();
 
     /**
@@ -47,8 +45,7 @@ public class frmMain extends javax.swing.JFrame {
         cardLayout = new CardLayout();
         contenedor = new JPanel(cardLayout);
 
-        gestionArtistas.setFrame(this);
-        contenedor.add(gestionArtistas, "gestionArtistas");
+
         contenedor.add(menu, "menu");
         contenedor.add(inicioSesion, "inicioSesion");
         contenedor.add(registrar, "registrar");
@@ -59,7 +56,6 @@ public class frmMain extends javax.swing.JFrame {
         contenedor.add(perfil, "perfil");
         contenedor.add(reproductor, "reproductor");
 
-        reproductor.setFrame(this);
         setContentPane(contenedor);
         mostrarPanel("inicioSesion");
     }
@@ -90,9 +86,10 @@ public class frmMain extends javax.swing.JFrame {
             case "perfil":
                 perfil.actualizarPanel();
                 break;
-            case "gestionArtistas":
-                gestionArtistas.actualizarPanel();
+            case "reproductor":
+                reproductor.actualizarPanel();
                 break;
+
         }
         cardLayout.show(contenedor, nombre);
 

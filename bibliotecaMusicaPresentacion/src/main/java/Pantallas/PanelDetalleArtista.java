@@ -73,6 +73,10 @@ public class PanelDetalleArtista extends javax.swing.JPanel {
     
     public void actualizarPanel(){
         mostrarArtista(artistaActual);
+        btnFavortioArtista.setText("Agregar artista a favoritos");
+        if(frame.getUsuario().getListaFavoritos().contains(artistaActual)){
+            btnFavortioArtista.setText("Ver lista de Favoritos");
+        }
     }
 
     public void mostrarArtista(ArtistaEntidad artista) {
@@ -210,7 +214,7 @@ public class PanelDetalleArtista extends javax.swing.JPanel {
         lblTipo.setText("Artista");
 
         btnFavortioArtista.setBackground(new java.awt.Color(0, 0, 0));
-        btnFavortioArtista.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
+        btnFavortioArtista.setFont(new java.awt.Font("Ebrima", 1, 18)); // NOI18N
         btnFavortioArtista.setForeground(new java.awt.Color(0, 204, 0));
         btnFavortioArtista.setText("Agregar artista a favoritos");
         btnFavortioArtista.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 204, 0)));
@@ -221,7 +225,7 @@ public class PanelDetalleArtista extends javax.swing.JPanel {
         });
 
         btnVerAlbum.setBackground(new java.awt.Color(0, 204, 0));
-        btnVerAlbum.setFont(new java.awt.Font("Ebrima", 1, 24)); // NOI18N
+        btnVerAlbum.setFont(new java.awt.Font("Ebrima", 1, 18)); // NOI18N
         btnVerAlbum.setForeground(new java.awt.Color(0, 0, 0));
         btnVerAlbum.setText("Ver Detalles");
         btnVerAlbum.addActionListener(new java.awt.event.ActionListener() {
@@ -272,7 +276,7 @@ public class PanelDetalleArtista extends javax.swing.JPanel {
         );
         pnlAlbumesLayout.setVerticalGroup(
             pnlAlbumesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 329, Short.MAX_VALUE)
+            .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 330, Short.MAX_VALUE)
         );
 
         tabsDetalle.addTab("Albumes", pnlAlbumes);
@@ -314,14 +318,15 @@ public class PanelDetalleArtista extends javax.swing.JPanel {
         pnlIntegrantesLayout.setVerticalGroup(
             pnlIntegrantesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlIntegrantesLayout.createSequentialGroup()
-                .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 323, Short.MAX_VALUE)
+                .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 324, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
         tabsDetalle.addTab("Integrantes", pnlIntegrantes);
 
-        btnFavoritoAlbum.setBackground(new java.awt.Color(51, 51, 51));
-        btnFavoritoAlbum.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
+        btnFavoritoAlbum.setBackground(new java.awt.Color(0, 204, 0));
+        btnFavoritoAlbum.setFont(new java.awt.Font("Ebrima", 1, 18)); // NOI18N
+        btnFavoritoAlbum.setForeground(new java.awt.Color(0, 0, 0));
         btnFavoritoAlbum.setText("Agregar album a favoritos");
         btnFavoritoAlbum.setBorder(null);
         btnFavoritoAlbum.addActionListener(new java.awt.event.ActionListener() {
@@ -367,9 +372,8 @@ public class PanelDetalleArtista extends javax.swing.JPanel {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(menuBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
                         .addComponent(btnFavoritoAlbum, javax.swing.GroupLayout.PREFERRED_SIZE, 226, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnVerAlbum, javax.swing.GroupLayout.PREFERRED_SIZE, 191, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
@@ -418,14 +422,23 @@ public class PanelDetalleArtista extends javax.swing.JPanel {
             return;
         }
 
-        try {
-            ObjectId idUsuario = frame.getUsuario().getId();
-            ObjectId idArtista = artistaActual.getId();
+        if(btnFavortioArtista.getText().trim().equalsIgnoreCase("Agregar artista a favoritos")){
+            try {
+                ObjectId idUsuario = frame.getUsuario().getId();
+                ObjectId idArtista = artistaActual.getId();
 
-            controlUsuario.agregarFavorito(idUsuario, TipoFavoritoEnum.ARTISTA, idArtista);
-            JOptionPane.showMessageDialog(this, "Artista agregado a favoritos.");
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, ex.getMessage());
+                controlUsuario.agregarFavorito(idUsuario, TipoFavoritoEnum.ARTISTA, idArtista);
+                JOptionPane.showMessageDialog(this, "Artista agregado a favoritos");
+                btnFavortioArtista.setText("Ver lista de Favoritos");
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage());
+            }
+        }else if(btnFavortioArtista.getText().trim().equalsIgnoreCase("Ver lista de Favoritos")){
+           try{
+                frame.mostrarPanel("favoritos");
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage());
+            }
         }
     }//GEN-LAST:event_btnFavortioArtistaActionPerformed
 

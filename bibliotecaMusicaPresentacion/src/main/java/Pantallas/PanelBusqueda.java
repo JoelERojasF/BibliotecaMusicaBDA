@@ -10,8 +10,6 @@ import Exception.NegocioException;
 import control.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import org.bson.types.ObjectId;
@@ -47,7 +45,6 @@ public class PanelBusqueda extends javax.swing.JPanel {
         String[] columnas = {"Nombre", "Tipo", "Género"};
 
         modelo = Tablas.configurar(tblResultados, columnas);
-        cargarFiltros();
     }
 
     private void cargarFiltros() {
@@ -63,12 +60,18 @@ public class PanelBusqueda extends javax.swing.JPanel {
         cmbGenero.addItem("Todos");
 
         for (GeneroMusicalEnum genero : GeneroMusicalEnum.values()) {
-            cmbGenero.addItem(genero.name());
+            if (!frame.getUsuario().getListaNegra().contains(genero)) {
+                cmbGenero.addItem(genero.name());
+            }
         }
     }
 
     public void actualizarPanel() {
         cargarResultados();
+        txtBuscar.setText("");
+        cmbGenero.setSelectedIndex(0);
+        cmbTipo.setSelectedIndex(0);
+        cargarFiltros();
     }
 
     private void cargarResultados() {
@@ -251,7 +254,8 @@ public class PanelBusqueda extends javax.swing.JPanel {
         });
 
         btnFavorito.setBackground(new java.awt.Color(0, 0, 0));
-        btnFavorito.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
+        btnFavorito.setFont(new java.awt.Font("Ebrima", 1, 18)); // NOI18N
+        btnFavorito.setForeground(new java.awt.Color(0, 204, 0));
         btnFavorito.setText("Agregar a Favoritos");
         btnFavorito.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 204, 0)));
         btnFavorito.addActionListener(new java.awt.event.ActionListener() {

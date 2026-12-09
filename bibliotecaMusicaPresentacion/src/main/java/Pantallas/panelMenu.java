@@ -79,49 +79,202 @@ public class panelMenu extends javax.swing.JPanel {
 
         seleccionAleatoria();
 
+        artista1Lbl.setVisible(true);
+        btnArtista1.setVisible(true);
+        artista2Lbl.setVisible(true);
+        btnArtista2.setVisible(true);
+        artista3Lbl.setVisible(true);
+        btnArtista3.setVisible(true);
+        artista4Lbl.setVisible(true);
+        btnArtista4.setVisible(true);
+        artista5Lbl.setVisible(true);
+        btnArtista5.setVisible(true);
+        artista6Lbl.setVisible(true);
+        btnArtista6.setVisible(true);
+        artista7Lbl.setVisible(true);
+        btnArtista7.setVisible(true);
+        
+        album1Lbl.setVisible(true);
+        btnAlbum1.setVisible(true);
+        album2Lbl.setVisible(true);
+        btnAlbum2.setVisible(true);
+        album3Lbl.setVisible(true);
+        btnAlbum3.setVisible(true);
+        album4Lbl.setVisible(true);
+        btnAlbum4.setVisible(true);
+        album5Lbl.setVisible(true);
+        btnAlbum5.setVisible(true);
+        album6Lbl.setVisible(true);
+        btnAlbum6.setVisible(true);
+        album7Lbl.setVisible(true);
+        btnAlbum7.setVisible(true);
+        album8Lbl.setVisible(true);
+        btnAlbum8.setVisible(true);
+        album9Lbl.setVisible(true);
+        btnAlbum9.setVisible(true);
+        album10Lbl.setVisible(true);
+        btnAlbum10.setVisible(true);
+        album11Lbl.setVisible(true);
+        btnAlbum11.setVisible(true);
+        album12Lbl.setVisible(true);
+        btnAlbum12.setVisible(true);
+        album13Lbl.setVisible(true);
+        btnAlbum13.setVisible(true);
+        album14Lbl.setVisible(true);
+        btnAlbum14.setVisible(true);
+
+        
+        try{
         artista1Lbl.setText(listaArtistas.get(0).getNombre());
         btnArtista1.setIcon(new ImageIcon(getClass().getResource(listaArtistas.get(0).getImagenURL())));
+        }catch(Exception e){
+            artista1Lbl.setVisible(false);
+            btnArtista1.setVisible(false);
+        }
+        try{
         artista2Lbl.setText(listaArtistas.get(1).getNombre());
         btnArtista2.setIcon(new ImageIcon(getClass().getResource(listaArtistas.get(1).getImagenURL())));
+        } catch (Exception e) {
+            artista2Lbl.setVisible(false);
+            btnArtista2.setVisible(false);
+        }
+        try{
         artista3Lbl.setText(listaArtistas.get(2).getNombre());
         btnArtista3.setIcon(new ImageIcon(getClass().getResource(listaArtistas.get(2).getImagenURL())));
+        } catch (Exception e) {
+            artista3Lbl.setVisible(false);
+            btnArtista3.setVisible(false);
+        }
+        try{
         artista4Lbl.setText(listaArtistas.get(3).getNombre());
         btnArtista4.setIcon(new ImageIcon(getClass().getResource(listaArtistas.get(3).getImagenURL())));
+        } catch (Exception e) {
+            artista4Lbl.setVisible(false);
+            btnArtista4.setVisible(false);
+        }
+        try{
         artista5Lbl.setText(listaArtistas.get(4).getNombre());
         btnArtista5.setIcon(new ImageIcon(getClass().getResource(listaArtistas.get(4).getImagenURL())));
+        } catch (Exception e) {
+            artista5Lbl.setVisible(false);
+            btnArtista5.setVisible(false);
+        }
+        try{
         artista6Lbl.setText(listaArtistas.get(5).getNombre());
         btnArtista6.setIcon(new ImageIcon(getClass().getResource(listaArtistas.get(5).getImagenURL())));
+        } catch (Exception e) {
+            artista6Lbl.setVisible(false);
+            btnArtista6.setVisible(false);
+        }
+        try{
         artista7Lbl.setText(listaArtistas.get(6).getNombre());
         btnArtista7.setIcon(new ImageIcon(getClass().getResource(listaArtistas.get(6).getImagenURL())));
+        } catch (Exception e) {
+            artista7Lbl.setVisible(false);
+            btnArtista7.setVisible(false);
+        }
+        
+        
 
+        try{
         album1Lbl.setText(listaAlbumes.get(0).getNombre());
         btnAlbum1.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(0).getImagenPortadaURL())));
+        } catch (Exception e) {
+            album1Lbl.setVisible(false);
+            btnAlbum1.setVisible(false);
+        }
+        
+        try{
         album2Lbl.setText(listaAlbumes.get(1).getNombre());
         btnAlbum2.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(1).getImagenPortadaURL())));
+        } catch (Exception e) {
+            album2Lbl.setVisible(false);
+            btnAlbum2.setVisible(false);
+        }
+        try{
         album3Lbl.setText(listaAlbumes.get(2).getNombre());
         btnAlbum3.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(2).getImagenPortadaURL())));
+        } catch (Exception e) {
+            album3Lbl.setVisible(false);
+            btnAlbum3.setVisible(false);
+        }
+        try{
         album4Lbl.setText(listaAlbumes.get(3).getNombre());
         btnAlbum4.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(3).getImagenPortadaURL())));
+        } catch (Exception e) {
+            album4Lbl.setVisible(false);
+            btnAlbum4.setVisible(false);
+        }
+        try{
         album5Lbl.setText(listaAlbumes.get(4).getNombre());
         btnAlbum5.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(4).getImagenPortadaURL())));
+        } catch (Exception e) {
+            album5Lbl.setVisible(false);
+            btnAlbum5.setVisible(false);
+        }
+        try{
         album6Lbl.setText(listaAlbumes.get(5).getNombre());
         btnAlbum6.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(5).getImagenPortadaURL())));
+        } catch (Exception e) {
+            album6Lbl.setVisible(false);
+            btnAlbum6.setVisible(false);
+        }
+        try{
         album7Lbl.setText(listaAlbumes.get(6).getNombre());
         btnAlbum7.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(6).getImagenPortadaURL())));
+        } catch (Exception e) {
+            album7Lbl.setVisible(false);
+            btnAlbum7.setVisible(false);
+        }
+        try{
         album8Lbl.setText(listaAlbumes.get(7).getNombre());
         btnAlbum8.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(7).getImagenPortadaURL())));
+        } catch (Exception e) {
+            album8Lbl.setVisible(false);
+            btnAlbum8.setVisible(false);
+        }
+        try{
         album9Lbl.setText(listaAlbumes.get(8).getNombre());
         btnAlbum9.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(8).getImagenPortadaURL())));
+        } catch (Exception e) {
+            album9Lbl.setVisible(false);
+            btnAlbum9.setVisible(false);
+        }
+        try{
         album10Lbl.setText(listaAlbumes.get(9).getNombre());
         btnAlbum10.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(9).getImagenPortadaURL())));
+        } catch (Exception e) {
+            album10Lbl.setVisible(false);
+            btnAlbum10.setVisible(false);
+        }
+        try{
         album11Lbl.setText(listaAlbumes.get(10).getNombre());
         btnAlbum11.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(10).getImagenPortadaURL())));
+        } catch (Exception e) {
+            album11Lbl.setVisible(false);
+            btnAlbum11.setVisible(false);
+        }
+        try{
         album12Lbl.setText(listaAlbumes.get(11).getNombre());
         btnAlbum12.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(11).getImagenPortadaURL())));
+        } catch (Exception e) {
+            album12Lbl.setVisible(false);
+            btnAlbum12.setVisible(false);
+        }
+        try{
         album13Lbl.setText(listaAlbumes.get(12).getNombre());
         btnAlbum13.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(12).getImagenPortadaURL())));
+        } catch (Exception e) {
+            album13Lbl.setVisible(false);
+            btnAlbum13.setVisible(false);
+        }
+        try{
         album14Lbl.setText(listaAlbumes.get(13).getNombre());
         btnAlbum14.setIcon(new ImageIcon(getClass().getResource(listaAlbumes.get(13).getImagenPortadaURL())));
+        } catch (Exception e) {
+            album14Lbl.setVisible(false);
+            btnAlbum14.setVisible(false);
+        }
     }
 
     public void seleccionAleatoria() throws NegocioException {
@@ -152,7 +305,6 @@ public class panelMenu extends javax.swing.JPanel {
             listaAlbumes = listaAlbumes.subList(0, maximosAlbumes);
 
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Error al consultar el artista: " + ex.getMessage());
         }
     }
 
@@ -173,7 +325,6 @@ public class panelMenu extends javax.swing.JPanel {
         perfilBtn = new javax.swing.JButton();
         salirBtn = new javax.swing.JButton();
         fotoPerfilBtn = new javax.swing.JButton();
-        btnGestionArtistas = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         holaUserLbl = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -240,7 +391,7 @@ public class panelMenu extends javax.swing.JPanel {
         jLabel2.setText("BibliotecaMusical");
 
         favoritoBtn.setBackground(new java.awt.Color(0, 204, 0));
-        favoritoBtn.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
+        favoritoBtn.setFont(new java.awt.Font("Ebrima", 1, 18)); // NOI18N
         favoritoBtn.setForeground(new java.awt.Color(0, 0, 0));
         favoritoBtn.setText("Favoritos");
         favoritoBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -250,7 +401,7 @@ public class panelMenu extends javax.swing.JPanel {
         });
 
         perfilBtn.setBackground(new java.awt.Color(0, 204, 0));
-        perfilBtn.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
+        perfilBtn.setFont(new java.awt.Font("Ebrima", 1, 18)); // NOI18N
         perfilBtn.setForeground(new java.awt.Color(0, 0, 0));
         perfilBtn.setText("Mi Perfil");
         perfilBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -260,7 +411,7 @@ public class panelMenu extends javax.swing.JPanel {
         });
 
         salirBtn.setBackground(new java.awt.Color(255, 0, 0));
-        salirBtn.setFont(new java.awt.Font("Ebrima", 0, 12)); // NOI18N
+        salirBtn.setFont(new java.awt.Font("Ebrima", 1, 12)); // NOI18N
         salirBtn.setForeground(new java.awt.Color(255, 255, 255));
         salirBtn.setText("Cerrar Sesion");
         salirBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -277,16 +428,6 @@ public class panelMenu extends javax.swing.JPanel {
         fotoPerfilBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 fotoPerfilBtnActionPerformed(evt);
-            }
-        });
-
-        btnGestionArtistas.setBackground(new java.awt.Color(0, 204, 0));
-        btnGestionArtistas.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
-        btnGestionArtistas.setForeground(new java.awt.Color(0, 0, 0));
-        btnGestionArtistas.setText("Gestion");
-        btnGestionArtistas.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnGestionArtistasActionPerformed(evt);
             }
         });
 
@@ -309,10 +450,7 @@ public class panelMenu extends javax.swing.JPanel {
                                 .addComponent(favoritoBtn, javax.swing.GroupLayout.DEFAULT_SIZE, 135, Short.MAX_VALUE)
                                 .addComponent(perfilBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(salirBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(btnGestionArtistas, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
@@ -329,8 +467,6 @@ public class panelMenu extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(favoritoBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnGestionArtistas)
-                .addGap(18, 18, 18)
                 .addComponent(salirBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(19, 19, 19))
         );
@@ -346,7 +482,7 @@ public class panelMenu extends javax.swing.JPanel {
         jLabel4.setText("Descubre y disfruta tu musica favorita");
 
         buscarBtn.setBackground(new java.awt.Color(0, 204, 0));
-        buscarBtn.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
+        buscarBtn.setFont(new java.awt.Font("Ebrima", 1, 18)); // NOI18N
         buscarBtn.setForeground(new java.awt.Color(0, 0, 0));
         buscarBtn.setText("Buscar");
         buscarBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -868,7 +1004,7 @@ public class panelMenu extends javax.swing.JPanel {
                         .addComponent(btnAlbum14, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(album14Lbl)))
-                .addGap(0, 33, Short.MAX_VALUE))
+                .addGap(0, 7, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -1140,15 +1276,6 @@ public class panelMenu extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_buscarBtnActionPerformed
 
-    private void btnGestionArtistasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGestionArtistasActionPerformed
-        // TODO add your handling code here:
-        try {
-            frame.mostrarPanel("gestionArtistas");
-        } catch (NegocioException ex) {
-            JOptionPane.showMessageDialog(this, ex.getMessage());
-        }
-    }//GEN-LAST:event_btnGestionArtistasActionPerformed
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel album10Lbl;
@@ -1193,7 +1320,6 @@ public class panelMenu extends javax.swing.JPanel {
     private javax.swing.JButton btnArtista5;
     private javax.swing.JButton btnArtista6;
     private javax.swing.JButton btnArtista7;
-    private javax.swing.JButton btnGestionArtistas;
     private javax.swing.JButton buscarBtn;
     private javax.swing.JButton favoritoBtn;
     private javax.swing.JButton fotoPerfilBtn;

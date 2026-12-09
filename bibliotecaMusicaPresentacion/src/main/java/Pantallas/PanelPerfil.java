@@ -13,8 +13,6 @@ import java.awt.Image;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -49,14 +47,12 @@ public class PanelPerfil extends javax.swing.JPanel {
         modelo = Tablas.configurar(tblBloqueados, columnas);
         txtCorreo.setEditable(false);
         cmbGenero.removeAllItems();
+        
 
-        for (GeneroMusicalEnum genero : GeneroMusicalEnum.values()) {
-            cmbGenero.addItem(genero.name());
-        }
     }
 
     public void actualizarPanel() {
-
+        cmbGenero.removeAllItems();
         UsuarioEntidad usuario = frame.getUsuario();
         txtNombre.setText(usuario.getNombre());
         txtCorreo.setText(usuario.getCorreo());
@@ -67,10 +63,15 @@ public class PanelPerfil extends javax.swing.JPanel {
         }
 
         mostrarFoto(UrlFotoUsuario);
-
-        btnCambiarImagen.setVisible(true);
-        btnCambiarImagen.setEnabled(true);
         cargarBloqueados();
+        cmbGenero.addItem("Selecciona un genero");
+        for (GeneroMusicalEnum genero : GeneroMusicalEnum.values()) {
+             if (!frame.getUsuario().getListaNegra().contains(genero)) {
+                cmbGenero.addItem(genero.name());
+            }
+        }
+        
+        cmbGenero.setSelectedIndex(0);
     }
 
     private void cargarBloqueados() {
@@ -150,6 +151,7 @@ public class PanelPerfil extends javax.swing.JPanel {
         btnBloquear = new javax.swing.JButton();
         btnDesbloquear = new javax.swing.JButton();
         menuBtn = new javax.swing.JButton();
+        favoritoBtn = new javax.swing.JButton();
 
         correoTxt.setBackground(new java.awt.Color(255, 255, 255));
         correoTxt.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
@@ -200,8 +202,8 @@ public class PanelPerfil extends javax.swing.JPanel {
             }
         });
 
+        btnCambiarImagen.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnCambiarImagen.setText("Cambiar Imgaen");
-        btnCambiarImagen.setEnabled(false);
         btnCambiarImagen.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnCambiarImagenActionPerformed(evt);
@@ -255,8 +257,9 @@ public class PanelPerfil extends javax.swing.JPanel {
 
         cmbGenero.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccionar Genero", " " }));
 
-        btnBloquear.setBackground(new java.awt.Color(0, 204, 0));
-        btnBloquear.setForeground(new java.awt.Color(0, 0, 0));
+        btnBloquear.setBackground(new java.awt.Color(255, 0, 0));
+        btnBloquear.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnBloquear.setForeground(new java.awt.Color(255, 255, 255));
         btnBloquear.setText("Bloquear");
         btnBloquear.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -264,6 +267,9 @@ public class PanelPerfil extends javax.swing.JPanel {
             }
         });
 
+        btnDesbloquear.setBackground(new java.awt.Color(0, 204, 0));
+        btnDesbloquear.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnDesbloquear.setForeground(new java.awt.Color(0, 0, 0));
         btnDesbloquear.setText("Desbloquear");
         btnDesbloquear.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -282,6 +288,16 @@ public class PanelPerfil extends javax.swing.JPanel {
             }
         });
 
+        favoritoBtn.setBackground(new java.awt.Color(0, 204, 0));
+        favoritoBtn.setFont(new java.awt.Font("Ebrima", 1, 18)); // NOI18N
+        favoritoBtn.setForeground(new java.awt.Color(0, 0, 0));
+        favoritoBtn.setText("Lista de Favoritos");
+        favoritoBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                favoritoBtnActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -289,33 +305,26 @@ public class PanelPerfil extends javax.swing.JPanel {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabel10)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(cmbGenero, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(30, 30, 30)
-                                .addComponent(btnBloquear, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 161, Short.MAX_VALUE))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(0, 0, Short.MAX_VALUE)
-                                .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 179, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(9, 9, 9))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(btnDesbloquear, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jLabel10)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(cmbGenero, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(30, 30, 30)
+                        .addComponent(btnBloquear, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btnDesbloquear, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 571, Short.MAX_VALUE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabel8)
-                                .addGap(0, 0, Short.MAX_VALUE))
+                                .addComponent(jLabel7)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(menuBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(btnCambiarImagen, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(lblFoto)
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(lblFoto, javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
                                         .addGap(34, 34, 34)
                                         .addComponent(jLabel9)))
                                 .addGap(18, 18, 18)
@@ -328,9 +337,14 @@ public class PanelPerfil extends javax.swing.JPanel {
                                             .addComponent(jLabel4))
                                         .addGap(0, 0, Short.MAX_VALUE))))
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabel7)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(menuBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel8)
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(btnCambiarImagen, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(favoritoBtn))
+                                .addGap(0, 0, Short.MAX_VALUE)))))
                 .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
@@ -348,9 +362,7 @@ public class PanelPerfil extends javax.swing.JPanel {
                                 .addGap(22, 22, 22)
                                 .addComponent(lblFoto)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jLabel9)
-                                .addGap(12, 12, 12)
-                                .addComponent(btnCambiarImagen, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(jLabel9))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(48, 48, 48)
                                 .addComponent(jLabel4)
@@ -360,17 +372,21 @@ public class PanelPerfil extends javax.swing.JPanel {
                                 .addComponent(jLabel5)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(txtCorreo, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                .addGap(52, 52, 52)
-                .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnCambiarImagen, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(37, 37, 37)
+                .addComponent(favoritoBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel10)
                     .addComponent(cmbGenero, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnBloquear))
+                    .addComponent(btnBloquear)
+                    .addComponent(btnDesbloquear))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 127, Short.MAX_VALUE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnDesbloquear, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 121, Short.MAX_VALUE)
+                .addGap(42, 42, 42))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -408,6 +424,10 @@ public class PanelPerfil extends javax.swing.JPanel {
     private void btnBloquearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBloquearActionPerformed
         // TODO add your handling code here:
         try {
+            if(cmbGenero.getSelectedIndex() == 0){
+                JOptionPane.showMessageDialog(this, "Error de seleccion" + "seleccione un genero para bloquear");
+            }
+            
             String seleccionado = cmbGenero.getSelectedItem().toString();
             GeneroMusicalEnum genero = GeneroMusicalEnum.valueOf(seleccionado);
             ObjectId idUsuario = frame.getUsuario().getId();
@@ -425,15 +445,19 @@ public class PanelPerfil extends javax.swing.JPanel {
                 List<FavoritoEntidad> nuevaLista = new ArrayList<>();
                 for (FavoritoEntidad f : frame.getUsuario().getListaFavoritos()) {
                     if (f.getGeneroMusical() == genero) {
-                        controlUsuario.eliminarFavorito(idUsuario, f.getId());
+                        nuevaLista.add(f);
                     }
                 }
-                frame.getUsuario().setListaFavoritos(nuevaLista);
+                for(FavoritoEntidad f: nuevaLista){
+                    controlUsuario.eliminarFavorito(idUsuario, f.getId());
+                }
+               
 
                 UsuarioEntidad usuarioActualizado = controlUsuario.actualizarPerfil(idUsuario, frame.getUsuario().getNombre(), frame.getUsuario().getFotoPerfilUrl(), frame.getUsuario().getCorreo());
                 frame.setUsuario(usuarioActualizado);
 
                 JOptionPane.showMessageDialog(this, "Género bloqueado.");
+                actualizarPanel();
             }
 
         } catch (Exception ex) {
@@ -456,11 +480,16 @@ public class PanelPerfil extends javax.swing.JPanel {
 
             controlUsuario.desbloquearGenero(idUsuario, genero);
             cargarBloqueados();
+            
+            UsuarioEntidad usuarioActualizado = controlUsuario.actualizarPerfil(idUsuario, frame.getUsuario().getNombre(), frame.getUsuario().getFotoPerfilUrl(), frame.getUsuario().getCorreo());
+            frame.setUsuario(usuarioActualizado);
 
-            JOptionPane.showMessageDialog(this, "Género desbloqueado.");
+            JOptionPane.showMessageDialog(this, "Género "+ genero +" desbloqueado.");
+            actualizarPanel();
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage());
         }
+
     }//GEN-LAST:event_btnDesbloquearActionPerformed
 
     private void menuBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuBtnActionPerformed
@@ -488,6 +517,15 @@ public class PanelPerfil extends javax.swing.JPanel {
         mostrarFoto(UrlFotoUsuario);
     }//GEN-LAST:event_btnCambiarImagenActionPerformed
 
+    private void favoritoBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_favoritoBtnActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarPanel("favoritos");
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_favoritoBtnActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBloquear;
@@ -496,6 +534,7 @@ public class PanelPerfil extends javax.swing.JPanel {
     private javax.swing.JButton btnGuardar;
     private javax.swing.JComboBox<String> cmbGenero;
     private javax.swing.JTextField correoTxt;
+    private javax.swing.JButton favoritoBtn;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

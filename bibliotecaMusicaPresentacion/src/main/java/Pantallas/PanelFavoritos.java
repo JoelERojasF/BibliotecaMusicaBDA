@@ -10,8 +10,6 @@ import Exception.NegocioException;
 import control.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import org.bson.types.ObjectId;
@@ -29,7 +27,6 @@ public class PanelFavoritos extends javax.swing.JPanel {
     private final ControlAlbum controlAlbum = new ControlAlbum();
     private final ControlCancion controlCancion = new ControlCancion();
     private final List<FavoritoEntidad> favoritos = new ArrayList<>();
-    private final List<CancionEntidad> canciones = new ArrayList<>();
     private DefaultTableModel modelo;
 
     /**
@@ -53,6 +50,7 @@ public class PanelFavoritos extends javax.swing.JPanel {
 
     public void actualizarPanel() {
         cargarFavoritos();
+        cmbTipo.setSelectedIndex(0);
     }
 
     private void cargarFavoritos() {
@@ -202,8 +200,9 @@ public class PanelFavoritos extends javax.swing.JPanel {
         });
         jScrollPane1.setViewportView(tblFavoritos);
 
-        btnEliminar.setBackground(new java.awt.Color(0, 0, 0));
-        btnEliminar.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
+        btnEliminar.setBackground(new java.awt.Color(255, 0, 0));
+        btnEliminar.setFont(new java.awt.Font("Ebrima", 1, 18)); // NOI18N
+        btnEliminar.setForeground(new java.awt.Color(255, 255, 255));
         btnEliminar.setText("Quitar de Favoritos");
         btnEliminar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 204, 0)));
         btnEliminar.addActionListener(new java.awt.event.ActionListener() {
@@ -213,7 +212,7 @@ public class PanelFavoritos extends javax.swing.JPanel {
         });
 
         btnVerDetalle.setBackground(new java.awt.Color(0, 204, 0));
-        btnVerDetalle.setFont(new java.awt.Font("Ebrima", 1, 24)); // NOI18N
+        btnVerDetalle.setFont(new java.awt.Font("Ebrima", 1, 18)); // NOI18N
         btnVerDetalle.setForeground(new java.awt.Color(0, 0, 0));
         btnVerDetalle.setText("Ver Detalles");
         btnVerDetalle.addActionListener(new java.awt.event.ActionListener() {
@@ -254,6 +253,7 @@ public class PanelFavoritos extends javax.swing.JPanel {
         });
 
         btnReproducirCancion.setBackground(new java.awt.Color(51, 51, 51));
+        btnReproducirCancion.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnReproducirCancion.setForeground(new java.awt.Color(255, 255, 255));
         btnReproducirCancion.setText("Reproducir");
         btnReproducirCancion.addActionListener(new java.awt.event.ActionListener() {
@@ -315,16 +315,14 @@ public class PanelFavoritos extends javax.swing.JPanel {
                             .addComponent(btnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(menuBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 253, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 249, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(btnVerDetalle)
-                        .addComponent(btnEliminar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(btnReproducirCancion, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE)))
-                .addContainerGap())
+                    .addComponent(btnReproducirCancion, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addComponent(btnVerDetalle, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnEliminar, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 39, Short.MAX_VALUE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);

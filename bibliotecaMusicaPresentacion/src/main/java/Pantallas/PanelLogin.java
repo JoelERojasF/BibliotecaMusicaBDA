@@ -4,16 +4,10 @@
  */
 package Pantallas;
 
-import Entidades.ArtistaEntidad;
 import Entidades.UsuarioEntidad;
 import Exception.NegocioException;
 import control.ControlUsuario;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.JOptionPane;
-import control.ControlArtista;
-import control.DatosArtistasIniciales;
-import java.util.List;
 import Entidades.ArtistaEntidad;
 import Entidades.AlbumEntidad;
 import control.ControlArtista;
@@ -65,11 +59,11 @@ public class PanelLogin extends javax.swing.JPanel {
         jLabel3 = new javax.swing.JLabel();
         usuarioTxt = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
-        contraseñaTxt = new javax.swing.JTextField();
         jButton1 = new javax.swing.JButton();
         jLabel6 = new javax.swing.JLabel();
         registrarseBtn = new javax.swing.JButton();
         cargarArtistasBtn = new javax.swing.JButton();
+        contraseñaTxt = new javax.swing.JPasswordField();
         jLabel2 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -95,10 +89,6 @@ public class PanelLogin extends javax.swing.JPanel {
         jLabel5.setForeground(new java.awt.Color(255, 255, 255));
         jLabel5.setText("Contraseña:");
 
-        contraseñaTxt.setBackground(new java.awt.Color(255, 255, 255));
-        contraseñaTxt.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
-        contraseñaTxt.setForeground(new java.awt.Color(0, 0, 0));
-
         jButton1.setBackground(new java.awt.Color(0, 204, 0));
         jButton1.setFont(new java.awt.Font("Ebrima", 1, 18)); // NOI18N
         jButton1.setForeground(new java.awt.Color(0, 0, 0));
@@ -114,6 +104,7 @@ public class PanelLogin extends javax.swing.JPanel {
         jLabel6.setText("¿No tienes una cuenta?");
 
         registrarseBtn.setBackground(new java.awt.Color(51, 51, 51));
+        registrarseBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         registrarseBtn.setForeground(new java.awt.Color(0, 204, 0));
         registrarseBtn.setText("Registrarse");
         registrarseBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -131,6 +122,9 @@ public class PanelLogin extends javax.swing.JPanel {
             }
         });
 
+        contraseñaTxt.setBackground(new java.awt.Color(255, 255, 255));
+        contraseñaTxt.setForeground(new java.awt.Color(0, 0, 0));
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -138,25 +132,22 @@ public class PanelLogin extends javax.swing.JPanel {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addGap(48, 48, 48)
-                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(jLabel5)
-                                    .addComponent(jLabel3)
-                                    .addComponent(usuarioTxt)
-                                    .addComponent(contraseñaTxt)
-                                    .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 278, Short.MAX_VALUE)))
-                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addGap(58, 58, 58)
-                                .addComponent(jLabel6)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(registrarseBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(0, 39, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(cargarArtistasBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap())
+                        .addGap(58, 58, 58)
+                        .addComponent(jLabel6)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(registrarseBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(48, 48, 48)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jLabel5)
+                            .addComponent(jLabel3)
+                            .addComponent(usuarioTxt)
+                            .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 278, Short.MAX_VALUE)
+                            .addComponent(contraseñaTxt))))
+                .addContainerGap(45, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(cargarArtistasBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -167,9 +158,9 @@ public class PanelLogin extends javax.swing.JPanel {
                 .addComponent(usuarioTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel5)
-                .addGap(14, 14, 14)
+                .addGap(18, 18, 18)
                 .addComponent(contraseñaTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(33, 33, 33)
+                .addGap(29, 29, 29)
                 .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -300,7 +291,7 @@ public class PanelLogin extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton cargarArtistasBtn;
-    private javax.swing.JTextField contraseñaTxt;
+    private javax.swing.JPasswordField contraseñaTxt;
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;

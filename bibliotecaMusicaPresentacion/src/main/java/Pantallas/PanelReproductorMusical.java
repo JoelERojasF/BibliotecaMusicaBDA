@@ -5,15 +5,20 @@
 package Pantallas;
 
 import Entidades.AlbumEntidad;
+import Entidades.ArtistaEntidad;
 import Entidades.CancionEntidad;
+import Enums.TipoFavoritoEnum;
 import java.awt.Image;
 import java.net.URL;
 import javax.swing.ImageIcon;
 import control.ControlCancion;
 import Exception.NegocioException;
+import control.ControlArtista;
+import control.ControlUsuario;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
+import org.bson.types.ObjectId;
 
 /**
  *
@@ -23,26 +28,45 @@ public class PanelReproductorMusical extends javax.swing.JPanel {
 
     private frmMain frame;
     private final ControlCancion controlCancion = new ControlCancion();
+    private final ControlUsuario controlUsuario = new ControlUsuario();
+    private ControlArtista controlArtista = new ControlArtista();
     private List<CancionEntidad> cancionesDelAlbum = new ArrayList<>();
     private AlbumEntidad albumActual;
+    private ArtistaEntidad artistaActual;
     private int indiceCancionActual = -1;
+    private CancionEntidad cancionActual= null;
+
 
     /**
      * Creates new form PanelReproductorMusical
      */
-    public PanelReproductorMusical() {
+    public PanelReproductorMusical(frmMain frame) {
+        this.frame = frame;
         initComponents();
     }
+    
+    public void actualizarPanel(){
+        lblreproduciendo.setText("en espera: " + controlCancion.formatearDuracion(cancionActual.getSegundosDuracion()));
+        btnPausar.setText("Reproducir");
+        btnFavorito.setText("Agregar a Favoritos");
+        
+        if(frame.getUsuario().getListaFavoritos().contains(cancionActual)){
+            btnFavorito.setText("Ver lista de Favoritos");
+        }
+    }
+    
 
     public void mostrarCancion(CancionEntidad cancion, AlbumEntidad album) throws NegocioException {
 
         this.albumActual = album;
         cancionesDelAlbum = controlCancion.consultarPorAlbum(album.getId());
+        artistaActual = controlArtista.buscarArtista(album.getIdArtista());
         indiceCancionActual = -1;
 
         for (int i = 0; i < cancionesDelAlbum.size(); i++) {
             if (cancionesDelAlbum.get(i).getId().equals(cancion.getId())) {
                 indiceCancionActual = i;
+
                 break;
             }
         }
@@ -60,7 +84,8 @@ public class PanelReproductorMusical extends javax.swing.JPanel {
     }
 
     private void mostrarDatosCancion(CancionEntidad cancion, AlbumEntidad album) {
-        lblNombre.setText(cancion.getTitulo());
+        cancionActual = cancion;
+        lblNombre.setText(cancion.getNumeroPista() + " | "+cancion.getTitulo() + " - " + albumActual.getNombre());
 
         String ruta = album.getImagenPortadaURL();
         URL url = null;
@@ -90,6 +115,10 @@ public class PanelReproductorMusical extends javax.swing.JPanel {
         ImageIcon iconoEscalado = new ImageIcon(imagenEscalada);
 
         lblFoto.setIcon(iconoEscalado);
+       
+        btnArtista.setText(artistaActual.getNombre());
+
+        actualizarPanel();
     }
 
     /**
@@ -102,33 +131,33 @@ public class PanelReproductorMusical extends javax.swing.JPanel {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        btnSiguiente = new javax.swing.JButton();
+        btnAnterior = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         sldVolumen = new javax.swing.JSlider();
-        jLabel7 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
-        cmbModo = new javax.swing.JComboBox<>();
+        lblVolumen = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         lblNombre = new javax.swing.JLabel();
-        btnGuardarConfiguracion = new javax.swing.JButton();
-        jLabel4 = new javax.swing.JLabel();
+        lblreproduciendo = new javax.swing.JLabel();
         btnPausar = new javax.swing.JButton();
         jLabel9 = new javax.swing.JLabel();
         lblFoto = new javax.swing.JLabel();
         btnRegresar = new javax.swing.JButton();
+        btnSiguiente = new javax.swing.JButton();
+        btnArtista = new javax.swing.JButton();
+        btnFavorito = new javax.swing.JButton();
 
         jPanel1.setBackground(new java.awt.Color(0, 0, 0));
 
-        btnSiguiente.setBackground(new java.awt.Color(51, 51, 51));
-        btnSiguiente.setFont(new java.awt.Font("Ebrima", 1, 14)); // NOI18N
-        btnSiguiente.setForeground(new java.awt.Color(255, 255, 255));
-        btnSiguiente.setText("Siguiente");
-        btnSiguiente.addActionListener(new java.awt.event.ActionListener() {
+        btnAnterior.setBackground(new java.awt.Color(51, 51, 51));
+        btnAnterior.setFont(new java.awt.Font("Ebrima", 1, 14)); // NOI18N
+        btnAnterior.setForeground(new java.awt.Color(255, 255, 255));
+        btnAnterior.setText("Anterior");
+        btnAnterior.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnSiguienteActionPerformed(evt);
+                btnAnteriorActionPerformed(evt);
             }
         });
 
@@ -144,18 +173,15 @@ public class PanelReproductorMusical extends javax.swing.JPanel {
 
         sldVolumen.setBackground(new java.awt.Color(51, 51, 51));
         sldVolumen.setForeground(new java.awt.Color(102, 0, 153));
+        sldVolumen.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                sldVolumenStateChanged(evt);
+            }
+        });
 
-        jLabel7.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel7.setText("50%");
-
-        jLabel8.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
-        jLabel8.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel8.setText("Modo:");
-
-        cmbModo.setBackground(new java.awt.Color(0, 153, 0));
-        cmbModo.setForeground(new java.awt.Color(255, 255, 255));
-        cmbModo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " " }));
+        lblVolumen.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
+        lblVolumen.setForeground(new java.awt.Color(255, 255, 255));
+        lblVolumen.setText("50%");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -164,63 +190,54 @@ public class PanelReproductorMusical extends javax.swing.JPanel {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel5)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(jLabel5)
+                        .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGap(46, 46, 46)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel6)
-                            .addComponent(jLabel8))
-                        .addGap(36, 36, 36)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(sldVolumen, javax.swing.GroupLayout.DEFAULT_SIZE, 356, Short.MAX_VALUE)
-                            .addComponent(cmbModo, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jLabel7)))
-                .addContainerGap(93, Short.MAX_VALUE))
+                        .addComponent(jLabel6)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(sldVolumen, javax.swing.GroupLayout.PREFERRED_SIZE, 356, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lblVolumen)))
+                .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel7)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jLabel5)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel6)
-                            .addComponent(sldVolumen, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(24, 24, 24)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel8)
-                    .addComponent(cmbModo, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(50, Short.MAX_VALUE))
+                .addComponent(jLabel5)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel6)
+                    .addComponent(sldVolumen, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblVolumen))
+                .addContainerGap(19, Short.MAX_VALUE))
         );
 
         jLabel1.setFont(new java.awt.Font("Ebrima", 1, 24)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Reproductor musical");
 
         jLabel2.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("ESCUCHANDO AHORA");
 
         lblNombre.setFont(new java.awt.Font("Ebrima", 1, 24)); // NOI18N
         lblNombre.setForeground(new java.awt.Color(255, 255, 255));
+        lblNombre.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblNombre.setText("DtMF-Bad Bunny");
 
-        btnGuardarConfiguracion.setBackground(new java.awt.Color(0, 153, 0));
-        btnGuardarConfiguracion.setFont(new java.awt.Font("Ebrima", 1, 14)); // NOI18N
-        btnGuardarConfiguracion.setForeground(new java.awt.Color(255, 255, 255));
-        btnGuardarConfiguracion.setText("Guardar Configuracion");
-
-        jLabel4.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(0, 204, 0));
-        jLabel4.setText("Reproduciendo");
+        lblreproduciendo.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
+        lblreproduciendo.setForeground(new java.awt.Color(0, 204, 0));
+        lblreproduciendo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblreproduciendo.setText("Reproduciendo");
 
         btnPausar.setBackground(new java.awt.Color(0, 153, 0));
         btnPausar.setFont(new java.awt.Font("Ebrima", 1, 14)); // NOI18N
-        btnPausar.setForeground(new java.awt.Color(255, 255, 255));
+        btnPausar.setForeground(new java.awt.Color(0, 0, 0));
         btnPausar.setText("Pausar");
         btnPausar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -240,6 +257,38 @@ public class PanelReproductorMusical extends javax.swing.JPanel {
             }
         });
 
+        btnSiguiente.setBackground(new java.awt.Color(51, 51, 51));
+        btnSiguiente.setFont(new java.awt.Font("Ebrima", 1, 14)); // NOI18N
+        btnSiguiente.setForeground(new java.awt.Color(255, 255, 255));
+        btnSiguiente.setText("Siguiente");
+        btnSiguiente.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSiguienteActionPerformed(evt);
+            }
+        });
+
+        btnArtista.setBackground(new java.awt.Color(0, 0, 0));
+        btnArtista.setFont(new java.awt.Font("Ebrima", 1, 18)); // NOI18N
+        btnArtista.setForeground(new java.awt.Color(0, 204, 0));
+        btnArtista.setText("Artista");
+        btnArtista.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 204, 0)));
+        btnArtista.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnArtistaActionPerformed(evt);
+            }
+        });
+
+        btnFavorito.setBackground(new java.awt.Color(0, 0, 0));
+        btnFavorito.setFont(new java.awt.Font("Ebrima", 1, 18)); // NOI18N
+        btnFavorito.setForeground(new java.awt.Color(0, 204, 0));
+        btnFavorito.setText("Agregar a Favoritos");
+        btnFavorito.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 204, 0)));
+        btnFavorito.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnFavoritoActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -247,64 +296,69 @@ public class PanelReproductorMusical extends javax.swing.JPanel {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(btnRegresar))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(345, 345, 345)
                         .addComponent(jLabel9))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(btnRegresar)
-                        .addGap(188, 188, 188)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel1)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(25, 25, 25)
-                                .addComponent(jLabel2))
-                            .addComponent(lblFoto, javax.swing.GroupLayout.Alignment.TRAILING)))
+                        .addContainerGap(161, Short.MAX_VALUE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 531, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addComponent(lblNombre, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                                        .addComponent(btnAnterior, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                            .addComponent(lblreproduciendo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(btnPausar, javax.swing.GroupLayout.DEFAULT_SIZE, 173, Short.MAX_VALUE))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(btnSiguiente, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)))))))
+                .addContainerGap(160, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(49, 49, 49)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(128, 128, 128)
-                                .addComponent(btnPausar, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(53, 53, 53)
-                                .addComponent(btnSiguiente, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(134, 134, 134)
-                                .addComponent(btnGuardarConfiguracion, javax.swing.GroupLayout.PREFERRED_SIZE, 407, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(266, 266, 266)
-                                .addComponent(jLabel4))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(228, 228, 228)
-                                .addComponent(lblNombre)))))
-                .addContainerGap(48, Short.MAX_VALUE))
+                        .addGap(6, 6, 6)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(lblFoto)
+                            .addComponent(btnArtista, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnFavorito, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel1)
-                    .addComponent(btnRegresar, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(btnRegresar, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel9)
+                .addGap(42, 42, 42)
+                .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel2)
-                .addGap(30, 30, 30)
-                .addComponent(jLabel9)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblFoto)
-                .addGap(40, 40, 40)
-                .addComponent(lblNombre)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel4)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblNombre)
+                .addGap(4, 4, 4)
+                .addComponent(btnArtista)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnFavorito)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblreproduciendo)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnPausar, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnAnterior, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnSiguiente, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                .addGap(40, 40, 40)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(btnGuardarConfiguracion, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(70, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -321,24 +375,36 @@ public class PanelReproductorMusical extends javax.swing.JPanel {
 
     private void btnPausarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPausarActionPerformed
         // TODO add your handling code here:
+        String modo = btnPausar.getText();
+        
+        if(modo.equals("Pausar")){
+            lblreproduciendo.setText("Pausado: "  + controlCancion.formatearDuracion(cancionActual.getSegundosDuracion()));
+            btnPausar.setText("Reproducir");
+        }
+        
+        if(modo.equals("Reproducir")){
+            lblreproduciendo.setText("Reproduciendo: "  + controlCancion.formatearDuracion(cancionActual.getSegundosDuracion()));
+            btnPausar.setText("Pausar");
+        }
 
     }//GEN-LAST:event_btnPausarActionPerformed
 
-    private void btnSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSiguienteActionPerformed
+    private void btnAnteriorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnteriorActionPerformed
         // TODO add your handling code here:
         if (cancionesDelAlbum.isEmpty() || albumActual == null) {
-            JOptionPane.showMessageDialog(this, "No hay canciones disponibles para avanzar.");
+            JOptionPane.showMessageDialog(this, "No hay canciones disponibles para retroceder.");
             return;
         }
 
-        indiceCancionActual++;
-        if (indiceCancionActual >= cancionesDelAlbum.size()) {
-            indiceCancionActual = 0;
+        indiceCancionActual--;
+        if (indiceCancionActual < 0) {
+            indiceCancionActual = cancionesDelAlbum.size()-1;
         }
 
-        CancionEntidad siguiente = cancionesDelAlbum.get(indiceCancionActual);
-        mostrarDatosCancion(siguiente, albumActual);
-    }//GEN-LAST:event_btnSiguienteActionPerformed
+
+        CancionEntidad anterior = cancionesDelAlbum.get(indiceCancionActual);
+        mostrarDatosCancion(anterior, albumActual);
+    }//GEN-LAST:event_btnAnteriorActionPerformed
 
     private void btnRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegresarActionPerformed
         // TODO add your handling code here:
@@ -354,25 +420,82 @@ public class PanelReproductorMusical extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_btnRegresarActionPerformed
 
+    private void sldVolumenStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_sldVolumenStateChanged
+        // TODO add your handling code here:
+        
+        lblVolumen.setText(sldVolumen.getValue()+"%");
+    }//GEN-LAST:event_sldVolumenStateChanged
+
+    private void btnSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSiguienteActionPerformed
+        // TODO add your handling code here:
+        if (cancionesDelAlbum.isEmpty() || albumActual == null) {
+            JOptionPane.showMessageDialog(this, "No hay canciones disponibles para avanzar.");
+            return;
+        }
+
+        indiceCancionActual++;
+        if (indiceCancionActual >= cancionesDelAlbum.size()) {
+            indiceCancionActual = 0;
+        }
+
+
+        CancionEntidad siguiente = cancionesDelAlbum.get(indiceCancionActual);
+        mostrarDatosCancion(siguiente, albumActual);
+    }//GEN-LAST:event_btnSiguienteActionPerformed
+
+    private void btnArtistaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnArtistaActionPerformed
+        try {
+            // TODO add your handling code here:
+            frame.mostrarArtista(artistaActual);
+        } catch (NegocioException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnArtistaActionPerformed
+
+    private void btnFavoritoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFavoritoActionPerformed
+        // TODO add your handling code here:
+        if (albumActual == null) {
+            return;
+        }
+        if(btnFavorito.getText().equalsIgnoreCase("Agregar a Favoritos")){
+            try {
+                ObjectId idUsuario = frame.getUsuario().getId();
+
+                controlUsuario.agregarFavorito(idUsuario, TipoFavoritoEnum.CANCION, cancionActual.getId());
+                JOptionPane.showMessageDialog(this, "Cancion agregada a favoritos");
+                btnFavorito.setText("Ver lista de Favoritos");
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage());
+            }
+        }else if(btnFavorito.getText().equalsIgnoreCase("Ver lista de Favoritos")){
+            try{
+                frame.mostrarPanel("favoritos");
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage());
+            }
+        }
+
+    }//GEN-LAST:event_btnFavoritoActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnGuardarConfiguracion;
+    private javax.swing.JButton btnAnterior;
+    private javax.swing.JButton btnArtista;
+    private javax.swing.JButton btnFavorito;
     private javax.swing.JButton btnPausar;
     private javax.swing.JButton btnRegresar;
     private javax.swing.JButton btnSiguiente;
-    private javax.swing.JComboBox<String> cmbModo;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JLabel lblFoto;
     private javax.swing.JLabel lblNombre;
+    private javax.swing.JLabel lblVolumen;
+    private javax.swing.JLabel lblreproduciendo;
     private javax.swing.JSlider sldVolumen;
     // End of variables declaration//GEN-END:variables
 }

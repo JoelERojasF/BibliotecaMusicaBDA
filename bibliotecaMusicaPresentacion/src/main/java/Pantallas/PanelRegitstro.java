@@ -7,9 +7,9 @@ package Pantallas;
 import Entidades.UsuarioEntidad;
 import Exception.NegocioException;
 import control.ControlUsuario;
-import java.sql.SQLException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.awt.Image;
+import java.net.URL;
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 /**
@@ -20,6 +20,7 @@ public class PanelRegitstro extends javax.swing.JPanel {
 
     private final frmMain frame;
     private final ControlUsuario CUsuario = new ControlUsuario();
+    private String UrlFotoUsuario = null;
 
     /**
      * Creates new form PanelRegitstro
@@ -33,13 +34,34 @@ public class PanelRegitstro extends javax.swing.JPanel {
         usuarioTxt.setText("");
         correoTxt.setText("");
         contraseñaTxt1.setText("");
-        contraseñaTxt2.setText("");
-        imagenTxt.setText(""); 
-        
-        jLabel6.setVisible(false);
-        imagenTxt.setVisible(false);
-        buscarImagenBtn.setVisible(false);
-        
+        contraseñaTxt2.setText("");        
+    }
+    
+        private void mostrarFoto(String ruta) {
+        URL url = getClass().getResource(ruta);
+
+        if (url == null) {
+            JOptionPane.showMessageDialog(this, "No se encontró la imagen: " + ruta);
+            return;
+        }
+
+        ImageIcon icono = new ImageIcon(url);
+
+        int ancho = 120;
+        if (lblFoto.getWidth() > 0) {
+            ancho = lblFoto.getWidth();
+        }
+
+        int alto = 120;
+        if (lblFoto.getHeight() > 0) {
+            alto = lblFoto.getHeight();
+        }
+
+        Image imagenOriginal = icono.getImage();
+        Image imagenEscalada = imagenOriginal.getScaledInstance(ancho, alto, Image.SCALE_SMOOTH);
+        ImageIcon iconoEscalado = new ImageIcon(imagenEscalada);
+
+        lblFoto.setIcon(iconoEscalado);
     }
 
     /**
@@ -55,7 +77,6 @@ public class PanelRegitstro extends javax.swing.JPanel {
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        imagenTxt = new javax.swing.JTextField();
         usuarioTxt = new javax.swing.JTextField();
         buscarImagenBtn = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
@@ -66,7 +87,7 @@ public class PanelRegitstro extends javax.swing.JPanel {
         contraseñaTxt1 = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
         contraseñaTxt2 = new javax.swing.JTextField();
-        jLabel6 = new javax.swing.JLabel();
+        lblFoto = new javax.swing.JLabel();
 
         jPanel1.setBackground(new java.awt.Color(0, 0, 0));
 
@@ -80,11 +101,6 @@ public class PanelRegitstro extends javax.swing.JPanel {
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("Usuario:");
 
-        imagenTxt.setBackground(new java.awt.Color(255, 255, 255));
-        imagenTxt.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
-        imagenTxt.setForeground(new java.awt.Color(0, 0, 0));
-        imagenTxt.setEnabled(false);
-
         usuarioTxt.setBackground(new java.awt.Color(255, 255, 255));
         usuarioTxt.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
         usuarioTxt.setForeground(new java.awt.Color(0, 0, 0));
@@ -92,7 +108,6 @@ public class PanelRegitstro extends javax.swing.JPanel {
         buscarImagenBtn.setBackground(new java.awt.Color(102, 102, 102));
         buscarImagenBtn.setForeground(new java.awt.Color(255, 255, 255));
         buscarImagenBtn.setText("Buscar imagen");
-        buscarImagenBtn.setEnabled(false);
         buscarImagenBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 buscarImagenBtnActionPerformed(evt);
@@ -118,7 +133,7 @@ public class PanelRegitstro extends javax.swing.JPanel {
         });
 
         cancelarBtn.setBackground(new java.awt.Color(0, 0, 0));
-        cancelarBtn.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
+        cancelarBtn.setFont(new java.awt.Font("Ebrima", 1, 18)); // NOI18N
         cancelarBtn.setForeground(new java.awt.Color(255, 255, 255));
         cancelarBtn.setText("Cancelar");
         cancelarBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -143,9 +158,7 @@ public class PanelRegitstro extends javax.swing.JPanel {
         contraseñaTxt2.setFont(new java.awt.Font("Ebrima", 0, 14)); // NOI18N
         contraseñaTxt2.setForeground(new java.awt.Color(0, 0, 0));
 
-        jLabel6.setFont(new java.awt.Font("Ebrima", 0, 18)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel6.setText("imagen(opcional):");
+        lblFoto.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/usuarios/foto0.jpg"))); // NOI18N
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -156,17 +169,23 @@ public class PanelRegitstro extends javax.swing.JPanel {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGap(85, 85, 85)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jLabel6)
-                            .addComponent(buscarImagenBtn)
                             .addComponent(jLabel5)
-                            .addComponent(jLabel4)
-                            .addComponent(jLabel3)
-                            .addComponent(jLabel2)
-                            .addComponent(usuarioTxt, javax.swing.GroupLayout.DEFAULT_SIZE, 278, Short.MAX_VALUE)
-                            .addComponent(correoTxt)
                             .addComponent(contraseñaTxt1)
                             .addComponent(contraseñaTxt2)
-                            .addComponent(imagenTxt)))
+                            .addComponent(jLabel4)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(lblFoto)
+                                    .addComponent(buscarImagenBtn))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(usuarioTxt, javax.swing.GroupLayout.DEFAULT_SIZE, 355, Short.MAX_VALUE)
+                                    .addGroup(jPanel2Layout.createSequentialGroup()
+                                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(jLabel2)
+                                            .addComponent(jLabel3))
+                                        .addGap(0, 0, Short.MAX_VALUE))
+                                    .addComponent(correoTxt)))))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGap(57, 57, 57)
                         .addComponent(jLabel1))
@@ -183,14 +202,21 @@ public class PanelRegitstro extends javax.swing.JPanel {
                 .addContainerGap()
                 .addComponent(jLabel1)
                 .addGap(37, 37, 37)
-                .addComponent(jLabel2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(usuarioTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(12, 12, 12)
+                        .addComponent(jLabel2)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(usuarioTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addComponent(jLabel3)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(correoTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(lblFoto)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(buscarImagenBtn)))
                 .addGap(18, 18, 18)
-                .addComponent(jLabel3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(correoTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel4)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(contraseñaTxt1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -198,13 +224,7 @@ public class PanelRegitstro extends javax.swing.JPanel {
                 .addComponent(jLabel5)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(contraseñaTxt2, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(jLabel6)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(imagenTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(buscarImagenBtn)
-                .addGap(32, 32, 32)
+                .addGap(146, 146, 146)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(registrarseBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cancelarBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -216,16 +236,16 @@ public class PanelRegitstro extends javax.swing.JPanel {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap(48, Short.MAX_VALUE)
+                .addContainerGap(17, Short.MAX_VALUE)
                 .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(25, Short.MAX_VALUE))
+                .addContainerGap(17, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(34, 34, 34)
                 .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(41, Short.MAX_VALUE))
+                .addContainerGap(23, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -242,12 +262,23 @@ public class PanelRegitstro extends javax.swing.JPanel {
 
     private void buscarImagenBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buscarImagenBtnActionPerformed
         // TODO add your handling code here:
+                String[] opciones = {"foto0.jpg", "foto1.jpg", "foto2.jpg", "foto3.jpg", "foto4.jpg", "foto5.jpg", "foto6.jpg"};
+
+        Object seleccionObj = JOptionPane.showInputDialog(this, "Selecciona una imagen de perfil:", "Fotos disponibles", JOptionPane.PLAIN_MESSAGE, null, opciones, opciones[0]);
+
+        if (seleccionObj == null) {
+            return;
+        }
+
+        String seleccion = seleccionObj.toString();
+        UrlFotoUsuario = "/imagenes/usuarios/" + seleccion;
+        mostrarFoto(UrlFotoUsuario);
     }//GEN-LAST:event_buscarImagenBtnActionPerformed
 
     private void registrarseBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registrarseBtnActionPerformed
         try {
             // TODO add your handling code here:
-            UsuarioEntidad usuario = new UsuarioEntidad(usuarioTxt.getText(), contraseñaTxt1.getText(), correoTxt.getText(), imagenTxt.getText());
+            UsuarioEntidad usuario = new UsuarioEntidad(usuarioTxt.getText(), contraseñaTxt1.getText(), correoTxt.getText(), UrlFotoUsuario);
 
             UsuarioEntidad intento = CUsuario.registrarUsuario(usuario);
 
@@ -256,13 +287,10 @@ public class PanelRegitstro extends javax.swing.JPanel {
                 JOptionPane.showMessageDialog(this, "¡Usuario registrado exitosamente!", "Éxito", JOptionPane.INFORMATION_MESSAGE);
             }
 
+            frame.mostrarPanel("inicioSesion");
+
         } catch (NegocioException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Error al registrar", JOptionPane.ERROR_MESSAGE);
-        }
-        try {
-            frame.mostrarPanel("inicioSesion");
-        } catch (NegocioException ex) {
-            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
         }
     }//GEN-LAST:event_registrarseBtnActionPerformed
 
@@ -282,15 +310,14 @@ public class PanelRegitstro extends javax.swing.JPanel {
     private javax.swing.JTextField contraseñaTxt1;
     private javax.swing.JTextField contraseñaTxt2;
     private javax.swing.JTextField correoTxt;
-    private javax.swing.JTextField imagenTxt;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
+    private javax.swing.JLabel lblFoto;
     private javax.swing.JButton registrarseBtn;
     private javax.swing.JTextField usuarioTxt;
     // End of variables declaration//GEN-END:variables
